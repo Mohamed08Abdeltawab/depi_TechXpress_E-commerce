@@ -42,7 +42,7 @@ public class GeminiService
     }
 
     private string GetModel() =>
-        string.IsNullOrWhiteSpace(_config["Gemini:Model"]) ? "gemini-3-flash-preview" : _config["Gemini:Model"]!.Trim();
+        string.IsNullOrWhiteSpace(_config["Gemini:Model"]) ? "gemini-3.5-flash" : _config["Gemini:Model"]!.Trim();
 
     private async Task<List<CatalogItemSnapshot>> LoadCatalogAsync(CancellationToken ct, IReadOnlyCollection<int>? specificIds = null)
     {
