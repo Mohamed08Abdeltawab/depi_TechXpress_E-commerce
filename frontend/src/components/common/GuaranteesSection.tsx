@@ -7,68 +7,75 @@ export default function GuaranteesSection() {
   const items = [
     {
       num: "01",
-      icon: <ShieldCheck className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
+      icon: <ShieldCheck className="w-6 h-6 text-orange-700" />,
+      wellClass: "bg-orange-50 border-orange-200/70",
       title: t("guarantees.1.title"),
-      desc: t("guarantees.1.desc")
+      desc: t("guarantees.1.desc"),
     },
     {
       num: "02",
-      icon: <Eye className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
+      icon: <Eye className="w-6 h-6 text-teal-700" />,
+      wellClass: "bg-teal-50 border-teal-200/70",
       title: t("guarantees.2.title"),
-      desc: t("guarantees.2.desc")
+      desc: t("guarantees.2.desc"),
     },
     {
       num: "03",
-      icon: <Truck className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
+      icon: <Truck className="w-6 h-6 text-emerald-700" />,
+      wellClass: "bg-emerald-50 border-emerald-200/70",
       title: t("guarantees.3.title"),
-      desc: t("guarantees.3.desc")
+      desc: t("guarantees.3.desc"),
     },
     {
       num: "04",
-      icon: <RefreshCw className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
+      icon: <RefreshCw className="w-6 h-6 text-amber-700" />,
+      wellClass: "bg-amber-50 border-amber-200/70",
       title: t("guarantees.4.title"),
-      desc: t("guarantees.4.desc")
-    }
+      desc: t("guarantees.4.desc"),
+    },
   ];
 
   return (
-    <section className="py-14 sm:py-20 bg-slate-50 dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800" id="guarantees" aria-label={t("guarantees.badge")}>
+    <section
+      className="py-14 sm:py-20 bg-[#F7F6F2] border-y border-stone-200/90"
+      id="guarantees"
+      aria-label={t("guarantees.badge")}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Head */}
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60">
+        <div className="max-w-2xl mb-10 space-y-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-orange-800 bg-orange-50 border border-orange-200/80">
             {t("guarantees.badge")}
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            {t("guarantees.titlePrefix")} <span className="text-indigo-600 dark:text-indigo-400">TechXpress</span>{isRTL ? "؟" : "?"}
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-zinc-900 tracking-tight">
+            {t("guarantees.titlePrefix")} <span className="text-gradient-brand">TechXpress</span>
+            {isRTL ? "؟" : "?"}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            {t("guarantees.subtitle")}
-          </p>
+          <p className="text-sm text-zinc-600 leading-relaxed">{t("guarantees.subtitle")}</p>
         </div>
 
-        {/* Values Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {items.map((item, idx) => (
             <div
               key={idx}
-              className="relative rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500 transition-all duration-300 hover:shadow-xl group"
+              className="relative overflow-hidden rounded-2xl p-6 bg-white border border-stone-200/90 shadow-[0_2px_12px_rgba(24,24,27,0.03)] hover:border-orange-300 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_-14px_rgba(194,65,12,0.16)] group flex flex-col"
             >
-              <span className={`absolute top-4 ${isRTL ? "left-4" : "right-4"} font-black text-2xl text-slate-200 group-hover:text-indigo-200 transition-colors`}>
+              <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-orange-600 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+              <span
+                className={`absolute top-5 ${
+                  isRTL ? "left-5" : "right-5"
+                } font-black font-mono text-xl text-stone-300 group-hover:text-orange-200 transition-colors tabular-nums`}
+              >
                 {item.num}
               </span>
 
-              <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+              <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform ${item.wellClass}`}>
                 {item.icon}
               </div>
 
-              <h3 className="font-extrabold text-base text-slate-900 dark:text-white mb-2">
-                {item.title}
-              </h3>
+              <h3 className="font-extrabold text-base text-zinc-900 mb-2">{item.title}</h3>
 
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                {item.desc}
-              </p>
+              <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

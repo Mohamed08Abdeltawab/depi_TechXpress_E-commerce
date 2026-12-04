@@ -31,9 +31,6 @@ export const ar: Record<TranslationKey, string> = {
   "common.language": "اللغة",
   "common.english": "English",
   "common.arabic": "العربية",
-  "common.darkMode": "الوضع الداكن",
-  "common.lightMode": "الوضع الفاتح",
-  "common.toggleTheme": "التبديل بين الوضع الداكن والفاتح",
 
   // Navbar & Navigation
   "nav.openMenu": "فتح القائمة الرئيسية",
@@ -1241,7 +1238,6 @@ export const ar: Record<TranslationKey, string> = {
   "orderDetails.standard": "قياسي",
   "orderDetails.each": "{price} ج.م / للقطعة",
   "orderDetails.shipmentsTracking": "الشحنات والتتبع",
-  "orderDetails.by": "بواسطة {name}",
   "orderDetails.phone": "الهاتف: {phone}",
   "orderDetails.archivedAddress": "عنوان مؤرشف",
   "orderDetails.subtotal": "المجموع الفرعي",

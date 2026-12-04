@@ -12,12 +12,9 @@ import {
   LayoutDashboard,
   MessageSquare,
   Globe,
-  Sun,
-  Moon
 } from "lucide-react";
 import { useShop } from "../../context/ShopContext";
 import { useLanguage } from "../../context/LanguageContext";
-import { useTheme } from "../../context/ThemeContext";
 import { cn } from "../../lib/utils";
 import NotificationsBell from "./NotificationsBell";
 
@@ -33,11 +30,10 @@ export default function Navbar() {
     isAuthenticated,
     isAdmin,
     user,
-    sendDirectWhatsApp
+    sendDirectWhatsApp,
   } = useShop();
 
   const { language, toggleLanguage, t } = useLanguage();
-  const { isDark, toggleTheme } = useTheme();
   const [headerSearch, setHeaderSearch] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
@@ -52,23 +48,25 @@ export default function Navbar() {
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      "px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors shrink-0",
+      "px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all shrink-0",
       isActive
-        ? "bg-white/15 text-cyan-400 font-bold"
-        : "text-slate-300 hover:text-white hover:bg-white/5"
+        ? "bg-orange-50 text-orange-800 font-bold ring-1 ring-orange-200/80"
+        : "text-zinc-600 hover:text-zinc-900 hover:bg-stone-100"
     );
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/95 backdrop-blur-md text-white shadow-lg transition-all" id="siteHeader">
+    <header
+      className="sticky top-0 z-40 w-full border-b border-stone-200/90 bg-white/88 backdrop-blur-xl text-zinc-900 shadow-[0_4px_24px_-8px_rgba(24,24,27,0.06)] transition-colors"
+      id="siteHeader"
+    >
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
         {/* Main Top Header Bar */}
-        <div className="flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 h-16 sm:h-20">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 lg:gap-4 h-16 sm:h-[72px]">
           {/* Left Brand & Mobile Menu */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Hamburger Button for Mobile */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
             <button
               type="button"
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-white transition-all shrink-0 cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-stone-100 hover:bg-stone-200/80 active:scale-95 text-zinc-800 border border-stone-200/80 transition-all shrink-0 cursor-pointer"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label={t("nav.openMenu")}
               title={t("nav.categoriesAndMenu")}
@@ -76,16 +74,15 @@ export default function Navbar() {
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Brand Logo */}
             <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
-              <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/30 group-hover:scale-105 transition-transform shrink-0">
-                <Cpu className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-zinc-900 group-hover:bg-orange-700 text-white shadow-sm transition-colors duration-300 shrink-0">
+                <Cpu className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
               <span className="flex flex-col">
-                <span className="font-extrabold text-base sm:text-xl lg:text-2xl tracking-wider leading-none" dir="ltr">
-                  TECH<span className="text-cyan-400">XPRESS</span>
+                <span className="font-extrabold text-sm sm:text-xl tracking-tight text-zinc-900 leading-none" dir="ltr">
+                  TECH<span className="text-orange-700">XPRESS</span>
                 </span>
-                <span className="hidden xs:inline text-[8px] sm:text-[9px] font-bold text-slate-400 tracking-widest uppercase">
+                <span className="hidden sm:inline text-[9px] font-bold text-zinc-500 tracking-wider uppercase mt-0.5">
                   {t("brand.tagline")}
                 </span>
               </span>
@@ -98,118 +95,103 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
-                className="w-full flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 sm:py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-start truncate cursor-pointer"
+                className="w-full flex items-center justify-between gap-2.5 px-3.5 md:px-4 h-10 rounded-full bg-[#F7F6F2] hover:bg-white border border-stone-200 hover:border-orange-300 hover:shadow-xs text-zinc-500 text-xs sm:text-sm transition-all text-start truncate cursor-pointer"
                 title={t("nav.searchElectronics")}
               >
-                <Search className="w-4 h-4 text-cyan-400 shrink-0" />
-                <span className="truncate">{t("nav.searchPlaceholder")}</span>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Search className="w-4 h-4 text-orange-700 shrink-0" />
+                  <span className="truncate">{t("nav.searchPlaceholder")}</span>
+                </span>
               </button>
             </form>
           </div>
 
-          {/* Right Action Icons (Language, Compare, Wishlist, Cart, WhatsApp, Account) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-2.5 shrink-0">
-            {/* Small Mobile Search Icon Button */}
+          {/* Right Action Icons */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
-              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-cyan-400 transition-colors shrink-0 cursor-pointer"
+              className="sm:hidden flex items-center justify-center w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200/80 active:scale-95 text-orange-700 border border-stone-200/80 transition-colors shrink-0 cursor-pointer"
               onClick={() => setIsSearchOpen(true)}
               aria-label={t("common.search")}
               title={t("nav.searchElectronics")}
             >
-              <Search className="w-5 h-5" />
+              <Search className="w-4 h-4" />
             </button>
 
-            {/* Theme Switcher Button */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-amber-300 transition-colors shrink-0 cursor-pointer"
-              title={isDark ? t("common.lightMode") : t("common.darkMode")}
-              aria-label={t("common.toggleTheme")}
-            >
-              {isDark ? <Sun className="w-4 h-4 text-amber-300" /> : <Moon className="w-4 h-4 text-cyan-300" />}
-            </button>
-
-            {/* Language Switcher Button */}
             <button
               type="button"
               onClick={toggleLanguage}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white text-xs font-bold transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 h-9 px-2 sm:px-3 rounded-full bg-stone-100 hover:bg-stone-200/80 border border-stone-200/80 text-zinc-700 text-xs font-bold transition-colors shrink-0 cursor-pointer"
               title={language === "en" ? "التبديل إلى العربية" : "Switch to English"}
               aria-label={t("common.language")}
             >
-              <Globe className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <Globe className="w-3.5 h-3.5 text-teal-700 shrink-0" />
               <span>{language === "en" ? "العربية" : "EN"}</span>
             </button>
 
-            {/* Direct WhatsApp VIP Advisor */}
             <button
               type="button"
               onClick={() => sendDirectWhatsApp(null)}
-              className="hidden xl:inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs shadow-md transition-all hover:scale-[1.02] shrink-0 cursor-pointer"
+              className="hidden xl:inline-flex items-center justify-center gap-1.5 px-3.5 h-9 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-all active:scale-[0.985] shrink-0 cursor-pointer"
               title={t("nav.whatsappTitle")}
             >
               <MessageSquare className="w-3.5 h-3.5 fill-current" />
               <span>{t("nav.whatsappVip")}</span>
             </button>
 
-            {/* Compare Button */}
             <Link
               to="/compare"
-              className="hidden md:inline-flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white gap-1.5 h-9 px-2.5 shrink-0 transition-colors"
+              className="hidden md:inline-flex items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200/80 border border-stone-200/80 text-zinc-700 gap-1.5 h-9 px-3 shrink-0 transition-colors"
               title={t("nav.compareSpecs")}
               aria-label={`${t("common.compare")} (${compareList.length})`}
             >
-              <Scale className="w-4 h-4 text-cyan-400" />
+              <Scale className="w-4 h-4 text-teal-700" />
               <span className="hidden lg:inline text-xs font-semibold">{t("common.compare")}</span>
               {compareList.length > 0 && (
-                <span className="text-[11px] px-1.5 rounded-full bg-indigo-600 text-white font-bold leading-none">
+                <span className="text-[11px] min-w-[18px] h-[18px] px-1 rounded-full bg-teal-700 text-white font-bold flex items-center justify-center leading-none tabular-nums">
                   {compareList.length}
                 </span>
               )}
             </Link>
 
-            {/* Wishlist Button */}
             <button
               type="button"
               onClick={() => setIsWishlistOpen(true)}
-              className="hidden md:inline-flex items-center justify-center rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-white gap-1.5 h-9 px-2.5 shrink-0 transition-colors cursor-pointer"
+              className="hidden md:inline-flex items-center justify-center rounded-full bg-stone-100 hover:bg-stone-200/80 border border-stone-200/80 text-zinc-700 gap-1.5 h-9 px-3 shrink-0 transition-colors cursor-pointer"
               title={t("nav.savedWishlist")}
               aria-label={`${t("common.wishlist")} (${wishlist.length})`}
             >
-              <Heart className={`w-4 h-4 ${wishlist.length > 0 ? "text-rose-500 fill-rose-500" : "text-slate-300"}`} />
+              <Heart className={`w-4 h-4 ${wishlist.length > 0 ? "text-rose-600 fill-rose-600" : "text-zinc-500"}`} />
               <span className="hidden lg:inline text-xs font-semibold">{t("common.wishlist")}</span>
               {wishlist.length > 0 && (
-                <span className="text-[11px] px-1.5 rounded-full bg-rose-500 text-white font-bold leading-none">
+                <span className="text-[11px] min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center leading-none tabular-nums">
                   {wishlist.length}
                 </span>
               )}
             </button>
 
-            {/* Cart Button */}
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="inline-flex items-center justify-center rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold gap-1.5 h-9 px-3 shadow-md shadow-indigo-600/30 active:scale-95 transition-transform shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center rounded-full btn-gradient-primary text-white font-bold gap-1.5 h-9 px-2.5 sm:px-3.5 shrink-0 cursor-pointer"
               title={t("nav.shoppingCart")}
               aria-label={`${t("nav.shoppingCart")} (${totalCartCount})`}
             >
               <ShoppingBag className="w-4 h-4" />
-              <span className="hidden xs:inline text-xs font-bold leading-none">{t("common.cart")}</span>
-              <span className="text-[11px] min-w-[18px] h-[18px] px-1 rounded-full bg-black text-cyan-300 font-black flex items-center justify-center leading-none">
+              <span className="hidden sm:inline text-xs font-bold leading-none">{t("common.cart")}</span>
+              <span className="text-[11px] min-w-[18px] h-[18px] px-1 rounded-full bg-white text-orange-800 font-black flex items-center justify-center leading-none tabular-nums">
                 {totalCartCount}
               </span>
             </button>
 
-            {/* User Profile / Admin or Login */}
             <NotificationsBell />
+
             {isAuthenticated ? (
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 {isAdmin && (
                   <Link
                     to="/admin"
-                    className="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-indigo-950 border border-indigo-700/80 text-cyan-300 text-xs font-bold hover:bg-indigo-900 transition-colors shrink-0"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-bold hover:bg-orange-100 transition-colors shrink-0"
                     title={t("nav.adminPanel")}
                   >
                     <LayoutDashboard className="w-3.5 h-3.5" />
@@ -218,20 +200,20 @@ export default function Navbar() {
                 )}
                 <Link
                   to="/profile"
-                  className="flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-slate-200 transition-colors shrink-0"
+                  className="flex items-center justify-center w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200/80 border border-stone-200/80 text-zinc-700 transition-colors shrink-0"
                   title={user?.fullName || t("nav.myAccount")}
                   aria-label={t("nav.myAccount")}
                 >
-                  <User className="w-4 h-4 text-cyan-400" />
+                  <User className="w-4 h-4 text-orange-700" />
                 </Link>
               </div>
             ) : (
               <Link
                 to="/login"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white font-bold text-xs transition-colors shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs transition-colors shrink-0 shadow-xs"
                 title={t("nav.accountLogin")}
               >
-                <User className="w-3.5 h-3.5 text-cyan-400" />
+                <User className="w-3.5 h-3.5" />
                 <span>{t("common.signIn")}</span>
               </Link>
             )}
@@ -240,7 +222,7 @@ export default function Navbar() {
 
         {/* Secondary Category Navigation Bar */}
         <nav
-          className="hidden md:flex items-center gap-1 py-2 text-xs font-semibold text-slate-300 border-t border-slate-800/80 overflow-x-auto no-scrollbar scrollbar-none whitespace-nowrap scroll-smooth"
+          className="hidden md:flex items-center gap-1 py-2 text-xs font-semibold text-zinc-600 border-t border-stone-100 overflow-x-auto no-scrollbar scrollbar-none whitespace-nowrap scroll-smooth"
           aria-label={t("nav.categoriesAndMenu")}
         >
           <div className="flex items-center gap-1 shrink-0">
@@ -254,10 +236,10 @@ export default function Navbar() {
               to="/products?sortBy=popularity"
               className={({ isActive }) =>
                 cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors shrink-0 flex items-center gap-1",
+                  "px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors shrink-0 flex items-center gap-1",
                   isActive || location.search.includes("popularity")
-                    ? "bg-amber-500/20 text-amber-300"
-                    : "text-amber-400 hover:bg-amber-400/10"
+                    ? "bg-amber-100/80 text-amber-900 border border-amber-300"
+                    : "text-amber-800 hover:bg-amber-50"
                 )
               }
             >
@@ -283,15 +265,17 @@ export default function Navbar() {
             </NavLink>
           </div>
 
-          <div className="h-4 w-px bg-slate-800 mx-2 shrink-0" aria-hidden="true" />
+          <div className="h-4 w-px bg-stone-200 mx-1.5 shrink-0" aria-hidden="true" />
 
           <div className="flex items-center gap-1 shrink-0 ms-auto">
             <NavLink
               to="/recommendations"
               className={({ isActive }) =>
                 cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 flex items-center gap-1.5",
-                  isActive ? "bg-cyan-500/20 text-cyan-300" : "text-cyan-400 hover:bg-white/5"
+                  "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors shrink-0 flex items-center gap-1.5",
+                  isActive
+                    ? "bg-teal-700 text-white"
+                    : "bg-teal-50 text-teal-800 hover:bg-teal-100 ring-1 ring-teal-200/80"
                 )
               }
             >
@@ -302,7 +286,7 @@ export default function Navbar() {
               {t("common.compare")}
             </NavLink>
             <NavLink to="/orders/track" className={navClass}>
-              Track Order
+              {t("nav.trackOrder")}
             </NavLink>
           </div>
         </nav>

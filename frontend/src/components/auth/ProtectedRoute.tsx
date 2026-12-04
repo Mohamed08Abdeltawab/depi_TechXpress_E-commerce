@@ -22,10 +22,9 @@ export function RequireAdmin() {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  // Wait until user profile is loaded if token exists but user object hasn't hydrated yet
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-xs font-bold text-slate-500">
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2] text-xs font-bold text-zinc-500">
         {t("common.verifyingPermissions")}
       </div>
     );

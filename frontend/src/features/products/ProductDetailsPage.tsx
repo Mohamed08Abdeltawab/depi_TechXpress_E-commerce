@@ -119,7 +119,7 @@ export default function ProductDetailsPage() {
   if (loading) {
     return (
       <div className="py-28 text-center space-y-4">
-        <Cpu className="w-12 h-12 text-indigo-600 animate-spin mx-auto" />
+        <Cpu className="w-12 h-12 text-orange-700 animate-spin mx-auto" />
         <h3 className="font-bold text-lg">{t("productDetails.loading")}</h3>
       </div>
     );
@@ -129,8 +129,8 @@ export default function ProductDetailsPage() {
     return (
       <div className="py-28 text-center max-w-md mx-auto px-4 space-y-4">
         <h2 className="text-2xl font-black">{t("productDetails.notFoundTitle")}</h2>
-        <p className="text-xs text-slate-500">{t("productDetails.notFoundDesc")}</p>
-        <Link to="/products" className="inline-flex items-center gap-2 bg-indigo-600 text-white font-bold rounded-full px-6 py-3 text-xs">
+        <p className="text-xs text-zinc-500">{t("productDetails.notFoundDesc")}</p>
+        <Link to="/products" className="inline-flex items-center gap-2 btn-gradient-primary font-bold rounded-full px-6 py-3 text-xs">
           <span>{t("productDetails.returnCatalog")}</span>
           <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
         </Link>
@@ -157,16 +157,16 @@ export default function ProductDetailsPage() {
     .slice(0, 4);
 
   return (
-    <div className="pb-24 bg-slate-50 dark:bg-slate-950">
+    <div className="pb-24 bg-[#F7F6F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 flex-wrap" aria-label={t("productDetails.breadcrumbAria")}>
-          <Link to="/" className="hover:text-indigo-600">{t("common.home")}</Link>
+        <nav className="flex items-center gap-2 text-xs font-semibold text-zinc-400 flex-wrap" aria-label={t("productDetails.breadcrumbAria")}>
+          <Link to="/" className="hover:text-orange-700">{t("common.home")}</Link>
           <span>/</span>
-          <Link to="/products" className="hover:text-indigo-600">{t("common.catalog")}</Link>
+          <Link to="/products" className="hover:text-orange-700">{t("common.catalog")}</Link>
           <span>/</span>
-          <Link to={`/products?categoryId=${product.categoryId}`} className="hover:text-indigo-600">{product.categoryName}</Link>
+          <Link to={`/products?categoryId=${product.categoryId}`} className="hover:text-orange-700">{product.categoryName}</Link>
           <span>/</span>
-          <span className="text-slate-900 dark:text-white font-bold truncate max-w-xs">{product.name}</span>
+          <span className="text-zinc-900 font-bold truncate max-w-xs">{product.name}</span>
         </nav>
       </div>
 
@@ -175,7 +175,7 @@ export default function ProductDetailsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Gallery Column */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex items-center justify-center shadow-sm">
+              <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-white border border-stone-200 p-6 flex items-center justify-center shadow-xs">
                 <img
                   key={activeImgIndex}
                   src={images[activeImgIndex]}
@@ -184,7 +184,7 @@ export default function ProductDetailsPage() {
                   onClick={() => setIsLightboxOpen(true)}
                 />
                 <div className={`absolute top-4 ${isRTL ? "right-4" : "left-4"} flex flex-col gap-1.5`}>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-zinc-800 border border-stone-200 shadow-2xs">
                     {activeCondition}
                   </span>
                   {discount > 0 && (
@@ -196,8 +196,8 @@ export default function ProductDetailsPage() {
                 <div className={`absolute top-4 ${isRTL ? "left-4" : "right-4"} flex items-center gap-2`}>
                   <button
                     type="button"
-                    className={`w-10 h-10 rounded-full bg-white/90 dark:bg-slate-800 shadow border border-slate-200 dark:border-slate-700 flex items-center justify-center cursor-pointer ${
-                      isFav ? "text-rose-500" : "text-slate-400"
+                    className={`w-10 h-10 rounded-full bg-white/90 shadow border border-stone-200 flex items-center justify-center cursor-pointer ${
+                      isFav ? "text-rose-500" : "text-zinc-400"
                     }`}
                     onClick={() => toggleWishlist(product.id)}
                   >
@@ -205,7 +205,7 @@ export default function ProductDetailsPage() {
                   </button>
                   <button
                     type="button"
-                    className="w-10 h-10 rounded-full bg-white/90 dark:bg-slate-800 shadow border border-slate-200 dark:border-slate-700 flex items-center justify-center cursor-pointer"
+                    className="w-10 h-10 rounded-full bg-white/90 shadow border border-stone-200 flex items-center justify-center cursor-pointer"
                     onClick={() => setIsLightboxOpen(true)}
                   >
                     <ZoomIn className="w-5 h-5" />
@@ -216,14 +216,14 @@ export default function ProductDetailsPage() {
                   <>
                     <button
                       type="button"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-800 shadow flex items-center justify-center cursor-pointer"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow flex items-center justify-center cursor-pointer"
                       onClick={() => setActiveImgIndex((p) => (p - 1 + images.length) % images.length)}
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
                     <button
                       type="button"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-slate-800 shadow flex items-center justify-center cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 shadow flex items-center justify-center cursor-pointer"
                       onClick={() => setActiveImgIndex((p) => (p + 1) % images.length)}
                     >
                       <ChevronRight className="w-5 h-5" />
@@ -239,8 +239,8 @@ export default function ProductDetailsPage() {
                       key={idx}
                       type="button"
                       onClick={() => setActiveImgIndex(idx)}
-                      className={`w-16 h-16 rounded-xl border-2 p-1 bg-white dark:bg-slate-900 shrink-0 cursor-pointer ${
-                        activeImgIndex === idx ? "border-indigo-600" : "border-slate-200 dark:border-slate-800 opacity-60"
+                      className={`w-16 h-16 rounded-xl border-2 p-1 bg-white shrink-0 cursor-pointer ${
+                        activeImgIndex === idx ? "border-orange-600" : "border-stone-200 opacity-60"
                       }`}
                     >
                       <img src={imgUrl} alt="" className="w-full h-full object-contain" />
@@ -253,8 +253,8 @@ export default function ProductDetailsPage() {
             {/* Purchase Column */}
             <div className="lg:col-span-6 space-y-5">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800">{product.categoryName}</span>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600">{product.brandName}</span>
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-stone-100">{product.categoryName}</span>
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">{product.brandName}</span>
                 {activeInStock ? (
                   <span className="text-xs text-emerald-600 font-extrabold flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -266,8 +266,8 @@ export default function ProductDetailsPage() {
               </div>
 
               <div>
-                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight">{product.name}</h1>
-                <div className="flex items-center gap-3 text-xs text-slate-400 mt-2 font-mono">
+                <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 leading-tight">{product.name}</h1>
+                <div className="flex items-center gap-3 text-xs text-zinc-400 mt-2 font-mono">
                   <span>SKU: {activeSku}</span>
                   <span>•</span>
                   <span>{activeWarranty > 0 ? t("productDetails.warrantyMonths", { count: activeWarranty }) : t("productDetails.noWarranty")}</span>
@@ -280,19 +280,19 @@ export default function ProductDetailsPage() {
                     <Star
                       key={i}
                       className={`w-4 h-4 ${
-                        i < Math.round(product.averageRating || 0) ? "fill-amber-400 text-amber-400" : "text-slate-300"
+                        i < Math.round(product.averageRating || 0) ? "fill-amber-400 text-amber-400" : "text-stone-300"
                       }`}
                     />
                   ))}
                 </div>
                 <span className="font-bold">{(product.averageRating ?? 0).toFixed(1)} / 5.0</span>
-                <span className="text-slate-400">{t("productDetails.reviewCount", { count: product.reviewCount ?? reviews.length })}</span>
+                <span className="text-zinc-400">{t("productDetails.reviewCount", { count: product.reviewCount ?? reviews.length })}</span>
               </div>
 
               {/* Variants Selector */}
               {product.variants && product.variants.length > 0 && (
                 <div className="space-y-2">
-                  <span className="text-xs font-bold uppercase text-slate-500 block">{t("productDetails.configuration")}</span>
+                  <span className="text-xs font-bold uppercase text-zinc-500 block">{t("productDetails.configuration")}</span>
                   <div className="flex flex-wrap gap-2">
                     {product.variants.map((v) => {
                       const active = selectedVariant?.id === v.id;
@@ -306,12 +306,12 @@ export default function ProductDetailsPage() {
                           }}
                           className={`px-3 py-2 rounded-xl border text-left text-xs transition-all cursor-pointer ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-200 ring-1 ring-indigo-500"
-                              : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300"
+                              ? "border-orange-600 bg-orange-50 text-orange-800 ring-1 ring-orange-500"
+                              : "border-stone-200 bg-white hover:border-stone-300"
                           }`}
                         >
                           <div className="font-bold">{v.name}</div>
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-[11px] text-zinc-500">
                             {v.finalPrice.toLocaleString()} EGP {!v.inStock ? "• Out of Stock" : ""}
                           </div>
                         </button>
@@ -322,13 +322,13 @@ export default function ProductDetailsPage() {
               )}
 
               {/* Price Box */}
-              <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-800">
+              <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200">
                 <div className="flex items-baseline gap-3">
                   <span className="text-3xl font-black">
-                    {activePrice.toLocaleString()} <span className="text-sm text-slate-500">{t("common.egp")}</span>
+                    {activePrice.toLocaleString()} <span className="text-sm text-zinc-500">{t("common.egp")}</span>
                   </span>
                   {originalPrice > activePrice && (
-                    <s className="text-sm text-slate-400">{originalPrice.toLocaleString()} EGP</s>
+                    <s className="text-sm text-zinc-400">{originalPrice.toLocaleString()} EGP</s>
                   )}
                 </div>
                 {discount > 0 && (
@@ -338,19 +338,19 @@ export default function ProductDetailsPage() {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200/60 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-teal-50/60 border border-teal-200/70 text-xs">
                 <div className="flex items-start gap-2">
-                  <Eye className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <Eye className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block">{t("productDetails.inspectTitle")}</strong>
-                    <span className="text-[11px] text-slate-600 dark:text-slate-300">{t("productDetails.inspectDesc")}</span>
+                    <span className="text-[11px] text-zinc-600">{t("productDetails.inspectDesc")}</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block">{activeWarranty} Months Warranty</strong>
-                    <span className="text-[11px] text-slate-600 dark:text-slate-300">{t("productDetails.warrantyDesc")}</span>
+                    <span className="text-[11px] text-zinc-600">{t("productDetails.warrantyDesc")}</span>
                   </div>
                 </div>
               </div>
@@ -358,7 +358,7 @@ export default function ProductDetailsPage() {
               {/* Quantity & Actions */}
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex items-center border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-900 h-12">
+                  <div className="flex items-center border border-stone-300 rounded-xl bg-white h-12">
                     <button
                       type="button"
                       className="w-10 h-full font-bold cursor-pointer"
@@ -379,7 +379,7 @@ export default function ProductDetailsPage() {
                   <button
                     type="button"
                     disabled={!activeInStock}
-                    className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold h-12 rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400"
+                    className="flex-1 btn-gradient-primary font-extrabold h-12 rounded-xl flex items-center justify-center gap-2 cursor-pointer disabled:bg-zinc-400"
                     onClick={() => addToCart(product, quantity, "", selectedVariant)}
                   >
                     <ShoppingBag className="w-5 h-5" />
@@ -399,7 +399,7 @@ export default function ProductDetailsPage() {
                     type="button"
                     disabled={!activeInStock}
                     onClick={() => openCheckoutWithProduct(product)}
-                    className="bg-slate-900 text-white font-bold h-10 rounded-xl text-xs cursor-pointer disabled:opacity-40"
+                    className="bg-zinc-900 text-white font-bold h-10 rounded-xl text-xs cursor-pointer disabled:opacity-40"
                   >
                     {t("productDetails.instantCod")}
                   </button>
@@ -407,7 +407,7 @@ export default function ProductDetailsPage() {
                     type="button"
                     onClick={() => toggleCompare(product.id)}
                     className={`h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
-                      isComp ? "bg-indigo-50 border-indigo-400 text-indigo-700" : "border-slate-300 dark:border-slate-700"
+                      isComp ? "bg-teal-50 border-teal-500 text-teal-800" : "border-stone-300"
                     }`}
                   >
                     <Scale className="w-4 h-4" />
@@ -417,13 +417,13 @@ export default function ProductDetailsPage() {
               </div>
 
               {/* Shipping Estimator */}
-              <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs space-y-2">
+              <div className="p-4 rounded-2xl bg-stone-100 text-xs space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-indigo-600" /> {t("productDetails.shippingCalc")}
+                    <Truck className="w-4 h-4 text-orange-700" /> {t("productDetails.shippingCalc")}
                   </span>
                   <select
-                    className="h-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
+                    className="h-8 px-2 rounded-lg border border-stone-300 bg-white font-bold"
                     value={selectedGov.id}
                     onChange={(e) => {
                       const g = shippingZones.find((z) => z.id === e.target.value);
@@ -435,7 +435,7 @@ export default function ProductDetailsPage() {
                     ))}
                   </select>
                 </div>
-                <p className="text-slate-500">
+                <p className="text-zinc-500">
                   Estimated delivery to {language === "ar" ? selectedGov.nameAr : selectedGov.name}: {selectedGov.days} • Fee:{" "}
                   {selectedGov.shipping === 0 || (selectedGov.freeShippingThreshold && activePrice >= selectedGov.freeShippingThreshold)
                     ? t("common.free")
@@ -446,26 +446,26 @@ export default function ProductDetailsPage() {
           </div>
 
           {/* Specifications */}
-          <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="mt-14 pt-10 border-t border-stone-200 space-y-6">
             <h2 className="text-xl font-black flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-indigo-600" /> {t("productDetails.fullSpecsTitle")}
+              <Cpu className="w-5 h-5 text-orange-700" /> {t("productDetails.fullSpecsTitle")}
             </h2>
             {product.specifications.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {product.specifications.map((s, i) => (
-                  <div key={i} className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-[11px] font-bold text-indigo-600 uppercase block">{s.name}</span>
+                  <div key={i} className="p-4 rounded-2xl bg-white border border-stone-200">
+                    <span className="text-[11px] font-bold text-orange-700 uppercase block">{s.name}</span>
                     <span className="text-xs font-extrabold">{s.value}</span>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-400">{t("productDetails.specsPending")}</p>
+              <p className="text-xs text-zinc-400">{t("productDetails.specsPending")}</p>
             )}
             {product.description && (
-              <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-2">
                 <h3 className="font-bold text-sm">{t("productDetails.overviewTitle")}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed whitespace-pre-line">
                   {product.description}
                 </p>
               </div>
@@ -474,18 +474,18 @@ export default function ProductDetailsPage() {
 
           {/* Compatible Accessories */}
           {product.relatedProducts && product.relatedProducts.length > 0 && (
-            <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-12 pt-8 border-t border-stone-200">
               <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-                <PackageCheck className="w-5 h-5 text-indigo-600" /> Compatible Accessories & Bundles
+                <PackageCheck className="w-5 h-5 text-orange-700" /> Compatible Accessories & Bundles
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {product.relatedProducts.map((rp) => (
                   <Link
                     key={rp.id}
                     to={`/products/${rp.id}`}
-                    className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-colors"
+                    className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-orange-400 transition-colors"
                   >
-                    <span className="text-[10px] font-bold uppercase text-indigo-600">{rp.relationType}</span>
+                    <span className="text-[10px] font-bold uppercase text-orange-700">{rp.relationType}</span>
                     {rp.primaryImageUrl && (
                       <img src={rp.primaryImageUrl} alt={rp.name} className="h-24 mx-auto object-contain my-2" />
                     )}
@@ -498,20 +498,20 @@ export default function ProductDetailsPage() {
           )}
 
           {/* Customer Reviews */}
-          <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800 space-y-6">
+          <div className="mt-14 pt-10 border-t border-stone-200 space-y-6">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h2 className="text-xl font-black">{t("productDetails.customerReviews", { count: reviews.length })}</h2>
-              <div className="text-xs text-slate-500">{t("productDetails.verifiedBuyerBadge")}</div>
+              <div className="text-xs text-zinc-500">{t("productDetails.verifiedBuyerBadge")}</div>
             </div>
 
             {isAuthenticated && (
-              <form onSubmit={handleSubmitReview} className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+              <form onSubmit={handleSubmitReview} className="p-5 rounded-2xl bg-white border border-stone-200 space-y-3">
                 <div className="font-bold text-xs">{t("productDetails.writeReview")}</div>
                 <div className="flex items-center gap-3 flex-wrap">
                   <select
                     value={reviewRating}
                     onChange={(e) => setReviewRating(Number(e.target.value))}
-                    className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold bg-white dark:bg-slate-950"
+                    className="h-9 px-3 rounded-xl border border-stone-200 text-xs font-bold bg-white"
                   >
                     {[5, 4, 3, 2, 1].map((n) => (
                       <option key={n} value={n}>{t("productDetails.stars", { count: n })}</option>
@@ -522,7 +522,7 @@ export default function ProductDetailsPage() {
                     placeholder={t("productDetails.reviewHeadlinePlaceholder")}
                     value={reviewTitle}
                     onChange={(e) => setReviewTitle(e.target.value)}
-                    className="flex-1 min-w-[200px] h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-slate-950"
+                    className="flex-1 min-w-[200px] h-9 px-3 rounded-xl border border-stone-200 text-xs bg-white"
                   />
                 </div>
                 <textarea
@@ -531,12 +531,12 @@ export default function ProductDetailsPage() {
                   placeholder={t("productDetails.reviewBodyPlaceholder")}
                   value={reviewComment}
                   onChange={(e) => setReviewComment(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-slate-950"
+                  className="w-full p-3 rounded-xl border border-stone-200 text-xs bg-white"
                 />
                 <button
                   type="submit"
                   disabled={submittingReview}
-                  className="px-5 h-9 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                  className="px-5 h-9 rounded-xl btn-gradient-primary text-xs font-bold cursor-pointer disabled:opacity-50"
                 >
                   {submittingReview ? t("common.submitting") : t("productDetails.publishReview")}
                 </button>
@@ -545,10 +545,10 @@ export default function ProductDetailsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {reviews.length === 0 ? (
-                <p className="text-xs text-slate-400">{t("productDetails.noReviews")}</p>
+                <p className="text-xs text-zinc-400">{t("productDetails.noReviews")}</p>
               ) : (
                 reviews.map((rev) => (
-                  <div key={rev.id} className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <div key={rev.id} className="p-4 rounded-2xl bg-white border border-stone-200 space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
                         <span className="font-bold">{rev.authorName}</span>
@@ -561,8 +561,8 @@ export default function ProductDetailsPage() {
                       <span className="text-amber-500 font-bold">{rev.rating} ★</span>
                     </div>
                     {rev.title && <div className="font-bold text-xs">{rev.title}</div>}
-                    <p className="text-xs text-slate-600 dark:text-slate-300">{rev.comment}</p>
-                    <div className="text-[10px] text-slate-400">{new Date(rev.createdAt).toLocaleDateString()}</div>
+                    <p className="text-xs text-zinc-600">{rev.comment}</p>
+                    <div className="text-[10px] text-zinc-400">{new Date(rev.createdAt).toLocaleDateString()}</div>
                   </div>
                 ))
               )}
@@ -571,10 +571,10 @@ export default function ProductDetailsPage() {
 
           {/* Similar Hardware */}
           {fallbackRelated.length > 0 && (
-            <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
+            <div className="mt-14 pt-10 border-t border-stone-200">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-black">{t("productDetails.relatedTitle")}</h2>
-                <Link to="/products" className="text-xs font-bold text-indigo-600 hover:underline">
+                <Link to="/products" className="text-xs font-bold text-orange-700 hover:underline">
                   {t("productDetails.browseAll")} →
                 </Link>
               </div>

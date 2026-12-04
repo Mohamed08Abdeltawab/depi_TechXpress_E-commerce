@@ -66,51 +66,51 @@ export default function OrderConfirmationPage() {
   const guestToken = orderData?.guestAccessToken as string | undefined;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-10 sm:py-16">
+    <div className="min-h-screen bg-[#F7F6F2] py-10 sm:py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center">
           <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
             <CheckCircle2 className="w-10 h-10" />
           </div>
-          <span className="text-xs font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200">
+          <span className="text-xs font-black uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
             {isVerifyingStripe ? t("orderConfirm.verifyingPayment") : t("orderConfirm.badge")}
           </span>
           <h1 className="text-2xl sm:text-4xl font-black mt-3">
             {t("orderConfirm.thankYou", { name: customerName })}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto mt-2">
+          <p className="text-xs sm:text-sm text-zinc-500 max-w-lg mx-auto mt-2">
             {t("orderConfirm.desc")}
           </p>
 
-          <div className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
-            <span className="text-slate-400">{t("orderConfirm.trackingNumber")}</span>
-            <span className="font-mono font-black text-indigo-600 select-all">#{orderNumber}</span>
+          <div className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm">
+            <span className="text-zinc-500">{t("orderConfirm.trackingNumber")}</span>
+            <span className="font-mono font-black text-orange-700 select-all">#{orderNumber}</span>
           </div>
         </div>
 
         {guestToken && (
-          <div className="p-5 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 space-y-2 text-xs">
-            <div className="font-black text-amber-900 dark:text-amber-200 flex items-center gap-2">
+          <div className="p-5 rounded-3xl bg-amber-50 border border-amber-200 space-y-2 text-xs">
+            <div className="font-black text-amber-900 flex items-center gap-2">
               <KeyRound className="w-4 h-4" /> {t("orderConfirm.guestTokenTitle")}
             </div>
-            <p className="text-amber-800 dark:text-amber-300">
+            <p className="text-amber-800">
               {t("orderConfirm.guestTokenDesc", { orderNumber })}
             </p>
             <div className="flex flex-wrap items-center gap-2">
-              <code className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border font-mono font-bold select-all">{guestToken}</code>
+              <code className="px-3 py-1.5 rounded-lg bg-white border font-mono font-bold select-all">{guestToken}</code>
               <button
                 type="button"
                 onClick={() => {
                   void navigator.clipboard.writeText(guestToken);
                   toast.success(t("orderConfirm.tokenCopied"));
                 }}
-                className="px-3 h-8 rounded-lg bg-slate-900 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 h-8 rounded-lg bg-zinc-900 text-white font-bold inline-flex items-center gap-1 cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" /> {t("payment.copy")}
               </button>
               <Link
                 to={`/orders/track?orderNumber=${encodeURIComponent(orderNumber)}&token=${encodeURIComponent(guestToken)}`}
-                className="px-3 h-8 rounded-lg bg-indigo-600 text-white font-bold inline-flex items-center"
+                className="px-3 h-8 rounded-lg btn-gradient-primary font-bold inline-flex items-center"
               >
                 {t("orderConfirm.openTracker")}
               </Link>
@@ -118,38 +118,38 @@ export default function OrderConfirmationPage() {
           </div>
         )}
 
-        <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h2 className="text-xs font-extrabold uppercase text-slate-400 mb-4 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-indigo-600" /> {t("orderConfirm.pipelineTitle")}
+        <div className="p-6 rounded-3xl bg-white border border-stone-200">
+          <h2 className="text-xs font-extrabold uppercase text-zinc-500 mb-4 flex items-center gap-2">
+            <Clock className="w-4 h-4 text-orange-700" /> {t("orderConfirm.pipelineTitle")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-            <div><strong>1. {t("orderConfirm.step1Title")}</strong><div className="text-slate-500">{t("orderConfirm.step1Desc")}</div></div>
-            <div><strong>2. {t("orderConfirm.step2Title")}</strong><div className="text-slate-500">{t("orderConfirm.step2Desc")}</div></div>
-            <div className="opacity-60"><strong>3. {t("orderConfirm.step3Title")}</strong><div className="text-slate-500">{t("orderConfirm.step3Desc", { gov: governorate })}</div></div>
-            <div className="opacity-60"><strong>4. {t("orderConfirm.step4Title")}</strong><div className="text-slate-500">{t("orderConfirm.step4Desc")}</div></div>
+            <div><strong>1. {t("orderConfirm.step1Title")}</strong><div className="text-zinc-500">{t("orderConfirm.step1Desc")}</div></div>
+            <div><strong>2. {t("orderConfirm.step2Title")}</strong><div className="text-zinc-500">{t("orderConfirm.step2Desc")}</div></div>
+            <div className="opacity-60"><strong>3. {t("orderConfirm.step3Title")}</strong><div className="text-zinc-500">{t("orderConfirm.step3Desc", { gov: governorate })}</div></div>
+            <div className="opacity-60"><strong>4. {t("orderConfirm.step4Title")}</strong><div className="text-zinc-500">{t("orderConfirm.step4Desc")}</div></div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="font-bold uppercase text-slate-400 flex items-center gap-1.5"><Truck className="w-4 h-4 text-indigo-600" /> {t("orderConfirm.deliveryDetails")}</div>
+          <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-2">
+            <div className="font-bold uppercase text-zinc-500 flex items-center gap-1.5"><Truck className="w-4 h-4 text-orange-700" /> {t("orderConfirm.deliveryDetails")}</div>
             <div className="flex justify-between"><span>{t("orderConfirm.recipient")}</span><strong>{customerName}</strong></div>
             {orderData?.phone && <div className="flex justify-between"><span>{t("orderConfirm.phoneLabel")}</span><strong>{orderData.phone}</strong></div>}
             <div className="flex justify-between"><span>{t("orderConfirm.destination")}</span><strong>{governorate} {orderData?.street ? `— ${orderData.street}` : ""}</strong></div>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="font-bold uppercase text-slate-400 flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-600" /> {t("orderConfirm.paymentWarranties")}</div>
+          <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-2">
+            <div className="font-bold uppercase text-zinc-500 flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-600" /> {t("orderConfirm.paymentWarranties")}</div>
             <div className="flex justify-between"><span>{t("orderConfirm.method")}</span><strong>{paymentMethod === "CashOnDelivery" ? t("paymentMethod.CashOnDelivery") : paymentMethod === "InstaPay" ? t("paymentMethod.InstaPay") : paymentMethod === "SmartWallet" ? t("paymentMethod.SmartWallet") : paymentMethod}</strong></div>
-            <div className="flex justify-between"><span>{t("orderConfirm.total")}</span><strong className="text-indigo-600 text-base">{totalAmount.toLocaleString()} EGP</strong></div>
+            <div className="flex justify-between"><span>{t("orderConfirm.total")}</span><strong className="text-orange-700 text-base">{totalAmount.toLocaleString()} EGP</strong></div>
           </div>
         </div>
 
         {items.length > 0 && (
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
-            <h3 className="font-bold uppercase text-slate-400">{t("orderConfirm.itemsCount", { count: items.length })}</h3>
+          <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-3 text-xs">
+            <h3 className="font-bold uppercase text-zinc-500">{t("orderConfirm.itemsCount", { count: items.length })}</h3>
             {items.map((item: any, idx: number) => (
-              <div key={idx} className="flex justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0">
+              <div key={idx} className="flex justify-between py-2 border-b border-stone-100 last:border-0">
                 <span>{item.name} × {item.quantity}</span>
                 <strong>{((item.price || 0) * (item.quantity || 1)).toLocaleString()} EGP</strong>
               </div>
@@ -159,15 +159,15 @@ export default function OrderConfirmationPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-3">
-            <Link to="/products" className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+            <Link to="/products" className="inline-flex items-center gap-2 px-5 h-11 rounded-xl btn-gradient-primary text-xs font-bold">
               <ShoppingBag className="w-4 h-4" /> {t("cartPage.continueShopping")}
             </Link>
             {orderData?.orderId ? (
-              <Link to={`/orders/${orderData.orderId}`} className="inline-flex items-center px-5 h-11 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold">
+              <Link to={`/orders/${orderData.orderId}`} className="inline-flex items-center px-5 h-11 rounded-xl border border-stone-200 bg-white text-xs font-bold">
                 {t("orderConfirm.viewOrderDetails")}
               </Link>
             ) : (
-              <Link to="/orders" className="inline-flex items-center px-5 h-11 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold">
+              <Link to="/orders" className="inline-flex items-center px-5 h-11 rounded-xl border border-stone-200 bg-white text-xs font-bold">
                 {t("orderConfirm.viewAllOrders")}
               </Link>
             )}

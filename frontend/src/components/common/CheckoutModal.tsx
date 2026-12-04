@@ -165,22 +165,22 @@ export default function CheckoutModal() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-zinc-900/50 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
         onClick={() => setIsCheckoutOpen(false)}
       />
 
-      <div className="relative z-10 w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8 animate-in zoom-in-95 duration-200">
-        <div className="flex items-start justify-between p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/70">
+      <div className="relative z-10 w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden my-8 animate-in zoom-in-95 duration-200">
+        <div className="flex items-start justify-between p-5 sm:p-6 border-b border-stone-200 bg-[#EFECE6]/90">
           <div>
-            <h3 className="font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">
+            <h3 className="font-extrabold text-lg sm:text-xl text-zinc-900">
               {t("checkoutModal.title")}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-zinc-500 mt-1">
               {t("checkoutModal.subtitle")}
             </p>
           </div>
           <button
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 text-slate-700 dark:text-slate-200 transition-colors text-sm font-bold cursor-pointer"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-white hover:bg-stone-200/80 text-zinc-700 border border-stone-200 transition-colors text-sm font-bold cursor-pointer"
             type="button"
             onClick={() => setIsCheckoutOpen(false)}
             aria-label={t("checkoutModal.close")}
@@ -191,25 +191,25 @@ export default function CheckoutModal() {
 
         {completedOrder ? (
           <div className="p-6 sm:p-8 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
+            <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-3xl">
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
-            <h3 className="font-extrabold text-xl text-slate-900 dark:text-white">
+            <h3 className="font-extrabold text-xl text-zinc-900">
               {t("checkoutModal.successTitle")}
             </h3>
 
-            <div className="bg-indigo-50 dark:bg-indigo-950/60 border-2 border-dashed border-indigo-300 rounded-2xl p-4 my-4 text-indigo-950 dark:text-indigo-100">
-              <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">{t("checkoutModal.trackingCode")}</span>
-              <div className="text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400 tracking-wider my-1">
+            <div className="bg-teal-50/70 border-2 border-dashed border-teal-300 rounded-2xl p-4 my-4 text-teal-950">
+              <span className="text-xs font-semibold text-teal-700">{t("checkoutModal.trackingCode")}</span>
+              <div className="text-2xl sm:text-3xl font-black text-orange-700 tracking-wider my-1">
                 #{completedOrder.orderRef}
               </div>
-              <small className="text-[11px] text-indigo-700 dark:text-indigo-300">
+              <small className="text-[11px] text-teal-800">
                 {t("checkoutModal.keepCode")}
               </small>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-md mx-auto">
               {t("checkoutModal.fulfillmentDesc")}
             </p>
 
@@ -226,7 +226,7 @@ export default function CheckoutModal() {
 
               <button
                 type="button"
-                className="w-full border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold h-10 rounded-xl text-xs transition-colors cursor-pointer"
+                className="w-full border border-stone-200 hover:bg-[#F7F6F2] text-zinc-700 font-bold h-10 rounded-xl text-xs transition-colors cursor-pointer"
                 onClick={() => {
                   setCompletedOrder(null);
                   setIsCheckoutOpen(false);
@@ -239,8 +239,8 @@ export default function CheckoutModal() {
         ) : (
           <form className="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto" onSubmit={handleSubmit}>
             {!isAuthenticated && (
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                   <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
                   Sign in is required to complete your order.
                 </span>
@@ -248,7 +248,7 @@ export default function CheckoutModal() {
                   to="/login"
                   state={{ from: location }}
                   onClick={() => setIsCheckoutOpen(false)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-gradient-primary text-xs font-bold"
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>{t("common.signIn")}</span>
@@ -257,14 +257,14 @@ export default function CheckoutModal() {
             )}
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-800 dark:text-slate-100">{t("checkoutModal.fullName")}</label>
+              <label className="text-xs font-bold text-zinc-800">{t("checkoutModal.fullName")}</label>
               <input
                 type="text"
                 placeholder={t("checkoutModal.fullNamePlaceholder")}
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 className={`w-full h-11 px-3.5 rounded-xl border text-sm outline-none transition-colors ${
-                  formErrors.name ? "border-rose-500 focus:border-rose-500" : "border-slate-300 dark:border-slate-700 focus:border-indigo-600"
+                  formErrors.name ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-orange-600"
                 }`}
               />
               {formErrors.name && (
@@ -273,7 +273,7 @@ export default function CheckoutModal() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-800 dark:text-slate-100">{t("checkoutModal.phone")}</label>
+              <label className="text-xs font-bold text-zinc-800">{t("checkoutModal.phone")}</label>
               <div className="relative">
                 <input
                   type="tel"
@@ -281,10 +281,10 @@ export default function CheckoutModal() {
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   className={`w-full h-11 px-3.5 ${isRTL ? "pl-10" : "pr-10"} rounded-xl border text-sm outline-none transition-colors ${
-                    formErrors.phone ? "border-rose-500 focus:border-rose-500" : "border-slate-300 dark:border-slate-700 focus:border-indigo-600"
+                    formErrors.phone ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-orange-600"
                   }`}
                 />
-                <Phone className={`w-4 h-4 text-slate-400 absolute ${isRTL ? "left-3.5" : "right-3.5"} top-1/2 -translate-y-1/2 pointer-events-none`} />
+                <Phone className={`w-4 h-4 text-zinc-400 absolute ${isRTL ? "left-3.5" : "right-3.5"} top-1/2 -translate-y-1/2 pointer-events-none`} />
               </div>
               {formErrors.phone && (
                 <span className="text-[11px] font-semibold text-rose-500">{formErrors.phone}</span>
@@ -292,14 +292,14 @@ export default function CheckoutModal() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-800 dark:text-slate-100">{t("checkoutModal.gov")}</label>
+              <label className="text-xs font-bold text-zinc-800">{t("checkoutModal.gov")}</label>
               <select
                 value={selectedGov.id}
                 onChange={(e) => {
                   const g = EGYPT_GOVERNORATES.find((gov) => gov.id === e.target.value);
                   if (g) setSelectedGov(g);
                 }}
-                className="w-full h-11 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-600 cursor-pointer"
+                className="w-full h-11 px-3 rounded-xl border border-stone-300 bg-white text-sm font-medium text-zinc-800 outline-none focus:border-orange-600 cursor-pointer"
               >
                 {EGYPT_GOVERNORATES.map((gov) => (
                   <option key={gov.id} value={gov.id}>
@@ -310,14 +310,14 @@ export default function CheckoutModal() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-slate-800 dark:text-slate-100">{t("checkoutModal.address")}</label>
+              <label className="text-xs font-bold text-zinc-800">{t("checkoutModal.address")}</label>
               <input
                 type="text"
                 placeholder={t("checkoutModal.addressPlaceholder")}
                 value={customerAddress}
                 onChange={(e) => setCustomerAddress(e.target.value)}
                 className={`w-full h-11 px-3.5 rounded-xl border text-sm outline-none transition-colors ${
-                  formErrors.address ? "border-rose-500 focus:border-rose-500" : "border-slate-300 dark:border-slate-700 focus:border-indigo-600"
+                  formErrors.address ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-orange-600"
                 }`}
               />
               {formErrors.address && (
@@ -326,12 +326,12 @@ export default function CheckoutModal() {
             </div>
 
             <div className="pt-2 space-y-2.5">
-              <label className="text-xs font-bold text-slate-800 dark:text-slate-100 block">{t("checkoutModal.paymentMethod")}</label>
+              <label className="text-xs font-bold text-zinc-800 block">{t("checkoutModal.paymentMethod")}</label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <label className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
                   paymentGroup === "CashOnDelivery"
-                    ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50 text-slate-900 dark:text-white ring-1 ring-indigo-500"
-                    : "border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+                    ? "border-orange-600 bg-orange-50/70 text-zinc-900 ring-1 ring-orange-500"
+                    : "border-stone-200 text-zinc-600"
                 }`}>
                   <input
                     type="radio"
@@ -339,15 +339,15 @@ export default function CheckoutModal() {
                     value="CashOnDelivery"
                     checked={paymentGroup === "CashOnDelivery"}
                     onChange={() => setPaymentGroup("CashOnDelivery")}
-                    className="accent-indigo-600 shrink-0"
+                    className="accent-orange-700 shrink-0"
                   />
                   <span>{t("checkoutModal.codOption")}</span>
                 </label>
 
                 <label className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
                   paymentGroup === "Digital"
-                    ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50 text-slate-900 dark:text-white ring-1 ring-indigo-500"
-                    : "border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+                    ? "border-orange-600 bg-orange-50/70 text-zinc-900 ring-1 ring-orange-500"
+                    : "border-stone-200 text-zinc-600"
                 }`}>
                   <input
                     type="radio"
@@ -355,15 +355,15 @@ export default function CheckoutModal() {
                     value="Digital"
                     checked={paymentGroup === "Digital"}
                     onChange={() => setPaymentGroup("Digital")}
-                    className="accent-indigo-600 shrink-0"
+                    className="accent-orange-700 shrink-0"
                   />
                   <span>{t("checkoutModal.walletOrInstapayOption")}</span>
                 </label>
 
                 <label className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
                   paymentGroup === "Stripe"
-                    ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/50 text-slate-900 dark:text-white ring-1 ring-indigo-500"
-                    : "border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+                    ? "border-orange-600 bg-orange-50/70 text-zinc-900 ring-1 ring-orange-500"
+                    : "border-stone-200 text-zinc-600"
                 }`}>
                   <input
                     type="radio"
@@ -371,22 +371,22 @@ export default function CheckoutModal() {
                     value="Stripe"
                     checked={paymentGroup === "Stripe"}
                     onChange={() => setPaymentGroup("Stripe")}
-                    className="accent-indigo-600 shrink-0"
+                    className="accent-orange-700 shrink-0"
                   />
                   <span>{t("checkoutModal.stripeOption")}</span>
                 </label>
               </div>
 
               {paymentGroup === "Digital" && (
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-indigo-200 dark:border-indigo-900/60 space-y-2">
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
+                <div className="p-3 rounded-xl bg-[#F7F6F2] border border-orange-200 space-y-2">
+                  <span className="text-[11px] font-bold text-zinc-500 block">
                     {t("checkoutModal.chooseSubMethod")}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <label className={`flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer text-xs font-bold transition-all ${
                       digitalMethod === "InstaPay"
-                        ? "border-cyan-600 bg-cyan-50/70 dark:bg-cyan-950/40 text-slate-900 dark:text-white"
-                        : "border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+                        ? "border-teal-600 bg-teal-50/70 text-zinc-900"
+                        : "border-stone-200 text-zinc-600 bg-white"
                     }`}>
                       <input
                         type="radio"
@@ -394,15 +394,15 @@ export default function CheckoutModal() {
                         value="InstaPay"
                         checked={digitalMethod === "InstaPay"}
                         onChange={() => setDigitalMethod("InstaPay")}
-                        className="accent-cyan-600 shrink-0"
+                        className="accent-teal-700 shrink-0"
                       />
                       <span>{t("checkoutModal.instapayOnly")}</span>
                     </label>
 
                     <label className={`flex items-center gap-2 p-2.5 rounded-lg border cursor-pointer text-xs font-bold transition-all ${
                       digitalMethod === "SmartWallet"
-                        ? "border-cyan-600 bg-cyan-50/70 dark:bg-cyan-950/40 text-slate-900 dark:text-white"
-                        : "border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
+                        ? "border-teal-600 bg-teal-50/70 text-zinc-900"
+                        : "border-stone-200 text-zinc-600 bg-white"
                     }`}>
                       <input
                         type="radio"
@@ -410,7 +410,7 @@ export default function CheckoutModal() {
                         value="SmartWallet"
                         checked={digitalMethod === "SmartWallet"}
                         onChange={() => setDigitalMethod("SmartWallet")}
-                        className="accent-cyan-600 shrink-0"
+                        className="accent-teal-700 shrink-0"
                       />
                       <span>{t("checkoutModal.smartWalletOnly")}</span>
                     </label>
@@ -429,24 +429,24 @@ export default function CheckoutModal() {
               )}
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <div className="bg-[#F7F6F2] border border-stone-200 rounded-2xl p-4 space-y-2 text-xs font-semibold text-zinc-600">
               <div className="flex justify-between">
                 <span>{t("checkoutModal.itemsSubtotal", { count: totalCartCount })}</span>
-                <span className="font-bold text-slate-900 dark:text-white">{cartSubtotal.toLocaleString()} {t("common.egp")}</span>
+                <span className="font-bold text-zinc-900">{cartSubtotal.toLocaleString()} {t("common.egp")}</span>
               </div>
               <div className="flex justify-between">
                 <span>{t("checkoutModal.shipping", { gov: language === "ar" ? selectedGov.nameAr : selectedGov.name })}</span>
-                <span className="font-bold text-emerald-600">
+                <span className="font-bold text-emerald-700">
                   {isFreeShipping || shippingFee === 0 ? t("checkoutModal.freeShipping") : `${shippingFee.toLocaleString()} ${t("common.egp")}`}
                 </span>
               </div>
-              <div className="border-t border-slate-200 dark:border-slate-800 pt-2 flex justify-between text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              <div className="border-t border-stone-200 pt-2 flex justify-between text-sm sm:text-base font-extrabold text-zinc-900">
                 <span>{t("checkoutModal.totalToPay")}</span>
-                <span className="text-indigo-600 dark:text-indigo-400 text-base sm:text-lg">{cartTotal.toLocaleString()} {t("common.egp")}</span>
+                <span className="text-orange-700 text-base sm:text-lg tabular-nums">{cartTotal.toLocaleString()} {t("common.egp")}</span>
               </div>
             </div>
 
-            <div className="bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed flex items-center gap-2">
+            <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed flex items-center gap-2">
               <Shield className="w-4 h-4 text-amber-700 shrink-0" />
               <span>{t("checkoutModal.zeroRisk")}</span>
             </div>
@@ -454,7 +454,7 @@ export default function CheckoutModal() {
             <button
               type="submit"
               disabled={submitting || totalCartCount === 0 || !isAuthenticated}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold h-12 rounded-xl text-sm sm:text-base shadow-lg shadow-indigo-600/20 transition-transform active:scale-[0.99] cursor-pointer disabled:opacity-50"
+              className="w-full btn-gradient-primary font-extrabold h-12 rounded-xl text-sm sm:text-base transition-transform active:scale-[0.99] cursor-pointer disabled:opacity-50"
             >
               {submitting ? t("checkoutModal.reserving") : t("checkoutModal.confirmOrder", { amount: cartSubtotal.toLocaleString() })}
             </button>

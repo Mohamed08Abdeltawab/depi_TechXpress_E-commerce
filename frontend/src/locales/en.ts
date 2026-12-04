@@ -29,9 +29,6 @@ export const en = {
   "common.language": "Language",
   "common.english": "English",
   "common.arabic": "العربية",
-  "common.darkMode": "Dark Mode",
-  "common.lightMode": "Light Mode",
-  "common.toggleTheme": "Toggle Dark / Light Mode",
 
   // Navbar & Navigation
   "nav.openMenu": "Open main menu",
@@ -1239,7 +1236,6 @@ export const en = {
   "orderDetails.standard": "Standard",
   "orderDetails.each": "{price} EGP / ea",
   "orderDetails.shipmentsTracking": "Shipments & Tracking",
-  "orderDetails.by": "by {name}",
   "orderDetails.phone": "Phone: {phone}",
   "orderDetails.archivedAddress": "Archived address",
   "orderDetails.subtotal": "Subtotal",

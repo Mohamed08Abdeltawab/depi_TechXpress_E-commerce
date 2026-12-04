@@ -72,23 +72,23 @@ export default function AdminFinancePage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black flex items-center gap-2">
-            <Wallet className="w-6 h-6 text-indigo-600" /> {t("adminFin.heading")}
+            <Wallet className="w-6 h-6 text-orange-700" /> {t("adminFin.heading")}
           </h1>
-          <p className="text-xs text-slate-500 mt-1">{t("adminFin.subheading")}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t("adminFin.subheading")}</p>
         </div>
 
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => setTab("payments")}
-            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "payments" ? "bg-indigo-600 text-white" : "bg-white dark:bg-slate-900 border"}`}
+            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "payments" ? "bg-orange-700 text-white" : "bg-white border"}`}
           >
             {t("adminFin.paymentTransactions")}
           </button>
           <button
             type="button"
             onClick={() => setTab("refunds")}
-            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "refunds" ? "bg-indigo-600 text-white" : "bg-white dark:bg-slate-900 border"}`}
+            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "refunds" ? "bg-orange-700 text-white" : "bg-white border"}`}
           >
             {t("adminFin.refundsLedger")}
           </button>
@@ -101,7 +101,7 @@ export default function AdminFinancePage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold"
+              className="h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs font-semibold"
             >
               <option value="">{t("adminFin.allPaymentStatuses")}</option>
               <option value="VerificationPending">{t("paymentStatus.VerificationPending")}</option>
@@ -113,9 +113,9 @@ export default function AdminFinancePage() {
             </select>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+              <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
                 <tr>
                   <th className="px-4 py-3 font-bold">{t("adminFin.order")}</th>
                   <th className="px-4 py-3 font-bold">{t("adminFin.providerRef")}</th>
@@ -125,25 +125,25 @@ export default function AdminFinancePage() {
                   <th className="px-4 py-3 font-bold text-right">{t("adminFin.actions")}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-100">
                 {loading ? (
-                  <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-400">{t("adminFin.loadingPayments")}</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-8 text-center text-zinc-400">{t("adminFin.loadingPayments")}</td></tr>
                 ) : payments.map((p) => (
                   <tr key={p.id}>
                     <td className="px-4 py-3">
                       <div className="font-mono font-bold">{p.orderNumber}</div>
-                      <div className="text-[11px] text-slate-400">{p.customerName}</div>
+                      <div className="text-[11px] text-zinc-400">{p.customerName}</div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="font-bold">{p.provider}</div>
-                      <div className="text-[11px] font-mono text-slate-500">{p.externalReference || p.providerPaymentId || "—"}</div>
-                      {p.proofNote && <div className="text-[10px] text-slate-400">{p.proofNote}</div>}
+                      <div className="text-[11px] font-mono text-zinc-500">{p.externalReference || p.providerPaymentId || "—"}</div>
+                      {p.proofNote && <div className="text-[10px] text-zinc-400">{p.proofNote}</div>}
                     </td>
                     <td className="px-4 py-3 font-black">{p.amount.toLocaleString()} {p.currency}</td>
                     <td className="px-4 py-3">
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-[10px]">{t(`paymentStatus.${p.status}`)}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-stone-100 font-bold text-[10px]">{t(`paymentStatus.${p.status}`)}</span>
                     </td>
-                    <td className="px-4 py-3 text-slate-500">{new Date(p.createdAt).toLocaleDateString()}</td>
+                    <td className="px-4 py-3 text-zinc-500">{new Date(p.createdAt).toLocaleDateString()}</td>
                     <td className="px-4 py-3 text-right space-x-1">
                       {canRefund && (p.status === "VerificationPending" || (p.status === "Pending" && p.provider !== "CashOnDelivery")) && (
                         <>
@@ -174,9 +174,9 @@ export default function AdminFinancePage() {
           </div>
         </>
       ) : (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+            <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
               <tr>
                 <th className="px-4 py-3 font-bold">{t("adminFin.order")}</th>
                 <th className="px-4 py-3 font-bold">{t("adminFin.amount")}</th>
@@ -185,14 +185,14 @@ export default function AdminFinancePage() {
                 <th className="px-4 py-3 font-bold">{t("adminFin.date")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-stone-100">
               {refunds.map((r) => (
                 <tr key={r.id}>
                   <td className="px-4 py-3 font-mono font-bold">{r.orderNumber}</td>
                   <td className="px-4 py-3 font-black text-rose-600">-{r.amount.toLocaleString()} {r.currency}</td>
                   <td className="px-4 py-3">{r.provider} {r.providerRefundId ? `(${r.providerRefundId})` : ""}</td>
                   <td className="px-4 py-3">{r.reason}</td>
-                  <td className="px-4 py-3 text-slate-500">{new Date(r.createdAt).toLocaleString()}</td>
+                  <td className="px-4 py-3 text-zinc-500">{new Date(r.createdAt).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
@@ -201,16 +201,16 @@ export default function AdminFinancePage() {
       )}
 
       {refundTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <form onSubmit={handleIssueRefund} className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border text-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm">
+          <form onSubmit={handleIssueRefund} className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 border text-xs">
             <h3 className="font-black text-base">{t("adminFin.issueRefund", { orderNumber: refundTarget.orderNumber })}</h3>
             <div>
               <label className="font-bold block mb-1">{t("adminFin.amountMax", { max: refundTarget.maxAmount })}</label>
-              <input type="number" step="0.01" min={0.01} max={refundTarget.maxAmount} required value={refundAmount} onChange={(e) => setRefundAmount(e.target.value)} className="w-full h-9 px-3 rounded-xl border bg-white dark:bg-slate-950" />
+              <input type="number" step="0.01" min={0.01} max={refundTarget.maxAmount} required value={refundAmount} onChange={(e) => setRefundAmount(e.target.value)} className="w-full h-9 px-3 rounded-xl border bg-white" />
             </div>
             <div>
               <label className="font-bold block mb-1">{t("adminFin.reasonRequired")}</label>
-              <textarea required rows={3} value={refundReason} onChange={(e) => setRefundReason(e.target.value)} className="w-full p-3 rounded-xl border bg-white dark:bg-slate-950" />
+              <textarea required rows={3} value={refundReason} onChange={(e) => setRefundReason(e.target.value)} className="w-full p-3 rounded-xl border bg-white" />
             </div>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setRefundTarget(null)} className="px-4 h-9 rounded-xl border font-bold cursor-pointer">{t("adminFin.cancel")}</button>

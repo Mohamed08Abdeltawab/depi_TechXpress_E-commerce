@@ -102,10 +102,10 @@ export default function AdminStaffPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <ShieldCheck className="w-6 h-6 text-indigo-600" /> {t("adminStaff.heading")}
+          <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
+            <ShieldCheck className="w-6 h-6 text-orange-700" /> {t("adminStaff.heading")}
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-zinc-500 mt-1">
             {t("adminStaff.subheading")}
           </p>
         </div>
@@ -115,16 +115,16 @@ export default function AdminStaffPage() {
             setSelectedRoles(["OrderManager"]);
             setShowCreate(true);
           }}
-          className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 h-10 rounded-xl btn-gradient-primary text-xs font-bold cursor-pointer"
         >
           <UserPlus className="w-4 h-4" /> {t("adminStaff.addStaff")}
         </button>
       </div>
 
       {/* Staff List */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+          <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
             <tr>
               <th className="px-4 py-3 font-bold">{t("adminStaff.member")}</th>
               <th className="px-4 py-3 font-bold">{t("adminStaff.assignedRoles")}</th>
@@ -133,26 +133,26 @@ export default function AdminStaffPage() {
               <th className="px-4 py-3 font-bold text-right">{t("adminStaff.actions")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody className="divide-y divide-stone-100">
             {loading ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-slate-400">{t("adminStaff.loading")}</td>
+                <td colSpan={5} className="px-4 py-8 text-center text-zinc-400">{t("adminStaff.loading")}</td>
               </tr>
             ) : staff.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-slate-400">{t("adminStaff.none")}</td>
+                <td colSpan={5} className="px-4 py-8 text-center text-zinc-400">{t("adminStaff.none")}</td>
               </tr>
             ) : (
               staff.map((m) => (
-                <tr key={m.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                <tr key={m.id} className="hover:bg-[#F7F6F2]/70">
                   <td className="px-4 py-3">
-                    <div className="font-bold text-slate-900 dark:text-white">{m.fullName}</div>
-                    <div className="text-[11px] text-slate-500">{m.email}</div>
+                    <div className="font-bold text-zinc-900">{m.fullName}</div>
+                    <div className="text-[11px] text-zinc-500">{m.email}</div>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1">
                       {m.roles.map((r) => (
-                        <span key={r} className="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold text-[10px]">
+                        <span key={r} className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-bold text-[10px]">
                           {r}
                         </span>
                       ))}
@@ -166,7 +166,7 @@ export default function AdminStaffPage() {
                       {m.isActive ? t("adminStaff.active") : t("adminStaff.suspended")}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-slate-500">
+                  <td className="px-4 py-3 text-zinc-500">
                     {m.lastLoginAt ? new Date(m.lastLoginAt).toLocaleString() : t("adminStaff.never")}
                   </td>
                   <td className="px-4 py-3 text-right space-x-2">
@@ -176,7 +176,7 @@ export default function AdminStaffPage() {
                         setEditingStaff(m);
                         setSelectedRoles([...m.roles]);
                       }}
-                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg border border-stone-200 font-bold hover:bg-stone-100 cursor-pointer"
                     >
                       {t("adminStaff.editRoles")}
                     </button>
@@ -200,15 +200,15 @@ export default function AdminStaffPage() {
       </div>
 
       {/* Role Permissions Matrix */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
-        <h2 className="text-sm font-black text-slate-900 dark:text-white mb-3">{t("adminStaff.matrix")}</h2>
+      <div className="bg-white rounded-2xl border border-stone-200 p-5">
+        <h2 className="text-sm font-black text-zinc-900 mb-3">{t("adminStaff.matrix")}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {roles.map((r) => (
-            <div key={r.name} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
-              <div className="font-bold text-xs text-indigo-600 dark:text-indigo-400 mb-2">{r.name}</div>
+            <div key={r.name} className="p-3 rounded-xl bg-[#F7F6F2] border border-stone-100">
+              <div className="font-bold text-xs text-orange-700 mb-2">{r.name}</div>
               <div className="flex flex-wrap gap-1">
                 {r.permissions.map((p) => (
-                  <span key={p} className="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-mono">
+                  <span key={p} className="text-[10px] px-1.5 py-0.5 rounded bg-white border border-stone-200 text-zinc-600 font-mono">
                     {p}
                   </span>
                 ))}
@@ -220,8 +220,8 @@ export default function AdminStaffPage() {
 
       {/* Create Staff Modal */}
       {showCreate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <form onSubmit={handleCreate} className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm">
+          <form onSubmit={handleCreate} className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 border border-stone-200">
             <h3 className="text-base font-black">{t("adminStaff.createTitle")}</h3>
             <div className="grid grid-cols-2 gap-3">
               <input
@@ -229,7 +229,7 @@ export default function AdminStaffPage() {
                 placeholder={t("adminStaff.fullName")}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-slate-950"
+                className="h-10 px-3 rounded-xl border border-stone-200 text-xs bg-white"
               />
               <input
                 required
@@ -237,7 +237,7 @@ export default function AdminStaffPage() {
                 placeholder={t("adminStaff.workEmail")}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-slate-950"
+                className="h-10 px-3 rounded-xl border border-stone-200 text-xs bg-white"
               />
             </div>
             <input
@@ -247,7 +247,7 @@ export default function AdminStaffPage() {
               placeholder={t("adminStaff.passwordPlaceholder")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-slate-950"
+              className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs bg-white"
             />
             <div>
               <span className="block text-xs font-bold mb-2">{t("adminStaff.assignRoles")}</span>
@@ -268,13 +268,13 @@ export default function AdminStaffPage() {
               placeholder={t("adminStaff.reasonPlaceholder")}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs bg-white dark:bg-slate-950"
+              className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs bg-white"
             />
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setShowCreate(false)} className="px-4 h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">
+              <button type="button" onClick={() => setShowCreate(false)} className="px-4 h-9 rounded-xl border border-stone-200 text-xs font-bold cursor-pointer">
                 {t("adminStaff.cancel")}
               </button>
-              <button type="submit" className="px-4 h-9 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">
+              <button type="submit" className="px-4 h-9 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer">
                 {t("adminStaff.createAccount")}
               </button>
             </div>
@@ -284,8 +284,8 @@ export default function AdminStaffPage() {
 
       {/* Edit Roles Modal */}
       {editingStaff && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 border border-stone-200">
             <h3 className="text-base font-black">{t("adminStaff.editRolesTitle", { name: editingStaff.fullName })}</h3>
             <div className="grid grid-cols-2 gap-2">
               {roles.filter((r) => r.name !== "Customer").map((r) => (
@@ -300,10 +300,10 @@ export default function AdminStaffPage() {
               ))}
             </div>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setEditingStaff(null)} className="px-4 h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">
+              <button type="button" onClick={() => setEditingStaff(null)} className="px-4 h-9 rounded-xl border border-stone-200 text-xs font-bold cursor-pointer">
                 {t("adminStaff.cancel")}
               </button>
-              <button type="button" onClick={() => handleSaveRoles(editingStaff)} className="px-4 h-9 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">
+              <button type="button" onClick={() => handleSaveRoles(editingStaff)} className="px-4 h-9 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer">
                 {t("adminStaff.saveRoles")}
               </button>
             </div>

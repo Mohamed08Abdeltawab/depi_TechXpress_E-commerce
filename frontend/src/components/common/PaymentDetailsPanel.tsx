@@ -105,9 +105,9 @@ function StripeCardFields({
       style: {
         base: {
           fontSize: "14px",
-          color: "#0f172a",
+          color: "#18181b",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          "::placeholder": { color: "#94a3b8" }
+          "::placeholder": { color: "#a1a1aa" }
         },
         invalid: { color: "#e11d48" }
       }
@@ -118,10 +118,10 @@ function StripeCardFields({
   return (
     <div className="space-y-3" dir="ltr">
       <div>
-        <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+        <label className="text-[11px] font-bold text-zinc-700 block mb-1">
           {isAr ? "رقم البطاقة (Card Number)" : "Card Number"}
         </label>
-        <div className="h-10 px-3 flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white">
+        <div className="h-10 px-3 flex items-center rounded-xl border border-stone-300 bg-white">
           <CardNumberElement
             options={elementOptions}
             className="w-full"
@@ -132,10 +132,10 @@ function StripeCardFields({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+          <label className="text-[11px] font-bold text-zinc-700 block mb-1">
             {isAr ? "تاريخ الانتهاء (MM/YY)" : "Expiry Date (MM/YY)"}
           </label>
-          <div className="h-10 px-3 flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white">
+          <div className="h-10 px-3 flex items-center rounded-xl border border-stone-300 bg-white">
             <CardExpiryElement
               options={elementOptions}
               className="w-full"
@@ -145,10 +145,10 @@ function StripeCardFields({
         </div>
 
         <div>
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+          <label className="text-[11px] font-bold text-zinc-700 block mb-1">
             {isAr ? "رمز الأمان (CVC)" : "Security Code (CVC)"}
           </label>
-          <div className="h-10 px-3 flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-white">
+          <div className="h-10 px-3 flex items-center rounded-xl border border-stone-300 bg-white">
             <CardCvcElement
               options={elementOptions}
               className="w-full"
@@ -241,37 +241,37 @@ export default function PaymentDetailsPanel({
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
     return (
-      <div className="p-4 rounded-2xl bg-cyan-50/70 dark:bg-cyan-950/30 border border-cyan-200 dark:border-cyan-900 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-cyan-900 dark:text-cyan-200">
-          <Landmark className="w-4 h-4 text-cyan-600 shrink-0" />
+      <div className="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-teal-950">
+          <Landmark className="w-4 h-4 text-teal-700 shrink-0" />
           <span>{isAr ? "تفاصيل التحويل عبر إنستا باي (InstaPay)" : "InstaPay Transfer Details"}</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-          <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-cyan-200/80 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-teal-200/80">
             <div>
-              <div className="text-[10px] text-slate-500">{isAr ? "عنوان الدفع (IPA)" : "InstaPay Address"}</div>
-              <div className="font-mono font-black text-slate-900 dark:text-white select-all">{INSTAPAY_HANDLE}</div>
+              <div className="text-[10px] text-zinc-500">{isAr ? "عنوان الدفع (IPA)" : "InstaPay Address"}</div>
+              <div className="font-mono font-black text-zinc-900 select-all">{INSTAPAY_HANDLE}</div>
             </div>
             <button
               type="button"
               onClick={() => handleCopy(INSTAPAY_HANDLE, "ipa")}
-              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-100 text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#EFECE6] hover:bg-teal-100 text-zinc-700 cursor-pointer"
               title={t("payment.copy")}
             >
               {copiedField === "ipa" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-cyan-200/80 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-teal-200/80">
             <div>
-              <div className="text-[10px] text-slate-500">{isAr ? "أو برقم الهاتف" : "Or Phone Number"}</div>
-              <div className="font-mono font-black text-slate-900 dark:text-white select-all" dir="ltr">{TRANSFER_PHONE}</div>
+              <div className="text-[10px] text-zinc-500">{isAr ? "أو برقم الهاتف" : "Or Phone Number"}</div>
+              <div className="font-mono font-black text-zinc-900 select-all" dir="ltr">{TRANSFER_PHONE}</div>
             </div>
             <button
               type="button"
               onClick={() => handleCopy(TRANSFER_PHONE, "ipa-phone")}
-              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-cyan-100 text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#EFECE6] hover:bg-teal-100 text-zinc-700 cursor-pointer"
               title={t("payment.copy")}
             >
               {copiedField === "ipa-phone" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -279,7 +279,7 @@ export default function PaymentDetailsPanel({
           </div>
         </div>
 
-        <p className="text-[11px] text-cyan-900/80 dark:text-cyan-200/80 leading-relaxed">
+        <p className="text-[11px] text-teal-950/80 leading-relaxed">
           {isAr
             ? `حوّل مبلغ ${amount.toLocaleString()} ج.م، ثم اضغط على زر الواتساب لإرسال صورة التحويل لتأكيد الطلب فوراً.`
             : `Transfer ${amount.toLocaleString()} EGP, then click the WhatsApp button below to send your transfer screenshot.`}
@@ -305,8 +305,8 @@ export default function PaymentDetailsPanel({
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
     return (
-      <div className="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/60 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-rose-900 dark:text-rose-200">
+      <div className="p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-rose-900">
           <Smartphone className="w-4 h-4 text-rose-600 shrink-0" />
           <span>
             {isAr
@@ -315,19 +315,19 @@ export default function PaymentDetailsPanel({
           </span>
         </div>
 
-        <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-slate-800 text-xs">
+        <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-rose-200/80 text-xs">
           <div>
-            <div className="text-[10px] text-slate-500">
+            <div className="text-[10px] text-zinc-500">
               {isAr ? "رقم المحفظة للتحويل" : "Wallet Number"}
             </div>
-            <div className="font-mono text-sm font-black text-slate-900 dark:text-white select-all" dir="ltr">
+            <div className="font-mono text-sm font-black text-zinc-900 select-all" dir="ltr">
               {TRANSFER_PHONE}
             </div>
           </div>
           <button
             type="button"
             onClick={() => handleCopy(TRANSFER_PHONE, "wallet")}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 text-slate-700 dark:text-slate-200 text-[11px] font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFECE6] hover:bg-rose-100 text-zinc-700 text-[11px] font-bold cursor-pointer"
           >
             {copiedField === "wallet" ? (
               <>
@@ -343,7 +343,7 @@ export default function PaymentDetailsPanel({
           </button>
         </div>
 
-        <p className="text-[11px] text-rose-900/80 dark:text-rose-200/80 leading-relaxed">
+        <p className="text-[11px] text-rose-900/80 leading-relaxed">
           {isAr
             ? `حوّل مبلغ ${amount.toLocaleString()} ج.م على رقم المحفظة، ثم أرسل صورة التحويل على الواتساب لتفعيل الطلب.`
             : `Transfer ${amount.toLocaleString()} EGP to the wallet number, then send the transfer screenshot via WhatsApp.`}
@@ -364,10 +364,10 @@ export default function PaymentDetailsPanel({
 
   // Stripe embedded card fields
   return (
-    <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 space-y-3">
+    <div className="p-4 rounded-2xl bg-[#F7F6F2] border border-stone-200 space-y-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-indigo-950 dark:text-indigo-200">
-          <CreditCard className="w-4 h-4 text-indigo-600 shrink-0" />
+        <div className="flex items-center gap-2 text-xs font-extrabold text-zinc-900">
+          <CreditCard className="w-4 h-4 text-orange-700 shrink-0" />
           <span>{isAr ? "بيانات البطاقة البنكية" : "Card Details"}</span>
         </div>
         <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
@@ -377,8 +377,8 @@ export default function PaymentDetailsPanel({
       </div>
 
       {!isAuthenticated && (
-        <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2 text-xs font-bold text-amber-900 dark:text-amber-200">
+        <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-center gap-2 text-xs font-bold text-amber-900">
             <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
             <span>
               {isAr
@@ -389,7 +389,7 @@ export default function PaymentDetailsPanel({
           <button
             type="button"
             onClick={handleGoToLogin}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-gradient-primary text-xs font-bold shadow-sm transition-colors cursor-pointer shrink-0"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>{isAr ? "تسجيل الدخول" : "Sign In"}</span>
@@ -404,43 +404,43 @@ export default function PaymentDetailsPanel({
       ) : (
         <div className="space-y-3" dir="ltr">
           <div>
-            <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-[11px] font-bold text-zinc-700 block mb-1">
               {isAr ? "رقم البطاقة (Card Number)" : "Card Number"}
             </label>
             <input
               type="text"
               disabled
               placeholder="4242 •••• •••• 4242"
-              className="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500"
+              className="w-full h-10 px-3 rounded-xl border border-stone-300 bg-[#EFECE6] text-xs font-mono text-zinc-500"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-[11px] font-bold text-zinc-700 block mb-1">
                 {isAr ? "تاريخ الانتهاء (MM/YY)" : "Expiry Date (MM/YY)"}
               </label>
               <input
                 type="text"
                 disabled
                 placeholder="12 / 28"
-                className="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500"
+                className="w-full h-10 px-3 rounded-xl border border-stone-300 bg-[#EFECE6] text-xs font-mono text-zinc-500"
               />
             </div>
             <div>
-              <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-[11px] font-bold text-zinc-700 block mb-1">
                 {isAr ? "رمز الأمان (CVC)" : "Security Code (CVC)"}
               </label>
               <input
                 type="text"
                 disabled
                 placeholder="123"
-                className="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-500"
+                className="w-full h-10 px-3 rounded-xl border border-stone-300 bg-[#EFECE6] text-xs font-mono text-zinc-500"
               />
             </div>
           </div>
 
           {configLoaded && (
-            <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed" dir={isAr ? "rtl" : "ltr"}>
+            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed" dir={isAr ? "rtl" : "ltr"}>
               {isAr
                 ? "لتفعيل خانات البطاقة الحقيقية في وضع التجربة، أضف Stripe:PublishableKey (pk_test_...) و Stripe:SecretKey (sk_test_...) في إعدادات الـ Backend ثم أعد تشغيل السيرفر."
                 : "To activate live test card fields, set Stripe:PublishableKey (pk_test_...) and Stripe:SecretKey (sk_test_...) in Backend configuration and restart the server."}

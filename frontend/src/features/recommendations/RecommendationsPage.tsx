@@ -138,30 +138,30 @@ export default function RecommendationsPage() {
   }, [recommendations, products]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12">
+    <div className="min-h-screen bg-[#F7F6F2] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
-          <Link to="/" className="hover:text-indigo-600 transition-colors">
+        <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
+          <Link to="/" className="hover:text-teal-700 transition-colors">
             {t("common.home")}
           </Link>
           <span>/</span>
-          <span className="text-slate-900 dark:text-white font-semibold">
+          <span className="text-zinc-900 font-semibold">
             {isAr ? "مستشار الأجهزة الذكي (AI)" : "AI Device Advisor"}
           </span>
         </nav>
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800 mb-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stone-200 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               {isAr ? "مدعوم بـ Gemini AI" : "Powered by Gemini AI"}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 tracking-tight">
               {isAr ? "المستشار الذكي لاختيار جهازك" : "AI Hardware Advisor Chatbot"}
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-sm text-zinc-500 mt-1">
               {isAr
                 ? "تحدث مع المساعد الذكي وسيقوم بتصفية أفضل الأجهزة المتوفرة في المتجر حسب احتياجك وميزانيتك."
                 : "Chat with our AI assistant to dynamically filter and match the best devices in our store for your needs."}
@@ -172,7 +172,7 @@ export default function RecommendationsPage() {
             {compareList.length >= 2 && (
               <Link
                 to="/compare"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-gradient-primary text-xs font-bold shadow-xs transition-colors"
               >
                 <Scale className="w-4 h-4" />
                 {isAr
@@ -183,7 +183,7 @@ export default function RecommendationsPage() {
             <button
               type="button"
               onClick={resetChat}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-zinc-700 text-xs font-bold hover:bg-stone-100 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               {isAr ? "محادثة جديدة" : "New Chat"}
@@ -193,9 +193,9 @@ export default function RecommendationsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Chatbot Panel */}
-          <div className="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-[620px]">
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden flex flex-col h-[620px]">
             {/* Chat Header */}
-            <div className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center">
                   <Bot className="w-5 h-5" />
@@ -204,7 +204,7 @@ export default function RecommendationsPage() {
                   <h2 className="text-base font-bold leading-tight">
                     {isAr ? "مستشار TechXpress الذكي" : "TechXpress AI Advisor"}
                   </h2>
-                  <p className="text-xs text-indigo-100">
+                  <p className="text-xs text-teal-100">
                     {usedFallback
                       ? isAr
                         ? "وضع التصفية الذكي المحلي"
@@ -232,8 +232,8 @@ export default function RecommendationsPage() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
                         isUser
-                          ? "bg-indigo-600 text-white"
-                          : "bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400"
+                          ? "bg-teal-700 text-white"
+                          : "bg-stone-100 text-teal-700"
                       }`}
                     >
                       {isUser ? (
@@ -245,8 +245,8 @@ export default function RecommendationsPage() {
                     <div
                       className={`max-w-[82%] px-4 py-3 rounded-2xl text-sm sm:text-base leading-relaxed whitespace-pre-line ${
                         isUser
-                          ? "bg-indigo-600 text-white rounded-br-sm"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-sm"
+                          ? "bg-teal-700 text-white rounded-br-sm"
+                          : "bg-stone-100 text-zinc-800 rounded-bl-sm"
                       }`}
                     >
                       {msg.text}
@@ -257,10 +257,10 @@ export default function RecommendationsPage() {
 
               {isLoading && (
                 <div className="flex items-end gap-2.5">
-                  <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-indigo-600 flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-full bg-stone-100 text-teal-700 flex items-center justify-center shrink-0">
                     <Sparkles className="w-3.5 h-3.5" />
                   </div>
-                  <div className="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2">
+                  <div className="px-4 py-3 rounded-2xl bg-stone-100 text-zinc-500 text-sm flex items-center gap-2">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>{isAr ? "جاري التحليل والبحث في الكتالوج..." : "Analyzing catalog..."}</span>
                   </div>
@@ -270,13 +270,13 @@ export default function RecommendationsPage() {
 
             {/* Quick Replies */}
             {quickReplies.length > 0 && !isLoading && (
-              <div className="px-4 pb-2 pt-1 flex flex-wrap gap-1.5 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/60">
+              <div className="px-4 pb-2 pt-1 flex flex-wrap gap-1.5 border-t border-stone-100 bg-[#F7F6F2]/70">
                 {quickReplies.map((qr) => (
                   <button
                     key={qr}
                     type="button"
                     onClick={() => handleSend(qr)}
-                    className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white border border-teal-200 text-teal-800 hover:bg-teal-50 transition-colors cursor-pointer"
                   >
                     {qr}
                   </button>
@@ -290,7 +290,7 @@ export default function RecommendationsPage() {
                 e.preventDefault();
                 handleSend();
               }}
-              className="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2"
+              className="p-3 border-t border-stone-200 bg-white flex items-center gap-2"
             >
               <input
                 type="text"
@@ -302,13 +302,13 @@ export default function RecommendationsPage() {
                     : "Type your answer or question..."
                 }
                 disabled={isLoading}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-stone-100 text-sm sm:text-base text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-teal-600"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
                 aria-label={isAr ? "إرسال" : "Send"}
-                className="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white transition-colors cursor-pointer"
+                className="p-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white transition-colors cursor-pointer"
               >
                 <Send className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
               </button>
@@ -318,12 +318,12 @@ export default function RecommendationsPage() {
           {/* Right: Live Filtered Recommendations */}
           <div className="lg:col-span-7 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-lg font-extrabold text-zinc-900 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                 {isAr ? "الأجهزة المرشحة لك من النظام" : "AI-Matched Devices from Store"}
               </h2>
               {matchedProducts.length > 0 && (
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
                   {matchedProducts.length}{" "}
                   {isAr ? "خيارات مطابقة" : "matches"}
                 </span>
@@ -331,16 +331,16 @@ export default function RecommendationsPage() {
             </div>
 
             {matchedProducts.length === 0 ? (
-              <div className="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-8 sm:p-12 text-center space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+              <div className="bg-white rounded-3xl border border-dashed border-stone-300 p-8 sm:p-12 text-center space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto">
                   <Sparkles className="w-7 h-7" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-zinc-900">
                   {isAr
                     ? "أجب على أسئلة المستشار لتصفية الأجهزة"
                     : "Answer the advisor's questions to filter devices"}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                <p className="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto">
                   {isAr
                     ? "اختر من الردود السريعة أو اكتب احتياجك وميزانيتك بحرية، وسيعرض الذكاء الاصطناعي أفضل الأجهزة المتاحة مع نسبة التطابق."
                     : "Pick from the quick replies or describe your needs and budget freely—the AI will surface the best matching hardware with match scores."}
@@ -365,15 +365,15 @@ export default function RecommendationsPage() {
                   return (
                     <div
                       key={product.id}
-                      className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+                      className="bg-white rounded-2xl border border-stone-200 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-shadow"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2 mb-3">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700">
                             <Sparkles className="w-3 h-3" />
                             {matchScore}% {isAr ? "تطابق" : "Match"}
                           </span>
-                          <span className="text-[11px] font-semibold text-slate-400">
+                          <span className="text-[11px] font-semibold text-zinc-400">
                             {product.brandName}
                           </span>
                         </div>
@@ -388,20 +388,20 @@ export default function RecommendationsPage() {
                               "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80"
                             }
                             alt={product.name}
-                            className="w-20 h-20 object-cover rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0"
+                            className="w-20 h-20 object-cover rounded-xl bg-stone-100 shrink-0"
                           />
                           <div>
-                            <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition-colors line-clamp-2">
+                            <h3 className="text-sm font-bold text-zinc-900 group-hover:text-teal-700 transition-colors line-clamp-2">
                               {product.name}
                             </h3>
-                            <p className="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">
+                            <p className="text-xs font-extrabold text-teal-700 mt-1">
                               {product.finalPrice.toLocaleString()}{" "}
                               {isAr ? "ج.م" : "EGP"}
                             </p>
                           </div>
                         </Link>
 
-                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl">
+                        <p className="text-xs text-zinc-600 leading-relaxed mb-3 bg-[#F7F6F2] p-2.5 rounded-xl">
                           {reason}
                         </p>
 
@@ -410,7 +410,7 @@ export default function RecommendationsPage() {
                             {highlights.slice(0, 3).map((h, i) => (
                               <span
                                 key={i}
-                                className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-[10px] font-semibold"
+                                className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 text-[10px] font-semibold"
                               >
                                 {h}
                               </span>
@@ -419,7 +419,7 @@ export default function RecommendationsPage() {
                         )}
                       </div>
 
-                      <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                      <div className="space-y-2 pt-2 border-t border-stone-100">
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
@@ -427,7 +427,7 @@ export default function RecommendationsPage() {
                               addToCart(product, 1);
                               setIsCartOpen(true);
                             }}
-                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl btn-gradient-primary text-xs font-bold transition-colors cursor-pointer"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
                             {isAr ? "أضف للسلة" : "Add to Cart"}
@@ -438,8 +438,8 @@ export default function RecommendationsPage() {
                             title={isAr ? "أضف للمقارنة" : "Add to Compare"}
                             className={`px-3 py-2 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                               comparing
-                                ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-500 text-indigo-700 dark:text-indigo-300"
-                                : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                ? "bg-teal-50 border-teal-500 text-teal-800"
+                                : "border-stone-200 text-zinc-600 hover:bg-stone-100"
                             }`}
                           >
                             <Scale className="w-3.5 h-3.5" />
@@ -453,14 +453,14 @@ export default function RecommendationsPage() {
                           <button
                             type="button"
                             onClick={() => openCheckoutWithProduct(product)}
-                            className="text-slate-600 dark:text-slate-400 hover:text-indigo-600 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                            className="text-zinc-600 hover:text-teal-700 font-semibold inline-flex items-center gap-1 cursor-pointer"
                           >
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                             {isAr ? "شراء فوري" : "Instant Checkout"}
                           </button>
                           <Link
                             to={`/products/${product.id}`}
-                            className="text-indigo-600 dark:text-indigo-400 font-semibold inline-flex items-center gap-0.5 hover:underline"
+                            className="text-teal-700 font-semibold inline-flex items-center gap-0.5 hover:underline"
                           >
                             {isAr ? "التفاصيل" : "Details"}
                             <ArrowRight

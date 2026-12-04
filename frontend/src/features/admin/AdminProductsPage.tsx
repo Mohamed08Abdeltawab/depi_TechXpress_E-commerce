@@ -193,15 +193,15 @@ export default function AdminProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Package className="w-6 h-6 text-indigo-600" /> {t("adminProd.heading")}
+          <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
+            <Package className="w-6 h-6 text-orange-700" /> {t("adminProd.heading")}
           </h1>
-          <p className="text-xs text-slate-500 mt-1">{t("adminProd.subheading")}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t("adminProd.subheading")}</p>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               placeholder={t("adminProd.searchPlaceholder")}
@@ -210,14 +210,14 @@ export default function AdminProductsPage() {
                 setPage(1);
                 setSearch(e.target.value);
               }}
-              className="h-10 pl-9 pr-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs w-60"
+              className="h-10 pl-9 pr-3 rounded-xl border border-stone-200 bg-white text-xs w-60"
             />
           </div>
           {canManage && (
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl btn-gradient-primary text-xs font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" /> {t("adminProd.addProduct")}
             </button>
@@ -225,9 +225,9 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+          <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
             <tr>
               <th className="px-4 py-3 font-bold">{t("adminProd.product")}</th>
               <th className="px-4 py-3 font-bold">{t("adminProd.categoryBrand")}</th>
@@ -238,31 +238,31 @@ export default function AdminProductsPage() {
               <th className="px-4 py-3 font-bold text-right">{t("adminProd.actions")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody className="divide-y divide-stone-100">
             {loading ? (
-              <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-400">{t("adminProd.loadingCatalog")}</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-zinc-400">{t("adminProd.loadingCatalog")}</td></tr>
             ) : products.length === 0 ? (
-              <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-400">{t("adminProd.noProducts")}</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-zinc-400">{t("adminProd.noProducts")}</td></tr>
             ) : (
               products.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                <tr key={p.id} className="hover:bg-[#F7F6F2]/60">
                   <td className="px-4 py-3">
-                    <div className="font-bold text-slate-900 dark:text-white">{p.name}</div>
-                    <div className="text-[11px] text-slate-400 font-mono">{p.sku}</div>
+                    <div className="font-bold text-zinc-900">{p.name}</div>
+                    <div className="text-[11px] text-zinc-400 font-mono">{p.sku}</div>
                   </td>
                   <td className="px-4 py-3">{p.categoryName} / {p.brandName}</td>
                   <td className="px-4 py-3 font-bold">{p.finalPrice.toLocaleString()} EGP</td>
                   <td className="px-4 py-3 font-bold">{p.availableQuantity ?? p.stockQuantity}</td>
                   <td className="px-4 py-3">{p.warrantyMonths ?? 12}m • {t(`condition.${p.condition ?? "New"}`)}</td>
                   <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${p.isActive !== false ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${p.isActive !== false ? "bg-emerald-50 text-emerald-700" : "bg-stone-100 text-zinc-500"}`}>
                       {p.isActive !== false ? t("adminProd.active") : t("adminProd.archived")}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right space-x-2">
                     {canManage && (
                       <>
-                        <button onClick={() => openEdit(p.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold cursor-pointer">
+                        <button onClick={() => openEdit(p.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-stone-200 font-bold cursor-pointer">
                           <Edit3 className="w-3.5 h-3.5" /> {t("adminProd.edit")}
                         </button>
                         <button onClick={() => handleArchiveOrDelete(p)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 font-bold cursor-pointer">
@@ -279,7 +279,7 @@ export default function AdminProductsPage() {
       </div>
 
       {totalCount > 20 && (
-        <div className="flex justify-between items-center text-xs text-slate-500">
+        <div className="flex justify-between items-center text-xs text-zinc-500">
           <span>{t("adminProd.showingPage", { page, pages: Math.ceil(totalCount / 20), total: totalCount })}</span>
           <div className="flex gap-2">
             <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="px-3 py-1 rounded-lg border disabled:opacity-40 cursor-pointer">{t("adminProd.prev")}</button>
@@ -289,9 +289,9 @@ export default function AdminProductsPage() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <form onSubmit={handleSave} className="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 border border-slate-200 dark:border-slate-800">
-            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm">
+          <form onSubmit={handleSave} className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 border border-stone-200">
+            <div className="flex justify-between items-center border-b border-stone-100 pb-3">
               <h3 className="font-black text-base">{editingId ? t("adminProd.editProduct") : t("adminProd.createProduct")}</h3>
               <button type="button" onClick={() => setModalOpen(false)} className="p-1 cursor-pointer"><X className="w-4 h-4" /></button>
             </div>
@@ -299,44 +299,44 @@ export default function AdminProductsPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.name")}</label>
-                <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white" />
               </div>
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.skuAuto")}</label>
-                <input value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 font-mono" />
+                <input value={form.sku} onChange={(e) => setForm({ ...form, sku: e.target.value })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white font-mono" />
               </div>
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.category")}</label>
-                <select value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                <select value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white">
                   {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </div>
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.brand")}</label>
-                <select value={form.brandId} onChange={(e) => setForm({ ...form, brandId: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                <select value={form.brandId} onChange={(e) => setForm({ ...form, brandId: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white">
                   {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
                 </select>
               </div>
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.priceEgp")}</label>
-                <input type="number" step="0.01" required min={0.01} value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                <input type="number" step="0.01" required min={0.01} value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white" />
               </div>
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.discountPriceOptional")}</label>
-                <input type="number" step="0.01" value={form.discountPrice} onChange={(e) => setForm({ ...form, discountPrice: e.target.value })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                <input type="number" step="0.01" value={form.discountPrice} onChange={(e) => setForm({ ...form, discountPrice: e.target.value })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white" />
               </div>
               <div>
                 <label className="font-bold block mb-1">{t("adminProd.stockQuantity")}</label>
-                <input type="number" min={0} required value={form.stockQuantity} onChange={(e) => setForm({ ...form, stockQuantity: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                <input type="number" min={0} required value={form.stockQuantity} onChange={(e) => setForm({ ...form, stockQuantity: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="font-bold block mb-1">{t("adminProd.warrantyMonths")}</label>
-                  <input type="number" min={0} max={120} value={form.warrantyMonths} onChange={(e) => setForm({ ...form, warrantyMonths: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                  <input type="number" min={0} max={120} value={form.warrantyMonths} onChange={(e) => setForm({ ...form, warrantyMonths: Number(e.target.value) })} className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-white" />
                 </div>
                 <div>
                   <label className="font-bold block mb-1">{t("adminProd.condition")}</label>
-                  <select value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} className="w-full h-9 px-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                  <select value={form.condition} onChange={(e) => setForm({ ...form, condition: e.target.value })} className="w-full h-9 px-2 rounded-xl border border-stone-200 bg-white">
                     <option value="New">{t("condition.New")}</option>
                     <option value="OpenBox">{t("condition.OpenBox")}</option>
                     <option value="Refurbished">{t("condition.Refurbished")}</option>
@@ -347,7 +347,7 @@ export default function AdminProductsPage() {
 
             <div className="text-xs">
               <label className="font-bold block mb-1">{t("adminProd.description")}</label>
-              <textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+              <textarea rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className="w-full p-3 rounded-xl border border-stone-200 bg-white" />
             </div>
 
             <div className="flex gap-4 text-xs">
@@ -363,7 +363,7 @@ export default function AdminProductsPage() {
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center">
                 <span className="font-bold">{t("adminProd.productImages")}</span>
-                <button type="button" onClick={() => setForm({ ...form, imageUrls: [...form.imageUrls, ""] })} className="text-indigo-600 font-bold cursor-pointer">{t("adminProd.addImage")}</button>
+                <button type="button" onClick={() => setForm({ ...form, imageUrls: [...form.imageUrls, ""] })} className="text-orange-700 font-bold cursor-pointer">{t("adminProd.addImage")}</button>
               </div>
               {form.imageUrls.map((url, idx) => (
                 <div key={idx} className="flex gap-2">
@@ -375,7 +375,7 @@ export default function AdminProductsPage() {
                       next[idx] = e.target.value;
                       setForm({ ...form, imageUrls: next });
                     }}
-                    className="flex-1 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+                    className="flex-1 h-8 px-3 rounded-lg border border-stone-200 bg-white"
                   />
                   {form.imageUrls.length > 1 && (
                     <button type="button" onClick={() => setForm({ ...form, imageUrls: form.imageUrls.filter((_, i) => i !== idx) })} className="text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
@@ -388,12 +388,12 @@ export default function AdminProductsPage() {
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center">
                 <span className="font-bold">{t("adminProd.technicalSpecs")}</span>
-                <button type="button" onClick={() => setForm({ ...form, specs: [...form.specs, { name: "", value: "" }] })} className="text-indigo-600 font-bold cursor-pointer">{t("adminProd.addSpec")}</button>
+                <button type="button" onClick={() => setForm({ ...form, specs: [...form.specs, { name: "", value: "" }] })} className="text-orange-700 font-bold cursor-pointer">{t("adminProd.addSpec")}</button>
               </div>
               {form.specs.map((s, idx) => (
                 <div key={idx} className="flex gap-2">
-                  <input placeholder={t("adminProd.specNamePlaceholder")} value={s.name} onChange={(e) => { const next = [...form.specs]; next[idx] = { ...s, name: e.target.value }; setForm({ ...form, specs: next }); }} className="w-1/3 h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
-                  <input placeholder={t("adminProd.valuePlaceholder")} value={s.value} onChange={(e) => { const next = [...form.specs]; next[idx] = { ...s, value: e.target.value }; setForm({ ...form, specs: next }); }} className="flex-1 h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                  <input placeholder={t("adminProd.specNamePlaceholder")} value={s.name} onChange={(e) => { const next = [...form.specs]; next[idx] = { ...s, name: e.target.value }; setForm({ ...form, specs: next }); }} className="w-1/3 h-8 px-2 rounded-lg border border-stone-200 bg-white" />
+                  <input placeholder={t("adminProd.valuePlaceholder")} value={s.value} onChange={(e) => { const next = [...form.specs]; next[idx] = { ...s, value: e.target.value }; setForm({ ...form, specs: next }); }} className="flex-1 h-8 px-2 rounded-lg border border-stone-200 bg-white" />
                   <button type="button" onClick={() => setForm({ ...form, specs: form.specs.filter((_, i) => i !== idx) })} className="text-rose-500 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                 </div>
               ))}
@@ -414,24 +414,24 @@ export default function AdminProductsPage() {
                       ],
                     })
                   }
-                  className="text-indigo-600 font-bold cursor-pointer"
+                  className="text-orange-700 font-bold cursor-pointer"
                 >
                   {t("adminProd.addVariant")}
                 </button>
               </div>
               {form.variants.map((v, idx) => (
                 <div key={idx} className="grid grid-cols-5 gap-2 items-center">
-                  <input placeholder={t("adminProd.variantNamePlaceholder")} value={v.name} onChange={(e) => { const next = [...form.variants]; next[idx] = { ...v, name: e.target.value }; setForm({ ...form, variants: next }); }} className="col-span-2 h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
-                  <input type="number" placeholder={t("adminProd.pricePlaceholder")} value={v.price} onChange={(e) => { const next = [...form.variants]; next[idx] = { ...v, price: Number(e.target.value) }; setForm({ ...form, variants: next }); }} className="h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
-                  <input type="number" placeholder={t("adminProd.stockPlaceholder")} value={v.stockQuantity} onChange={(e) => { const next = [...form.variants]; next[idx] = { ...v, stockQuantity: Number(e.target.value) }; setForm({ ...form, variants: next }); }} className="h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950" />
+                  <input placeholder={t("adminProd.variantNamePlaceholder")} value={v.name} onChange={(e) => { const next = [...form.variants]; next[idx] = { ...v, name: e.target.value }; setForm({ ...form, variants: next }); }} className="col-span-2 h-8 px-2 rounded-lg border border-stone-200 bg-white" />
+                  <input type="number" placeholder={t("adminProd.pricePlaceholder")} value={v.price} onChange={(e) => { const next = [...form.variants]; next[idx] = { ...v, price: Number(e.target.value) }; setForm({ ...form, variants: next }); }} className="h-8 px-2 rounded-lg border border-stone-200 bg-white" />
+                  <input type="number" placeholder={t("adminProd.stockPlaceholder")} value={v.stockQuantity} onChange={(e) => { const next = [...form.variants]; next[idx] = { ...v, stockQuantity: Number(e.target.value) }; setForm({ ...form, variants: next }); }} className="h-8 px-2 rounded-lg border border-stone-200 bg-white" />
                   <button type="button" onClick={() => setForm({ ...form, variants: form.variants.filter((_, i) => i !== idx) })} className="text-rose-500 justify-self-end cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                 </div>
               ))}
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <button type="button" onClick={() => setModalOpen(false)} className="px-4 h-9 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer">{t("adminProd.cancel")}</button>
-              <button type="submit" disabled={saving} className="px-5 h-9 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer disabled:opacity-50">
+            <div className="flex justify-end gap-2 pt-3 border-t border-stone-100">
+              <button type="button" onClick={() => setModalOpen(false)} className="px-4 h-9 rounded-xl border border-stone-200 text-xs font-bold cursor-pointer">{t("adminProd.cancel")}</button>
+              <button type="submit" disabled={saving} className="px-5 h-9 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50">
                 {saving ? t("adminProd.saving") : t("adminProd.saveProduct")}
               </button>
             </div>

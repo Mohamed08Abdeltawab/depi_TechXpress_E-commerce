@@ -41,10 +41,10 @@ export default function AdminAuditLogsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <FileSearch className="w-6 h-6 text-indigo-600" /> {t("adminAudit.heading")}
+          <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
+            <FileSearch className="w-6 h-6 text-orange-700" /> {t("adminAudit.heading")}
           </h1>
-          <p className="text-xs text-slate-500 mt-1">{t("adminAudit.subheading")}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t("adminAudit.subheading")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <select
@@ -53,7 +53,7 @@ export default function AdminAuditLogsPage() {
               setPage(1);
               setEntityType(e.target.value);
             }}
-            className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold"
+            className="h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs font-semibold"
           >
             <option value="">{t("adminAudit.allEntities")}</option>
             <option value="Order">{t("adminAudit.entityOrder")}</option>
@@ -71,14 +71,14 @@ export default function AdminAuditLogsPage() {
               setPage(1);
               setActorEmail(e.target.value);
             }}
-            className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs"
+            className="h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs"
           />
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+          <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
             <tr>
               <th className="px-4 py-3 font-bold">{t("adminAudit.timestamp")}</th>
               <th className="px-4 py-3 font-bold">{t("adminAudit.actor")}</th>
@@ -88,31 +88,31 @@ export default function AdminAuditLogsPage() {
               <th className="px-4 py-3 font-bold text-right">{t("adminAudit.details")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody className="divide-y divide-stone-100">
             {loading ? (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-400">{t("adminAudit.loading")}</td></tr>
+              <tr><td colSpan={6} className="px-4 py-8 text-center text-zinc-400">{t("adminAudit.loading")}</td></tr>
             ) : logs.length === 0 ? (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-400">{t("adminAudit.none")}</td></tr>
+              <tr><td colSpan={6} className="px-4 py-8 text-center text-zinc-400">{t("adminAudit.none")}</td></tr>
             ) : (
               logs.map((l) => (
-                <tr key={l.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                  <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{new Date(l.createdAt).toLocaleString()}</td>
+                <tr key={l.id} className="hover:bg-[#F7F6F2]/70">
+                  <td className="px-4 py-3 text-zinc-500 whitespace-nowrap">{new Date(l.createdAt).toLocaleString()}</td>
                   <td className="px-4 py-3">
                     <div className="font-bold">{l.actorEmail || t("adminAudit.system")}</div>
-                    <div className="text-[10px] text-slate-400">{l.actorRole} • {l.ipAddress}</div>
+                    <div className="text-[10px] text-zinc-400">{l.actorRole} • {l.ipAddress}</div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 font-bold text-[11px]">
                       {l.action}
                     </span>
                   </td>
                   <td className="px-4 py-3 font-mono">{l.entityType} #{l.entityId}</td>
-                  <td className="px-4 py-3 text-slate-600 dark:text-slate-300 max-w-xs truncate">{l.reason || "—"}</td>
+                  <td className="px-4 py-3 text-zinc-600 max-w-xs truncate">{l.reason || "—"}</td>
                   <td className="px-4 py-3 text-right">
                     <button
                       type="button"
                       onClick={() => setSelected(l)}
-                      className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg border border-stone-200 font-bold cursor-pointer"
                     >
                       {t("adminAudit.inspect")}
                     </button>
@@ -125,7 +125,7 @@ export default function AdminAuditLogsPage() {
       </div>
 
       {totalCount > 25 && (
-        <div className="flex justify-between items-center text-xs text-slate-500">
+        <div className="flex justify-between items-center text-xs text-zinc-500">
           <span>{t("adminAudit.totalEvents", { count: totalCount })}</span>
           <div className="flex gap-2">
             <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="px-3 py-1 rounded-lg border disabled:opacity-40 cursor-pointer">{t("adminAudit.prev")}</button>
@@ -135,8 +135,8 @@ export default function AdminAuditLogsPage() {
       )}
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full p-6 space-y-4 border border-slate-200 dark:border-slate-800">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-xl w-full p-6 space-y-4 border border-stone-200">
             <div className="flex items-center justify-between">
               <h3 className="font-black text-base">{selected.action} — {selected.entityType} #{selected.entityId}</h3>
               <button onClick={() => setSelected(null)} className="text-sm font-bold px-2 py-1 cursor-pointer">✕</button>
@@ -144,16 +144,16 @@ export default function AdminAuditLogsPage() {
             {selected.beforeJson && (
               <div>
                 <span className="text-[11px] font-bold uppercase text-rose-500">{t("adminAudit.before")}</span>
-                <pre className="mt-1 p-3 rounded-xl bg-slate-950 text-slate-200 text-[11px] overflow-x-auto">{selected.beforeJson}</pre>
+                <pre className="mt-1 p-3 rounded-xl bg-[#F7F6F2] border border-stone-200 text-zinc-800 text-[11px] overflow-x-auto">{selected.beforeJson}</pre>
               </div>
             )}
             {selected.afterJson && (
               <div>
                 <span className="text-[11px] font-bold uppercase text-emerald-500">{t("adminAudit.after")}</span>
-                <pre className="mt-1 p-3 rounded-xl bg-slate-950 text-slate-200 text-[11px] overflow-x-auto">{selected.afterJson}</pre>
+                <pre className="mt-1 p-3 rounded-xl bg-[#F7F6F2] border border-stone-200 text-zinc-800 text-[11px] overflow-x-auto">{selected.afterJson}</pre>
               </div>
             )}
-            <div className="text-xs text-slate-500">{t("adminAudit.reasonLabel")} {selected.reason || t("adminAudit.na")}</div>
+            <div className="text-xs text-zinc-500">{t("adminAudit.reasonLabel")} {selected.reason || t("adminAudit.na")}</div>
           </div>
         </div>
       )}

@@ -140,9 +140,9 @@ export default function AdminOrdersPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black flex items-center gap-2">
-            <ClipboardList className="w-6 h-6 text-indigo-600" /> {t("adminOrders.heading")}
+            <ClipboardList className="w-6 h-6 text-orange-700" /> {t("adminOrders.heading")}
           </h1>
-          <p className="text-xs text-slate-500 mt-1">{t("adminOrders.subheading")}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t("adminOrders.subheading")}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <select
@@ -151,13 +151,13 @@ export default function AdminOrdersPage() {
               setPage(1);
               setStatusFilter(e.target.value);
             }}
-            className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold"
+            className="h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs font-semibold"
           >
             <option value="">{t("adminOrders.allStatusesOption")}</option>
             {ALL_STATUSES.map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
           </select>
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               placeholder={t("adminOrders.orderSearchPlaceholder")}
@@ -166,15 +166,15 @@ export default function AdminOrdersPage() {
                 setPage(1);
                 setSearch(e.target.value);
               }}
-              className="h-9 pl-9 pr-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs w-60"
+              className="h-9 pl-9 pr-3 rounded-xl border border-stone-200 bg-white text-xs w-60"
             />
           </div>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+          <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
             <tr>
               <th className="px-4 py-3 font-bold">{t("adminOrders.orderNo")}</th>
               <th className="px-4 py-3 font-bold">{t("adminOrders.customer")}</th>
@@ -185,29 +185,29 @@ export default function AdminOrdersPage() {
               <th className="px-4 py-3 font-bold text-right">{t("adminOrders.actions")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+          <tbody className="divide-y divide-stone-100">
             {loading ? (
-              <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-400">{t("adminOrders.loadingOrders")}</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-zinc-400">{t("adminOrders.loadingOrders")}</td></tr>
             ) : orders.length === 0 ? (
-              <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-400">{t("adminOrders.noOrders")}</td></tr>
+              <tr><td colSpan={7} className="px-4 py-8 text-center text-zinc-400">{t("adminOrders.noOrders")}</td></tr>
             ) : (
               orders.map((o) => (
-                <tr key={o.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                <tr key={o.id} className="hover:bg-[#F7F6F2]/70">
                   <td className="px-4 py-3 font-mono font-bold">{o.orderNumber}</td>
                   <td className="px-4 py-3">
                     <div className="font-bold">{o.customerName || t("adminOrders.guest")}</div>
-                    <div className="text-[11px] text-slate-400">{o.customerEmail}</div>
+                    <div className="text-[11px] text-zinc-400">{o.customerEmail}</div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold text-[10px]">
+                    <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-bold text-[10px]">
                       {t(`status.${o.status}`)}
                     </span>
                   </td>
                   <td className="px-4 py-3 font-semibold">{t(`paymentStatus.${o.paymentStatus}`)} • {t(`paymentMethod.${o.paymentMethod}`)}</td>
                   <td className="px-4 py-3 font-black">{o.totalAmount.toLocaleString()} EGP</td>
-                  <td className="px-4 py-3 text-slate-500">{new Date(o.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-zinc-500">{new Date(o.createdAt).toLocaleDateString()}</td>
                   <td className="px-4 py-3 text-right">
-                    <button onClick={() => openOrder(o.id)} className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white font-bold cursor-pointer">
+                    <button onClick={() => openOrder(o.id)} className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-zinc-900 text-white font-bold cursor-pointer">
                       <Eye className="w-3.5 h-3.5" /> {t("adminOrders.manage")}
                     </button>
                   </td>
@@ -219,7 +219,7 @@ export default function AdminOrdersPage() {
       </div>
 
       {totalCount > 20 && (
-        <div className="flex justify-between items-center text-xs text-slate-500">
+        <div className="flex justify-between items-center text-xs text-zinc-500">
           <span>{t("adminOrders.totalOrdersCount", { count: totalCount })}</span>
           <div className="flex gap-2">
             <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="px-3 py-1 rounded-lg border disabled:opacity-40 cursor-pointer">{t("adminOrders.prev")}</button>
@@ -229,12 +229,12 @@ export default function AdminOrdersPage() {
       )}
 
       {detail && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 border border-slate-200 dark:border-slate-800 text-xs">
-            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 border border-stone-200 text-xs">
+            <div className="flex justify-between items-center border-b border-stone-100 pb-3">
               <div>
                 <h3 className="text-lg font-black">Order #{detail.orderNumber}</h3>
-                <p className="text-slate-500">{detail.customerName || t("adminOrders.guest")} • {detail.customerEmail || detail.guestEmail}</p>
+                <p className="text-zinc-500">{detail.customerName || t("adminOrders.guest")} • {detail.customerEmail || detail.guestEmail}</p>
               </div>
               <div className="flex gap-2">
                 <button type="button" onClick={() => window.print()} className="px-3 h-8 rounded-lg border font-bold inline-flex items-center gap-1 cursor-pointer">
@@ -245,14 +245,14 @@ export default function AdminOrdersPage() {
             </div>
 
             {canManage && (ALLOWED_NEXT[detail.status]?.length ?? 0) > 0 && (
-              <div className="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 space-y-2">
+              <div className="p-4 rounded-xl bg-orange-50/50 border border-teal-200 space-y-2">
                 <div className="font-bold">{t("adminOrders.advanceState", { status: t(`status.${detail.status}`) })}</div>
                 <div className="flex flex-wrap gap-2">
-                  <select value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className="h-9 px-3 rounded-lg border bg-white dark:bg-slate-950 font-bold">
+                  <select value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className="h-9 px-3 rounded-lg border bg-white font-bold">
                     {ALLOWED_NEXT[detail.status].map((st) => <option key={st} value={st}>{t(`status.${st}`)}</option>)}
                   </select>
-                  <input placeholder={t("adminOrders.transitionPlaceholder")} value={statusNote} onChange={(e) => setStatusNote(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white dark:bg-slate-950" />
-                  <button type="button" onClick={handleTransition} className="px-4 h-9 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer">
+                  <input placeholder={t("adminOrders.transitionPlaceholder")} value={statusNote} onChange={(e) => setStatusNote(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white" />
+                  <button type="button" onClick={handleTransition} className="px-4 h-9 rounded-lg bg-orange-700 text-white font-bold cursor-pointer">
                     {t("adminOrders.updateState")}
                   </button>
                 </div>
@@ -269,7 +269,7 @@ export default function AdminOrdersPage() {
                     setDetail(updated);
                     toast.success(t("adminOrders.assignmentSaved"));
                   }}
-                  className="h-9 px-3 rounded-lg border bg-white dark:bg-slate-950"
+                  className="h-9 px-3 rounded-lg border bg-white"
                 >
                   <option value="">{t("adminOrders.unassigned")}</option>
                   {staff.map((s) => <option key={s.id} value={s.id}>{s.fullName} ({s.roles[0]})</option>)}
@@ -278,12 +278,12 @@ export default function AdminOrdersPage() {
             )}
 
             {canManage && (
-              <form onSubmit={handleCreateShipment} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 space-y-2">
-                <div className="font-bold flex items-center gap-1.5"><Truck className="w-4 h-4 text-indigo-600" /> {t("adminOrders.dispatchShipment")}</div>
+              <form onSubmit={handleCreateShipment} className="p-4 rounded-xl bg-[#F7F6F2] space-y-2">
+                <div className="font-bold flex items-center gap-1.5"><Truck className="w-4 h-4 text-orange-700" /> {t("adminOrders.dispatchShipment")}</div>
                 <div className="flex flex-wrap gap-2">
-                  <input required placeholder={t("adminOrders.carrierPlaceholder")} value={carrier} onChange={(e) => setCarrier(e.target.value)} className="h-9 px-3 rounded-lg border bg-white dark:bg-slate-900" />
-                  <input placeholder={t("adminOrders.trackingPlaceholder")} value={trackingNumber} onChange={(e) => setTrackingNumber(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white dark:bg-slate-900 font-mono" />
-                  <button type="submit" className="px-4 h-9 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white font-bold cursor-pointer">{t("adminOrders.createShipment")}</button>
+                  <input required placeholder={t("adminOrders.carrierPlaceholder")} value={carrier} onChange={(e) => setCarrier(e.target.value)} className="h-9 px-3 rounded-lg border bg-white" />
+                  <input placeholder={t("adminOrders.trackingPlaceholder")} value={trackingNumber} onChange={(e) => setTrackingNumber(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white font-mono" />
+                  <button type="submit" className="px-4 h-9 rounded-lg bg-zinc-900 text-white font-bold cursor-pointer">{t("adminOrders.createShipment")}</button>
                 </div>
               </form>
             )}
@@ -291,7 +291,7 @@ export default function AdminOrdersPage() {
             <div className="space-y-2">
               <div className="font-bold">{t("adminOrders.itemsPricing")}</div>
               {detail.items.map((it, idx) => (
-                <div key={idx} className="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+                <div key={idx} className="flex justify-between py-1.5 border-b border-stone-100">
                   <span>{it.name} ({it.sku}) × {it.quantity}</span>
                   <strong>{it.lineTotal.toLocaleString()} EGP</strong>
                 </div>
@@ -306,7 +306,7 @@ export default function AdminOrdersPage() {
               <div className="space-y-2">
                 <label className="font-bold block">{t("adminOrders.internalStaffNotes")}</label>
                 <div className="flex gap-2">
-                  <input value={internalNotes} onChange={(e) => setInternalNotes(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white dark:bg-slate-950" />
+                  <input value={internalNotes} onChange={(e) => setInternalNotes(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white" />
                   <button type="button" onClick={handleSaveNotes} className="px-4 h-9 rounded-lg border font-bold cursor-pointer">{t("adminOrders.saveNote")}</button>
                 </div>
               </div>

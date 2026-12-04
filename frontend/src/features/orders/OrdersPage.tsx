@@ -71,7 +71,7 @@ export default function OrdersPage() {
         );
       case "shipped":
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase text-indigo-700 dark:text-indigo-300 bg-indigo-100 border border-indigo-200 dark:border-indigo-800/60">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase text-teal-800 bg-teal-50 border border-teal-200">
             <Truck className="w-3 h-3" /> {t("orders.badgeShipped")}
           </span>
         );
@@ -106,24 +106,24 @@ export default function OrdersPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12">
+    <div className="min-h-screen bg-[#F7F6F2] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
-          <Link to="/" className="hover:text-indigo-600 transition-colors">{t("common.home")}</Link>
+        <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
+          <Link to="/" className="hover:text-orange-700 transition-colors">{t("common.home")}</Link>
           <span>/</span>
-          <span className="text-slate-900 dark:text-white font-semibold">{t("orders.breadcrumb")}</span>
+          <span className="text-zinc-900 font-semibold">{t("orders.breadcrumb")}</span>
         </nav>
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-slate-200 dark:border-slate-800 mb-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-stone-200 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200 text-xs font-bold mb-2">
               <Package className="w-3.5 h-3.5" />
               <span>{t("orders.badge")}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-zinc-900 tracking-tight">
               {t("orders.title")}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-zinc-500 mt-1">
               {t("orders.subtitle")}
             </p>
           </div>
@@ -132,7 +132,7 @@ export default function OrdersPage() {
             href="https://wa.me/201065712366?text=Hello%20TechXpress,%20I%20would%20like%20to%20inquire%20about%20my%20recent%20hardware%20order."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm self-start md:self-auto cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-xs self-start md:self-auto cursor-pointer"
           >
             <MessageSquare className="w-4 h-4" />
             <span>{t("orders.whatsappCare")}</span>
@@ -148,8 +148,8 @@ export default function OrdersPage() {
                 onClick={() => setActiveFilter(tab.key)}
                 className={`px-3.5 h-9 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   activeFilter === tab.key
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    ? "btn-gradient-primary shadow-xs"
+                    : "bg-white border border-stone-200 text-zinc-700 hover:bg-[#F7F6F2]"
                 }`}
               >
                 {tab.label}
@@ -158,36 +158,36 @@ export default function OrdersPage() {
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className={`w-4 h-4 text-slate-400 absolute ${isRTL ? "right-3" : "left-3"} top-1/2 -translate-y-1/2`} />
+            <Search className={`w-4 h-4 text-zinc-400 absolute ${isRTL ? "right-3" : "left-3"} top-1/2 -translate-y-1/2`} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("orders.searchPlaceholder")}
-              className={`w-full h-9 ${isRTL ? "pr-9 pl-3" : "pl-9 pr-3"} rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold focus:outline-none focus:border-indigo-600`}
+              className={`w-full h-9 ${isRTL ? "pr-9 pl-3" : "pl-9 pr-3"} rounded-xl border border-stone-200 bg-white text-xs font-semibold focus:outline-none focus:border-orange-600`}
             />
           </div>
         </div>
 
         {loadError && (
-          <div className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{loadError}</span>
           </div>
         )}
 
         {isLoading ? (
-          <div className="p-12 text-center text-xs text-slate-400">{t("orders.loading")}</div>
+          <div className="p-12 text-center text-xs text-zinc-400">{t("orders.loading")}</div>
         ) : filteredOrders.length === 0 ? (
-          <div className="p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
-            <Package className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="font-bold text-slate-900 dark:text-white text-base">{t("orders.noMatchesTitle")}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-6 max-w-sm mx-auto">
+          <div className="p-12 rounded-3xl bg-white border border-stone-200 text-center">
+            <Package className="w-12 h-12 text-stone-300 mx-auto mb-3" />
+            <h3 className="font-bold text-zinc-900 text-base">{t("orders.noMatchesTitle")}</h3>
+            <p className="text-xs text-zinc-500 mt-1 mb-6 max-w-sm mx-auto">
               {t("orders.noMatchesDesc", { status: activeFilter })}
             </p>
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all"
+              className="inline-flex items-center gap-2 px-5 h-11 rounded-xl btn-gradient-primary text-xs font-bold transition-all"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>{t("orders.exploreProducts")}</span>
@@ -210,17 +210,17 @@ export default function OrdersPage() {
               return (
                 <div
                   key={order.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-all hover:border-indigo-300 hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs transition-all hover:border-orange-300 hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 flex-wrap">
-                      <span className="font-mono font-black text-sm text-slate-900 dark:text-white">
+                      <span className="font-mono font-black text-sm text-zinc-900">
                         #{order.orderNumber}
                       </span>
                       {getStatusBadge(order.status)}
                     </div>
 
-                    <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
+                    <div className="flex items-center gap-4 text-xs text-zinc-500 flex-wrap">
                       <span>{t("orders.placedOn")} {formattedDate}</span>
                       <span>•</span>
                       <span>{t("orders.itemsCount")} {order.itemCount}</span>
@@ -229,17 +229,17 @@ export default function OrdersPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between sm:justify-end gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800/80">
+                  <div className="flex items-center justify-between sm:justify-end gap-6 pt-3 sm:pt-0 border-t sm:border-t-0 border-stone-100">
                     <div className="text-end">
-                      <div className="text-[11px] font-semibold text-slate-400">{t("orders.totalAmount")}</div>
-                      <div className="text-base font-black text-slate-900 dark:text-white">
+                      <div className="text-[11px] font-semibold text-zinc-400">{t("orders.totalAmount")}</div>
+                      <div className="text-base font-black text-zinc-900">
                         {order.totalAmount.toLocaleString()} {t("common.egp")}
                       </div>
                     </div>
 
                     <Link
                       to={`/orders/${order.id}`}
-                      className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 h-10 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition-colors"
                     >
                       <span>{t("orders.trackOrder")}</span>
                       <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />

@@ -118,15 +118,15 @@ export default function AdminCategoriesPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div>
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl font-black text-zinc-900 tracking-tight">
               {t("adminCat.heading")}
             </h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-zinc-500 mt-1">
               {t("adminCat.subheading")}
             </p>
           </div>
           {isLoading && (
-            <span className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin shrink-0" />
+            <span className="w-4 h-4 border-2 border-orange-600 border-t-transparent rounded-full animate-spin shrink-0" />
           )}
         </div>
 
@@ -137,7 +137,7 @@ export default function AdminCategoriesPage() {
             if (activeTab === "categories") setShowCatModal(true);
             else setShowBrandModal(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all cursor-pointer shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-gradient-primary text-xs font-bold transition-all cursor-pointer shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{activeTab === "categories" ? t("adminCat.addCategory") : t("adminCat.addBrand")}</span>
@@ -145,20 +145,20 @@ export default function AdminCategoriesPage() {
       </div>
 
       {errorMsg && (
-        <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 text-rose-700 text-xs font-bold">
+        <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
           {errorMsg}
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center gap-2 border-b border-stone-200">
         <button
           type="button"
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 pb-3 px-3 text-xs font-extrabold border-b-2 transition-colors cursor-pointer ${
             activeTab === "categories"
-              ? "border-indigo-600 text-indigo-600 dark:text-indigo-400"
-              : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800"
+              ? "border-orange-600 text-orange-700"
+              : "border-transparent text-zinc-500 hover:text-zinc-800"
           }`}
         >
           <Tags className="w-4 h-4" />
@@ -170,8 +170,8 @@ export default function AdminCategoriesPage() {
           onClick={() => setActiveTab("brands")}
           className={`flex items-center gap-2 pb-3 px-3 text-xs font-extrabold border-b-2 transition-colors cursor-pointer ${
             activeTab === "brands"
-              ? "border-indigo-600 text-indigo-600 dark:text-indigo-400"
-              : "border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800"
+              ? "border-orange-600 text-orange-700"
+              : "border-transparent text-zinc-500 hover:text-zinc-800"
           }`}
         >
           <Award className="w-4 h-4" />
@@ -185,32 +185,32 @@ export default function AdminCategoriesPage() {
           {categories.map((cat) => (
             <div
               key={cat.id}
-              className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-slate-300 transition-all"
+              className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col justify-between hover:border-stone-300 transition-all"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-extrabold text-sm text-slate-900 dark:text-white">{cat.name}</h3>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-md">
+                  <h3 className="font-extrabold text-sm text-zinc-900">{cat.name}</h3>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>{t("adminCat.active")}</span>
                   </span>
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-[11px] text-zinc-400 font-mono">
                   {t("adminCat.slug", { slug: cat.slug })}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300">
+                <p className="text-xs text-zinc-600">
                   {cat.description || t("adminCat.defaultDescription")}
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <div className="pt-4 mt-4 border-t border-stone-100 flex items-center justify-between">
+                <span className="text-xs font-bold text-zinc-500">
                   {t("adminCat.skusListed", { count: cat.productCount ?? 0 })}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleDeleteCategory(cat.id)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
                   title={t("adminCat.deleteCategory")}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -227,25 +227,25 @@ export default function AdminCategoriesPage() {
           {brands.map((b) => (
             <div
               key={b.id}
-              className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-center flex flex-col justify-between hover:border-slate-300 transition-all"
+              className="p-4 rounded-2xl bg-white border border-stone-200 shadow-xs text-center flex flex-col justify-between hover:border-stone-300 transition-all"
             >
               <div className="py-2">
-                <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center mx-auto mb-2 font-black text-sm">
+                <div className="w-10 h-10 rounded-xl bg-stone-100 text-zinc-700 flex items-center justify-center mx-auto mb-2 font-black text-sm">
                   {b.name.slice(0, 2).toUpperCase()}
                 </div>
-                <h4 className="font-extrabold text-xs text-slate-900 dark:text-white truncate">
+                <h4 className="font-extrabold text-xs text-zinc-900 truncate">
                   {b.name}
                 </h4>
-                <div className="text-[10px] text-slate-400 mt-0.5">
+                <div className="text-[10px] text-zinc-400 mt-0.5">
                   {t("adminCat.productsCount", { count: b.productCount ?? 0 })}
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex justify-center">
+              <div className="pt-2 border-t border-stone-100 flex justify-center">
                 <button
                   type="button"
                   onClick={() => handleDeleteBrand(b.id)}
-                  className="text-slate-400 hover:text-rose-600 p-1 rounded transition-colors cursor-pointer"
+                  className="text-zinc-400 hover:text-rose-600 p-1 rounded transition-colors cursor-pointer"
                   title={t("adminCat.removeBrand")}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -260,20 +260,20 @@ export default function AdminCategoriesPage() {
       {showCatModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-zinc-900/60 backdrop-blur-xs"
             onClick={() => setShowCatModal(false)}
           />
-          <div className="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
-            <h3 className="font-black text-lg text-slate-900 dark:text-white mb-1">
+          <div className="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-stone-200">
+            <h3 className="font-black text-lg text-zinc-900 mb-1">
               {t("adminCat.addCategoryTitle")}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            <p className="text-xs text-zinc-500 mb-4">
               {t("adminCat.addCategoryDesc")}
             </p>
 
             <form onSubmit={handleAddCategory} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 mb-1">
                   {t("adminCat.categoryName")}
                 </label>
                 <input
@@ -287,12 +287,12 @@ export default function AdminCategoriesPage() {
                     }
                   }}
                   placeholder={t("adminCat.categoryNamePlaceholder")}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold focus:outline-none focus:border-indigo-600"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 mb-1">
                   {t("adminCat.urlSlug")}
                 </label>
                 <input
@@ -300,7 +300,7 @@ export default function AdminCategoriesPage() {
                   value={catSlug}
                   onChange={(e) => setCatSlug(e.target.value)}
                   placeholder={t("adminCat.urlSlugPlaceholder")}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold focus:outline-none focus:border-indigo-600"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
                 />
               </div>
 
@@ -308,13 +308,13 @@ export default function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={() => setShowCatModal(false)}
-                  className="flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  className="flex-1 h-10 rounded-xl border border-stone-200 text-zinc-700 text-xs font-bold hover:bg-[#F7F6F2] cursor-pointer"
                 >
                   {t("adminCat.cancel")}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                  className="flex-1 h-10 rounded-xl btn-gradient-primary text-xs font-bold cursor-pointer"
                 >
                   {t("adminCat.saveCategory")}
                 </button>
@@ -328,20 +328,20 @@ export default function AdminCategoriesPage() {
       {showBrandModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-zinc-900/60 backdrop-blur-xs"
             onClick={() => setShowBrandModal(false)}
           />
-          <div className="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
-            <h3 className="font-black text-lg text-slate-900 dark:text-white mb-1">
+          <div className="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-stone-200">
+            <h3 className="font-black text-lg text-zinc-900 mb-1">
               {t("adminCat.addBrandTitle")}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            <p className="text-xs text-zinc-500 mb-4">
               {t("adminCat.addBrandDesc")}
             </p>
 
             <form onSubmit={handleAddBrand} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
+                <label className="block text-xs font-bold text-zinc-700 mb-1">
                   {t("adminCat.brandName")}
                 </label>
                 <input
@@ -350,7 +350,7 @@ export default function AdminCategoriesPage() {
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
                   placeholder={t("adminCat.brandNamePlaceholder")}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-semibold focus:outline-none focus:border-indigo-600"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
                 />
               </div>
 
@@ -358,13 +358,13 @@ export default function AdminCategoriesPage() {
                 <button
                   type="button"
                   onClick={() => setShowBrandModal(false)}
-                  className="flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                  className="flex-1 h-10 rounded-xl border border-stone-200 text-zinc-700 text-xs font-bold hover:bg-[#F7F6F2] cursor-pointer"
                 >
                   {t("adminCat.cancel")}
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                  className="flex-1 h-10 rounded-xl btn-gradient-primary text-xs font-bold cursor-pointer"
                 >
                   {t("adminCat.saveBrand")}
                 </button>

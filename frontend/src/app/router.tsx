@@ -38,7 +38,7 @@ function PageLoader({ children }: { children: React.ReactNode }) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[50vh] flex items-center justify-center text-xs font-bold text-slate-400">
+        <div className="min-h-[50vh] flex items-center justify-center text-xs font-bold text-zinc-400">
           Loading...
         </div>
       }

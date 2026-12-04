@@ -49,14 +49,14 @@ export default function AdminReturnsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black flex items-center gap-2">
-            <RotateCcw className="w-6 h-6 text-indigo-600" /> {t("adminRet.heading")}
+            <RotateCcw className="w-6 h-6 text-orange-700" /> {t("adminRet.heading")}
           </h1>
-          <p className="text-xs text-slate-500 mt-1">{t("adminRet.subheading")}</p>
+          <p className="text-xs text-zinc-500 mt-1">{t("adminRet.subheading")}</p>
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-semibold"
+          className="h-9 px-3 rounded-xl border border-stone-200 bg-white text-xs font-semibold"
         >
           <option value="">{t("adminRet.allStatuses")}</option>
           <option value="Requested">{t("rmaStatus.Requested")}</option>
@@ -70,40 +70,40 @@ export default function AdminReturnsPage() {
 
       <div className="space-y-3">
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-400">{t("adminRet.loading")}</div>
+          <div className="p-8 text-center text-xs text-zinc-400">{t("adminRet.loading")}</div>
         ) : returns.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl bg-white dark:bg-slate-900 border text-xs text-slate-400">
+          <div className="p-10 text-center rounded-2xl bg-white border text-xs text-zinc-400">
             {t("adminRet.none")}
           </div>
         ) : (
           returns.map((r) => (
-            <div key={r.id} className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+            <div key={r.id} className="p-5 rounded-2xl bg-white border border-stone-200 space-y-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-mono font-black text-indigo-600">{r.rmaNumber}</span>
-                  <span className="mx-2 text-slate-400">•</span>
+                  <span className="font-mono font-black text-orange-700">{r.rmaNumber}</span>
+                  <span className="mx-2 text-zinc-400">•</span>
                   <span className="font-bold">{t(`rmaType.${r.type}`)}</span>
-                  <span className="mx-2 text-slate-400">•</span>
+                  <span className="mx-2 text-zinc-400">•</span>
                   <span>{t("adminRet.order", { number: r.orderNumber })}</span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-bold">
                   {t(`rmaStatus.${r.status}`)}
                 </span>
               </div>
 
-              <div className="text-slate-600 dark:text-slate-300">
+              <div className="text-zinc-600">
                 <strong>{t("adminRet.reason")}</strong> {r.reason} {r.adminNotes ? t("adminRet.adminNote", { note: r.adminNotes }) : ""}
               </div>
 
               <div className="flex flex-wrap gap-2">
                 {r.items.map((it) => (
-                  <span key={it.id} className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-950 border text-[11px]">
+                  <span key={it.id} className="px-2.5 py-1 rounded-lg bg-[#F7F6F2] border text-[11px]">
                     {it.productName} ({it.sku}) × {it.quantity}
                   </span>
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex flex-wrap gap-2 pt-2 border-t border-stone-100">
                 {r.status === "Requested" && (
                   <>
                     <button onClick={() => advance(r, "Approved")} className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">{t("adminRet.approveRma")}</button>
@@ -112,7 +112,7 @@ export default function AdminReturnsPage() {
                 )}
                 {r.status === "Approved" && (
                   <>
-                    <button onClick={() => advance(r, "ItemReceived", true)} className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer">
+                    <button onClick={() => advance(r, "ItemReceived", true)} className="px-3 py-1.5 rounded-lg bg-orange-700 text-white font-bold cursor-pointer">
                       {t("adminRet.markReceivedRestock")}
                     </button>
                     <button onClick={() => advance(r, "ItemReceived", false)} className="px-3 py-1.5 rounded-lg border font-bold cursor-pointer">

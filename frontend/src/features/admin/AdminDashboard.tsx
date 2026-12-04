@@ -73,17 +73,19 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white">{t("adminDash.overviewTitle")}</h1>
-          <p className="text-xs text-slate-500 mt-0.5">{t("adminDash.overviewSubtitle")}</p>
+          <h1 className="text-2xl font-black text-zinc-900 tracking-tight">{t("adminDash.overviewTitle")}</h1>
+          <p className="text-xs text-zinc-500 mt-0.5">{t("adminDash.overviewSubtitle")}</p>
         </div>
 
-        <div className="flex gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-bold">
+        <div className="flex gap-1.5 bg-white p-1 rounded-xl border border-stone-200 text-xs font-bold shadow-2xs">
           {([7, 30, 90] as const).map((d) => (
             <button
               key={d}
               type="button"
               onClick={() => setRangeDays(d)}
-              className={`px-3 h-8 rounded-lg cursor-pointer ${rangeDays === d ? "bg-indigo-600 text-white" : "text-slate-500 hover:text-slate-900"}`}
+              className={`px-3 h-8 rounded-lg cursor-pointer transition-colors ${
+                rangeDays === d ? "bg-orange-700 text-white" : "text-zinc-600 hover:text-zinc-900 hover:bg-stone-50"
+              }`}
             >
               {t("adminDash.lastDays", { days: d })}
             </button>
@@ -93,13 +95,17 @@ export default function AdminDashboard() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-          <div className="flex justify-between text-xs text-slate-500 font-bold">
+        <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-2">
+          <div className="flex justify-between items-center text-xs text-zinc-500 font-bold">
             <span>{t("adminDash.netRevenue")}</span>
-            <TrendingUp className="w-4 h-4 text-emerald-500" />
+            <span className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center">
+              <TrendingUp className="w-4 h-4 text-emerald-700" />
+            </span>
           </div>
-          <div className="text-2xl font-black">{loading ? "—" : `${(stats?.totalRevenue ?? 0).toLocaleString()} EGP`}</div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-2xl font-black text-zinc-900 tabular-nums">
+            {loading ? "—" : `${(stats?.totalRevenue ?? 0).toLocaleString()} EGP`}
+          </div>
+          <div className="text-[11px] text-zinc-500">
             {t("adminDash.paidOrdersAov", {
               count: stats?.paidOrders ?? 0,
               aov: (stats?.averageOrderValue ?? 0).toLocaleString(),
@@ -107,13 +113,17 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-          <div className="flex justify-between text-xs text-slate-500 font-bold">
+        <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-2">
+          <div className="flex justify-between items-center text-xs text-zinc-500 font-bold">
             <span>{t("adminDash.totalOrders")}</span>
-            <ShoppingCart className="w-4 h-4 text-indigo-500" />
+            <span className="w-8 h-8 rounded-xl bg-orange-50 border border-orange-200/70 flex items-center justify-center">
+              <ShoppingCart className="w-4 h-4 text-orange-700" />
+            </span>
           </div>
-          <div className="text-2xl font-black">{loading ? "—" : stats?.totalOrders ?? 0}</div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-2xl font-black text-zinc-900 tabular-nums">
+            {loading ? "—" : stats?.totalOrders ?? 0}
+          </div>
+          <div className="text-[11px] text-zinc-500">
             {t("adminDash.cancelledRefunded", {
               cancelled: stats?.cancelledOrders ?? 0,
               refunded: (stats?.totalRefunded ?? 0).toLocaleString(),
@@ -121,24 +131,32 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-          <div className="flex justify-between text-xs text-slate-500 font-bold">
+        <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-2">
+          <div className="flex justify-between items-center text-xs text-zinc-500 font-bold">
             <span>{t("adminDash.registeredCustomers")}</span>
-            <Users className="w-4 h-4 text-cyan-500" />
+            <span className="w-8 h-8 rounded-xl bg-teal-50 border border-teal-200/70 flex items-center justify-center">
+              <Users className="w-4 h-4 text-teal-700" />
+            </span>
           </div>
-          <div className="text-2xl font-black">{loading ? "—" : stats?.totalCustomers ?? 0}</div>
-          <div className="text-[11px] text-slate-400">{t("adminDash.activeCatalog", { count: stats?.totalProducts ?? 0 })}</div>
+          <div className="text-2xl font-black text-zinc-900 tabular-nums">
+            {loading ? "—" : stats?.totalCustomers ?? 0}
+          </div>
+          <div className="text-[11px] text-zinc-500">
+            {t("adminDash.activeCatalog", { count: stats?.totalProducts ?? 0 })}
+          </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-          <div className="flex justify-between text-xs text-slate-500 font-bold">
+        <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-2">
+          <div className="flex justify-between items-center text-xs text-zinc-500 font-bold">
             <span>{t("adminDash.stockHealth")}</span>
-            <Package className="w-4 h-4 text-amber-500" />
+            <span className="w-8 h-8 rounded-xl bg-amber-50 border border-amber-200/70 flex items-center justify-center">
+              <Package className="w-4 h-4 text-amber-600" />
+            </span>
           </div>
-          <div className="text-2xl font-black">
+          <div className="text-2xl font-black text-zinc-900 tabular-nums">
             {loading ? "—" : t("adminDash.lowSuffix", { count: stats?.lowStockCount ?? 0 })}
           </div>
-          <div className="text-[11px] text-rose-500 font-semibold">
+          <div className="text-[11px] text-rose-600 font-semibold">
             {t("adminDash.outOfStockSuffix", { count: stats?.outOfStockCount ?? 0 })}
           </div>
         </div>
@@ -147,42 +165,58 @@ export default function AdminDashboard() {
       {/* Pending Action Queues */}
       {pt && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <Link to="/admin/orders" className="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 hover:border-indigo-400">
-            <span className="text-slate-500 block font-semibold">{t("adminDash.ordersToProcess")}</span>
-            <strong className="text-lg text-indigo-700 dark:text-indigo-300">{pt.pendingOrdersCount}</strong>
+          <Link
+            to="/admin/orders"
+            className="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 hover:border-orange-400 transition-colors"
+          >
+            <span className="text-zinc-600 block font-semibold">{t("adminDash.ordersToProcess")}</span>
+            <strong className="text-lg font-black text-orange-800 tabular-nums">{pt.pendingOrdersCount}</strong>
           </Link>
-          <Link to="/admin/orders" className="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 hover:border-amber-400">
-            <span className="text-slate-500 block font-semibold">{t("adminDash.cancellationRequests")}</span>
-            <strong className="text-lg text-amber-700">{pt.cancellationRequestsCount}</strong>
+          <Link
+            to="/admin/orders"
+            className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 hover:border-amber-400 transition-colors"
+          >
+            <span className="text-zinc-600 block font-semibold">{t("adminDash.cancellationRequests")}</span>
+            <strong className="text-lg font-black text-amber-800 tabular-nums">{pt.cancellationRequestsCount}</strong>
           </Link>
-          <Link to="/admin/finance" className="p-3.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950/30 border border-cyan-200 dark:border-cyan-900 hover:border-cyan-400">
-            <span className="text-slate-500 font-semibold flex items-center gap-1"><Wallet className="w-3.5 h-3.5" /> {t("adminDash.paymentProofs")}</span>
-            <strong className="text-lg text-cyan-700">{pt.pendingPaymentProofsCount}</strong>
+          <Link
+            to="/admin/finance"
+            className="p-4 rounded-2xl bg-teal-50/80 border border-teal-200 hover:border-teal-400 transition-colors"
+          >
+            <span className="text-zinc-600 font-semibold flex items-center gap-1">
+              <Wallet className="w-3.5 h-3.5" /> {t("adminDash.paymentProofs")}
+            </span>
+            <strong className="text-lg font-black text-teal-800 tabular-nums">{pt.pendingPaymentProofsCount}</strong>
           </Link>
-          <Link to="/admin/returns" className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 hover:border-rose-400">
-            <span className="text-slate-500 font-semibold flex items-center gap-1"><RotateCcw className="w-3.5 h-3.5" /> {t("adminDash.openRmas")}</span>
-            <strong className="text-lg text-rose-700">{pt.openReturnsCount}</strong>
+          <Link
+            to="/admin/returns"
+            className="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 hover:border-rose-400 transition-colors"
+          >
+            <span className="text-zinc-600 font-semibold flex items-center gap-1">
+              <RotateCcw className="w-3.5 h-3.5" /> {t("adminDash.openRmas")}
+            </span>
+            <strong className="text-lg font-black text-rose-800 tabular-nums">{pt.openReturnsCount}</strong>
           </Link>
         </div>
       )}
 
       {/* Revenue Chart */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
-        <h2 className="text-sm font-black">{t("adminDash.revenueTrend", { days: rangeDays })}</h2>
+      <div className="p-6 rounded-2xl bg-white border border-stone-200/90 shadow-2xs space-y-4">
+        <h2 className="text-sm font-black text-zinc-900">{t("adminDash.revenueTrend", { days: rangeDays })}</h2>
         <div className="h-72 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={sales}>
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.35} />
-                  <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#c2410c" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#c2410c" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
-              <XAxis dataKey="period" tick={{ fontSize: 10 }} tickFormatter={(v) => String(v).slice(5)} />
-              <YAxis tick={{ fontSize: 10 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
+              <XAxis dataKey="period" tick={{ fontSize: 10, fill: "#71717a" }} tickFormatter={(v) => String(v).slice(5)} />
+              <YAxis tick={{ fontSize: 10, fill: "#71717a" }} />
               <Tooltip />
-              <Area type="monotone" dataKey="revenue" stroke="#4f46e5" fillOpacity={1} fill="url(#revGrad)" strokeWidth={2} />
+              <Area type="monotone" dataKey="revenue" stroke="#c2410c" fillOpacity={1} fill="url(#revGrad)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -190,18 +224,18 @@ export default function AdminDashboard() {
 
       {/* Best Sellers & Low Stock */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-          <h3 className="text-sm font-black">{t("adminDash.topSellingProducts")}</h3>
+        <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs space-y-3">
+          <h3 className="text-sm font-black text-zinc-900">{t("adminDash.topSellingProducts")}</h3>
           {bestSellers.length === 0 ? (
-            <p className="text-slate-400">{t("adminDash.noSalesRange")}</p>
+            <p className="text-zinc-500">{t("adminDash.noSalesRange")}</p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-stone-100">
               {bestSellers.map((b) => (
                 <div key={b.productId} className="py-2.5 flex justify-between items-center">
-                  <span className="font-bold truncate pr-3">{b.name}</span>
+                  <span className="font-bold text-zinc-800 truncate pr-3">{b.name}</span>
                   <div className="text-end shrink-0">
-                    <div className="font-black text-indigo-600">{b.revenue.toLocaleString()} EGP</div>
-                    <div className="text-[10px] text-slate-400">{t("adminDash.unitsSoldCount", { count: b.unitsSold })}</div>
+                    <div className="font-black text-orange-700 tabular-nums">{b.revenue.toLocaleString()} EGP</div>
+                    <div className="text-[10px] text-zinc-500">{t("adminDash.unitsSoldCount", { count: b.unitsSold })}</div>
                   </div>
                 </div>
               ))}
@@ -209,24 +243,32 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs space-y-3">
           <div className="flex justify-between items-center">
-            <h3 className="text-sm font-black flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4 text-amber-500" /> {t("adminDash.lowStockAlerts")}
+            <h3 className="text-sm font-black text-zinc-900 flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 text-amber-600" /> {t("adminDash.lowStockAlerts")}
             </h3>
-            <Link to="/admin/inventory" className="text-indigo-600 font-bold hover:underline">{t("adminDash.manageInventory")}</Link>
+            <Link to="/admin/inventory" className="text-orange-700 font-bold hover:underline">
+              {t("adminDash.manageInventory")}
+            </Link>
           </div>
           {lowStock.length === 0 ? (
-            <p className="text-emerald-600 font-semibold">{t("adminDash.allHealthy")}</p>
+            <p className="text-emerald-700 font-semibold">{t("adminDash.allHealthy")}</p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-stone-100">
               {lowStock.map((l) => (
                 <div key={l.productId} className="py-2.5 flex justify-between items-center">
                   <div>
-                    <div className="font-bold">{l.name}</div>
-                    <div className="text-[10px] text-slate-400 font-mono">{l.sku}</div>
+                    <div className="font-bold text-zinc-800">{l.name}</div>
+                    <div className="text-[10px] text-zinc-500 font-mono">{l.sku}</div>
                   </div>
-                  <span className={`px-2 py-0.5 rounded font-bold ${(l.availableQuantity ?? l.stockQuantity) === 0 ? "bg-rose-50 text-rose-600" : "bg-amber-50 text-amber-700"}`}>
+                  <span
+                    className={`px-2 py-0.5 rounded-md font-bold tabular-nums ${
+                      (l.availableQuantity ?? l.stockQuantity) === 0
+                        ? "bg-rose-50 text-rose-700 border border-rose-200"
+                        : "bg-amber-50 text-amber-800 border border-amber-200"
+                    }`}
+                  >
                     {t("adminDash.leftCount", { count: l.availableQuantity ?? l.stockQuantity })}
                   </span>
                 </div>
