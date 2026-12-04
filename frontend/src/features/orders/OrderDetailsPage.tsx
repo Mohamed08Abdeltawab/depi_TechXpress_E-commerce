@@ -177,9 +177,9 @@ export default function OrderDetailsPage() {
     <div className="min-h-screen bg-[#F7F6F2] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <nav className="flex items-center gap-2 text-xs text-zinc-500 print:hidden">
-          <Link to="/" className="hover:text-orange-700">{t("common.home")}</Link>
+          <Link to="/" className="hover:text-blue-800">{t("common.home")}</Link>
           <span>/</span>
-          <Link to="/orders" className="hover:text-orange-700">{t("admin.orders")}</Link>
+          <Link to="/orders" className="hover:text-blue-800">{t("admin.orders")}</Link>
           <span>/</span>
           <span className="font-semibold text-zinc-900">#{order.orderNumber}</span>
         </nav>
@@ -188,7 +188,7 @@ export default function OrderDetailsPage() {
           <div>
             <div className="flex items-center gap-3 flex-wrap mb-1">
               <h1 className="text-2xl sm:text-3xl font-black">{t("orderDetails.orderTitle", { num: order.orderNumber })}</h1>
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-orange-50 text-orange-800 border border-orange-200">
+              <span className="px-3 py-1 rounded-full text-xs font-black bg-blue-50 text-blue-900 border border-blue-200">
                 {t(`status.${order.status}`)}
               </span>
               <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-stone-100">
@@ -214,7 +214,7 @@ export default function OrderDetailsPage() {
             <button
               type="button"
               onClick={handleReorder}
-              className="px-3.5 h-10 rounded-xl border border-teal-200 bg-orange-50 text-orange-800 border border-orange-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 h-10 rounded-xl border border-teal-200 bg-blue-50 text-blue-900 border border-blue-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" /> {t("orderDetails.reorder")}
             </button>
@@ -288,7 +288,7 @@ export default function OrderDetailsPage() {
         {/* Fulfillment Stepper */}
         <div className="p-6 rounded-3xl bg-white border border-stone-200">
           <h2 className="text-xs font-extrabold uppercase text-zinc-400 mb-5 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-orange-700" /> {t("orderDetails.progress")}
+            <Clock className="w-4 h-4 text-blue-800" /> {t("orderDetails.progress")}
           </h2>
           {currentStageIndex === -1 ? (
             <div className="p-4 rounded-xl bg-amber-50 text-xs font-bold">
@@ -316,7 +316,7 @@ export default function OrderDetailsPage() {
             {/* Items */}
             <div className="p-6 rounded-3xl bg-white border border-stone-200">
               <h3 className="text-xs font-extrabold uppercase text-zinc-400 mb-4 flex items-center gap-2">
-                <Package className="w-4 h-4 text-orange-700" /> Items ({order.items.length})
+                <Package className="w-4 h-4 text-blue-800" /> Items ({order.items.length})
               </h3>
               <div className="divide-y divide-stone-100 text-xs">
                 {order.items.map((item, i) => (
@@ -341,13 +341,13 @@ export default function OrderDetailsPage() {
             {order.shipments && order.shipments.length > 0 && (
               <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-3 text-xs">
                 <h3 className="text-xs font-extrabold uppercase text-zinc-400 flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-orange-700" /> Shipments & Tracking
+                  <Truck className="w-4 h-4 text-blue-800" /> Shipments & Tracking
                 </h3>
                 {order.shipments.map((s) => (
                   <div key={s.id} className="p-4 rounded-2xl bg-[#F7F6F2] space-y-2">
                     <div className="flex justify-between font-bold">
                       <span>{s.carrier} — {s.status}</span>
-                      <span className="font-mono text-orange-700">{s.trackingNumber}</span>
+                      <span className="font-mono text-blue-800">{s.trackingNumber}</span>
                     </div>
                     {s.events.map((ev) => (
                       <div key={ev.id} className="text-[11px] text-zinc-500 flex justify-between">
@@ -363,7 +363,7 @@ export default function OrderDetailsPage() {
             {/* Status History */}
             <div className="p-6 rounded-3xl bg-white border border-stone-200">
               <h3 className="text-xs font-extrabold uppercase text-zinc-400 mb-4 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-orange-700" /> {t("orderDetails.historyTimeline")}
+                <Clock className="w-4 h-4 text-blue-800" /> {t("orderDetails.historyTimeline")}
               </h3>
               <div className="space-y-3 text-xs">
                 {order.history.map((h, i) => (
@@ -382,7 +382,7 @@ export default function OrderDetailsPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="p-6 rounded-3xl bg-white border border-stone-200 text-xs space-y-2">
               <h3 className="font-extrabold uppercase text-zinc-400 mb-2 flex items-center gap-2">
-                <Truck className="w-4 h-4 text-orange-700" /> {t("orderDetails.deliveryDest")}
+                <Truck className="w-4 h-4 text-blue-800" /> {t("orderDetails.deliveryDest")}
               </h3>
               {order.address ? (
                 <>
@@ -405,7 +405,7 @@ export default function OrderDetailsPage() {
               {order.discountAmount > 0 && <div className="flex justify-between text-emerald-600 font-bold"><span>{t("orderDetails.discountWithCode", { code: order.couponCode ?? "" })}</span><span>-{order.discountAmount.toLocaleString()} EGP</span></div>}
               <div className="flex justify-between text-base font-black pt-3 border-t border-stone-200">
                 <span>{t("orderDetails.total")}</span>
-                <span className="text-orange-700">{order.totalAmount.toLocaleString()} EGP</span>
+                <span className="text-blue-800">{order.totalAmount.toLocaleString()} EGP</span>
               </div>
 
               {order.refunds && order.refunds.length > 0 && (

@@ -171,7 +171,7 @@ export default function AiChatbotWidget() {
                       <Link
                         to={`/products/${product.id}`}
                         onClick={() => setIsOpen(false)}
-                        className="text-xs font-bold text-zinc-900 hover:text-orange-700 line-clamp-1"
+                        className="text-xs font-bold text-zinc-900 hover:text-blue-800 line-clamp-1"
                       >
                         {product.name}
                       </Link>
@@ -181,7 +181,7 @@ export default function AiChatbotWidget() {
                     </div>
                     <p className="text-[11px] text-zinc-600 line-clamp-2">{reason}</p>
                     <div className="flex items-center justify-between pt-1">
-                      <span className="text-xs font-extrabold text-orange-700 tabular-nums">
+                      <span className="text-xs font-extrabold text-blue-800 tabular-nums">
                         {product.finalPrice.toLocaleString()} {isAr ? "ج.م" : "EGP"}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -203,7 +203,7 @@ export default function AiChatbotWidget() {
                             addToCart(product, 1);
                             setIsCartOpen(true);
                           }}
-                          className="px-2 py-1 rounded-lg bg-orange-700 hover:bg-orange-800 text-white text-[10px] font-bold cursor-pointer"
+                          className="px-2 py-1 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-[10px] font-bold cursor-pointer"
                         >
                           <ShoppingBag className="w-3 h-3 inline mr-0.5" />
                           {isAr ? "أضف" : "Add"}

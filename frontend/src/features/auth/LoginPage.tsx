@@ -77,11 +77,11 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-8 relative z-10">
         <div className="text-center">
           <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
-            <div className="w-10 h-10 rounded-2xl btn-gradient-primary flex items-center justify-center text-white shadow-md shadow-orange-700/25 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-2xl btn-gradient-primary flex items-center justify-center text-white shadow-md shadow-blue-800/25 group-hover:scale-105 transition-transform">
               <Cpu className="w-6 h-6" />
             </div>
             <span className="text-2xl font-black text-zinc-900 tracking-tight" dir="ltr">
-              Tech<span className="text-orange-700">Xpress</span>
+              Tech<span className="text-blue-800">Xpress</span>
             </span>
           </Link>
 
@@ -114,7 +114,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-orange-600 text-xs sm:text-sm font-medium`}
+                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-blue-700 text-xs sm:text-sm font-medium`}
                 />
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full h-11 px-10 rounded-xl border border-stone-200 focus:outline-none focus:border-orange-600 text-xs sm:text-sm font-medium"
+                  className="w-full h-11 px-10 rounded-xl border border-stone-200 focus:outline-none focus:border-blue-700 text-xs sm:text-sm font-medium"
                 />
                 <button
                   type="button"
@@ -154,11 +154,11 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded text-orange-700 focus:ring-orange-500"
+                  className="rounded text-blue-800 focus:ring-blue-700"
                 />
                 <span className="text-zinc-600 font-medium">{t("auth.keepSignedIn")}</span>
               </label>
-              <Link to="/forgot-password" className="font-bold text-orange-700 hover:underline">
+              <Link to="/forgot-password" className="font-bold text-blue-800 hover:underline">
                 Forgot Password?
               </Link>
             </div>
@@ -166,7 +166,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 rounded-xl btn-gradient-primary font-extrabold text-xs sm:text-sm shadow-md shadow-orange-700/20 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95 disabled:bg-zinc-400"
+              className="w-full h-11 rounded-xl btn-gradient-primary font-extrabold text-xs sm:text-sm shadow-md shadow-blue-800/20 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95 disabled:bg-zinc-400"
             >
               {isLoading ? (
                 <span className="inline-flex items-center gap-2">
@@ -194,9 +194,9 @@ export default function LoginPage() {
                     setEmail("admin@techxpress.com");
                     setPassword("Admin12345!");
                   }}
-                  className="p-2.5 rounded-xl border border-orange-200 bg-orange-50/60 hover:bg-orange-100/80 text-start transition-colors cursor-pointer"
+                  className="p-2.5 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100/80 text-start transition-colors cursor-pointer"
                 >
-                  <div className="text-xs font-black text-orange-700">
+                  <div className="text-xs font-black text-blue-800">
                     {isRTL ? "حساب الأدمن" : "Admin Account"}
                   </div>
                   <div className="text-[10px] text-zinc-500 font-mono truncate">admin@techxpress.com</div>
@@ -223,7 +223,7 @@ export default function LoginPage() {
           <span>{t("auth.noAccount")} </span>
           <Link
             to="/register"
-            className="font-bold text-orange-700 hover:text-orange-700 underline"
+            className="font-bold text-blue-800 hover:text-blue-800 underline"
           >
             {t("auth.createAccount")}
           </Link>

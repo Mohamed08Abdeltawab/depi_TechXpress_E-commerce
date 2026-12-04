@@ -121,7 +121,7 @@ export default function ProfilePage() {
     return (
       <div className="min-h-screen bg-[#F7F6F2] py-16 px-4">
         <div className="max-w-md mx-auto text-center bg-white p-8 rounded-3xl border border-stone-200 shadow-xs">
-          <div className="w-16 h-16 rounded-2xl bg-orange-50 text-orange-700 border border-orange-200 flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-800 border border-blue-200 flex items-center justify-center mx-auto mb-4">
             <User className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-black text-zinc-900 mb-2">{t("profile.signInAccess")}</h2>
@@ -161,7 +161,7 @@ export default function ProfilePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
-          <Link to="/" className="hover:text-orange-700 transition-colors">{t("common.home")}</Link>
+          <Link to="/" className="hover:text-blue-800 transition-colors">{t("common.home")}</Link>
           <span>/</span>
           <span className="text-zinc-900 font-semibold">{t("profile.breadcrumb")}</span>
         </nav>
@@ -169,7 +169,7 @@ export default function ProfilePage() {
         {/* Profile Header Banner */}
         <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200/90 shadow-2xs text-zinc-900 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
           <div className="flex items-center gap-4 relative z-10">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-orange-700 to-amber-600 text-white font-black text-xl sm:text-2xl flex items-center justify-center shadow-xs shrink-0">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-blue-800 to-amber-600 text-white font-black text-xl sm:text-2xl flex items-center justify-center shadow-xs shrink-0">
               {initials}
             </div>
             <div>
@@ -180,7 +180,7 @@ export default function ProfilePage() {
                     <Shield className="w-3 h-3" /> {t("profile.systemAdmin")}
                   </span>
                 ) : (
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-orange-50 text-orange-800 border border-orange-200 border border-orange-200 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-black uppercase tracking-wider bg-blue-50 text-blue-900 border border-blue-200 border border-blue-200 px-2.5 py-0.5 rounded-full">
                     {t("profile.verifiedCustomer")}
                   </span>
                 )}
@@ -222,7 +222,7 @@ export default function ProfilePage() {
             onClick={() => setActiveTab("addresses")}
             className={`pb-4 px-2 text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
               activeTab === "addresses"
-                ? "border-orange-600 text-orange-700"
+                ? "border-blue-700 text-blue-800"
                 : "border-transparent text-zinc-500 hover:text-zinc-800"
             }`}
           >
@@ -235,7 +235,7 @@ export default function ProfilePage() {
             onClick={() => setActiveTab("orders")}
             className={`pb-4 px-2 text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
               activeTab === "orders"
-                ? "border-orange-600 text-orange-700"
+                ? "border-blue-700 text-blue-800"
                 : "border-transparent text-zinc-500 hover:text-zinc-800"
             }`}
           >
@@ -248,7 +248,7 @@ export default function ProfilePage() {
             onClick={() => setActiveTab("account")}
             className={`pb-4 px-2 text-xs sm:text-sm font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2 ${
               activeTab === "account"
-                ? "border-orange-600 text-orange-700"
+                ? "border-blue-700 text-blue-800"
                 : "border-transparent text-zinc-500 hover:text-zinc-800"
             }`}
           >
@@ -357,7 +357,7 @@ export default function ProfilePage() {
 
               <Link
                 to="/orders"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700 hover:text-orange-700"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-blue-800"
               >
                 <span>{t("profile.fullOrdersPortal")}</span>
                 <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />
@@ -438,7 +438,7 @@ export default function ProfilePage() {
                 </div>
                 <div>
                   <span className="font-bold text-zinc-500 block mb-1">{t("profile.assignedRole")}</span>
-                  <div className="p-2.5 bg-[#F7F6F2] rounded-xl font-bold text-orange-700 border border-stone-100 truncate">
+                  <div className="p-2.5 bg-[#F7F6F2] rounded-xl font-bold text-blue-800 border border-stone-100 truncate">
                     {user?.roles?.join(", ") || t("auth.customer")}
                   </div>
                 </div>
@@ -519,7 +519,7 @@ export default function ProfilePage() {
             <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl animate-in zoom-in-95 duration-200">
               <div className="flex items-center justify-between pb-4 border-b border-stone-100 mb-5">
                 <h3 className="font-black text-base sm:text-lg text-zinc-900 flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-orange-700" />
+                  <MapPin className="w-5 h-5 text-blue-800" />
                   <span>{t("profile.addModalTitle")}</span>
                 </h3>
                 <button
@@ -548,7 +548,7 @@ export default function ProfilePage() {
                       required
                       value={newRecipient}
                       onChange={(e) => setNewRecipient(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                     />
                   </div>
 
@@ -562,7 +562,7 @@ export default function ProfilePage() {
                       value={newPhone}
                       onChange={(e) => setNewPhone(e.target.value)}
                       placeholder="01012345678"
-                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                     />
                   </div>
                 </div>
@@ -575,7 +575,7 @@ export default function ProfilePage() {
                     <select
                       value={newGov}
                       onChange={(e) => setNewGov(e.target.value)}
-                      className="w-full h-10 px-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white focus:outline-none focus:border-orange-600"
+                      className="w-full h-10 px-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white focus:outline-none focus:border-blue-700"
                     >
                       {EGYPT_GOVERNORATES.map((g) => (
                         <option key={g.name} value={g.name}>
@@ -594,7 +594,7 @@ export default function ProfilePage() {
                       required
                       value={newCity}
                       onChange={(e) => setNewCity(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                     />
                   </div>
                 </div>
@@ -608,7 +608,7 @@ export default function ProfilePage() {
                     required
                     value={newStreet}
                     onChange={(e) => setNewStreet(e.target.value)}
-                    className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                    className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                   />
                 </div>
 
@@ -621,7 +621,7 @@ export default function ProfilePage() {
                       type="text"
                       value={newBuilding}
                       onChange={(e) => setNewBuilding(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                     />
                   </div>
 
@@ -633,7 +633,7 @@ export default function ProfilePage() {
                       type="text"
                       value={newNotes}
                       onChange={(e) => setNewNotes(e.target.value)}
-                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                      className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                     />
                   </div>
                 </div>
@@ -643,7 +643,7 @@ export default function ProfilePage() {
                     type="checkbox"
                     checked={isDefault}
                     onChange={(e) => setIsDefault(e.target.checked)}
-                    className="rounded text-orange-700"
+                    className="rounded text-blue-800"
                   />
                   <span className="text-xs text-zinc-700 font-semibold">
                     {t("profile.setDefault")}

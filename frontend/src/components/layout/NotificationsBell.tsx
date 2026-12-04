@@ -87,7 +87,7 @@ export default function NotificationsBell() {
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200 bg-[#EFECE6]/90">
               <div className="flex items-center gap-2">
-                <Bell className="w-4 h-4 text-orange-700" />
+                <Bell className="w-4 h-4 text-blue-800" />
                 <span className="font-black text-sm">{t("notifications.title", { count: unreadCount })}</span>
               </div>
               <div className="flex items-center gap-3">
@@ -95,7 +95,7 @@ export default function NotificationsBell() {
                   <button
                     type="button"
                     onClick={handleMarkAll}
-                    className="text-xs font-bold text-orange-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-blue-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
                   >
                     <CheckCheck className="w-3.5 h-3.5" /> {t("notifications.markAll")}
                   </button>
@@ -121,12 +121,12 @@ export default function NotificationsBell() {
                     type="button"
                     onClick={() => handleClickItem(n)}
                     className={`w-full text-start p-4 hover:bg-[#F7F6F2] transition-colors cursor-pointer ${
-                      !n.isRead ? "bg-orange-50/70" : ""
+                      !n.isRead ? "bg-blue-50/70" : ""
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-xs text-zinc-900">{n.title}</span>
-                      {!n.isRead && <span className="w-2 h-2 rounded-full bg-orange-600 shrink-0" />}
+                      {!n.isRead && <span className="w-2 h-2 rounded-full bg-blue-700 shrink-0" />}
                     </div>
                     <p className="text-xs text-zinc-600 mt-1 leading-relaxed">{n.message}</p>
                     <span className="text-[10px] text-zinc-400 mt-1.5 block">

@@ -140,7 +140,7 @@ export default function AdminOrdersPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black flex items-center gap-2">
-            <ClipboardList className="w-6 h-6 text-orange-700" /> {t("adminOrders.heading")}
+            <ClipboardList className="w-6 h-6 text-blue-800" /> {t("adminOrders.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminOrders.subheading")}</p>
         </div>
@@ -245,14 +245,14 @@ export default function AdminOrdersPage() {
             </div>
 
             {canManage && (ALLOWED_NEXT[detail.status]?.length ?? 0) > 0 && (
-              <div className="p-4 rounded-xl bg-orange-50/50 border border-teal-200 space-y-2">
+              <div className="p-4 rounded-xl bg-blue-50/50 border border-teal-200 space-y-2">
                 <div className="font-bold">{t("adminOrders.advanceState", { status: t(`status.${detail.status}`) })}</div>
                 <div className="flex flex-wrap gap-2">
                   <select value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className="h-9 px-3 rounded-lg border bg-white font-bold">
                     {ALLOWED_NEXT[detail.status].map((st) => <option key={st} value={st}>{t(`status.${st}`)}</option>)}
                   </select>
                   <input placeholder={t("adminOrders.transitionPlaceholder")} value={statusNote} onChange={(e) => setStatusNote(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white" />
-                  <button type="button" onClick={handleTransition} className="px-4 h-9 rounded-lg bg-orange-700 text-white font-bold cursor-pointer">
+                  <button type="button" onClick={handleTransition} className="px-4 h-9 rounded-lg bg-blue-800 text-white font-bold cursor-pointer">
                     {t("adminOrders.updateState")}
                   </button>
                 </div>
@@ -279,7 +279,7 @@ export default function AdminOrdersPage() {
 
             {canManage && (
               <form onSubmit={handleCreateShipment} className="p-4 rounded-xl bg-[#F7F6F2] space-y-2">
-                <div className="font-bold flex items-center gap-1.5"><Truck className="w-4 h-4 text-orange-700" /> {t("adminOrders.dispatchShipment")}</div>
+                <div className="font-bold flex items-center gap-1.5"><Truck className="w-4 h-4 text-blue-800" /> {t("adminOrders.dispatchShipment")}</div>
                 <div className="flex flex-wrap gap-2">
                   <input required placeholder={t("adminOrders.carrierPlaceholder")} value={carrier} onChange={(e) => setCarrier(e.target.value)} className="h-9 px-3 rounded-lg border bg-white" />
                   <input placeholder={t("adminOrders.trackingPlaceholder")} value={trackingNumber} onChange={(e) => setTrackingNumber(e.target.value)} className="flex-1 h-9 px-3 rounded-lg border bg-white font-mono" />

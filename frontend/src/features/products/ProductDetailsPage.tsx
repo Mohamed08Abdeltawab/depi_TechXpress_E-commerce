@@ -119,7 +119,7 @@ export default function ProductDetailsPage() {
   if (loading) {
     return (
       <div className="py-28 text-center space-y-4">
-        <Cpu className="w-12 h-12 text-orange-700 animate-spin mx-auto" />
+        <Cpu className="w-12 h-12 text-blue-800 animate-spin mx-auto" />
         <h3 className="font-bold text-lg">{t("productDetails.loading")}</h3>
       </div>
     );
@@ -160,11 +160,11 @@ export default function ProductDetailsPage() {
     <div className="pb-24 bg-[#F7F6F2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav className="flex items-center gap-2 text-xs font-semibold text-zinc-400 flex-wrap" aria-label={t("productDetails.breadcrumbAria")}>
-          <Link to="/" className="hover:text-orange-700">{t("common.home")}</Link>
+          <Link to="/" className="hover:text-blue-800">{t("common.home")}</Link>
           <span>/</span>
-          <Link to="/products" className="hover:text-orange-700">{t("common.catalog")}</Link>
+          <Link to="/products" className="hover:text-blue-800">{t("common.catalog")}</Link>
           <span>/</span>
-          <Link to={`/products?categoryId=${product.categoryId}`} className="hover:text-orange-700">{product.categoryName}</Link>
+          <Link to={`/products?categoryId=${product.categoryId}`} className="hover:text-blue-800">{product.categoryName}</Link>
           <span>/</span>
           <span className="text-zinc-900 font-bold truncate max-w-xs">{product.name}</span>
         </nav>
@@ -240,7 +240,7 @@ export default function ProductDetailsPage() {
                       type="button"
                       onClick={() => setActiveImgIndex(idx)}
                       className={`w-16 h-16 rounded-xl border-2 p-1 bg-white shrink-0 cursor-pointer ${
-                        activeImgIndex === idx ? "border-orange-600" : "border-stone-200 opacity-60"
+                        activeImgIndex === idx ? "border-blue-700" : "border-stone-200 opacity-60"
                       }`}
                     >
                       <img src={imgUrl} alt="" className="w-full h-full object-contain" />
@@ -306,7 +306,7 @@ export default function ProductDetailsPage() {
                           }}
                           className={`px-3 py-2 rounded-xl border text-left text-xs transition-all cursor-pointer ${
                             active
-                              ? "border-orange-600 bg-orange-50 text-orange-800 ring-1 ring-orange-500"
+                              ? "border-blue-700 bg-blue-50 text-blue-900 ring-1 ring-blue-700"
                               : "border-stone-200 bg-white hover:border-stone-300"
                           }`}
                         >
@@ -340,14 +340,14 @@ export default function ProductDetailsPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-teal-50/60 border border-teal-200/70 text-xs">
                 <div className="flex items-start gap-2">
-                  <Eye className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
+                  <Eye className="w-4 h-4 text-blue-800 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block">{t("productDetails.inspectTitle")}</strong>
                     <span className="text-[11px] text-zinc-600">{t("productDetails.inspectDesc")}</span>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-blue-800 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block">{activeWarranty} Months Warranty</strong>
                     <span className="text-[11px] text-zinc-600">{t("productDetails.warrantyDesc")}</span>
@@ -420,7 +420,7 @@ export default function ProductDetailsPage() {
               <div className="p-4 rounded-2xl bg-stone-100 text-xs space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold flex items-center gap-1.5">
-                    <Truck className="w-4 h-4 text-orange-700" /> {t("productDetails.shippingCalc")}
+                    <Truck className="w-4 h-4 text-blue-800" /> {t("productDetails.shippingCalc")}
                   </span>
                   <select
                     className="h-8 px-2 rounded-lg border border-stone-300 bg-white font-bold"
@@ -448,13 +448,13 @@ export default function ProductDetailsPage() {
           {/* Specifications */}
           <div className="mt-14 pt-10 border-t border-stone-200 space-y-6">
             <h2 className="text-xl font-black flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-orange-700" /> {t("productDetails.fullSpecsTitle")}
+              <Cpu className="w-5 h-5 text-blue-800" /> {t("productDetails.fullSpecsTitle")}
             </h2>
             {product.specifications.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {product.specifications.map((s, i) => (
                   <div key={i} className="p-4 rounded-2xl bg-white border border-stone-200">
-                    <span className="text-[11px] font-bold text-orange-700 uppercase block">{s.name}</span>
+                    <span className="text-[11px] font-bold text-blue-800 uppercase block">{s.name}</span>
                     <span className="text-xs font-extrabold">{s.value}</span>
                   </div>
                 ))}
@@ -476,16 +476,16 @@ export default function ProductDetailsPage() {
           {product.relatedProducts && product.relatedProducts.length > 0 && (
             <div className="mt-12 pt-8 border-t border-stone-200">
               <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-                <PackageCheck className="w-5 h-5 text-orange-700" /> Compatible Accessories & Bundles
+                <PackageCheck className="w-5 h-5 text-blue-800" /> Compatible Accessories & Bundles
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {product.relatedProducts.map((rp) => (
                   <Link
                     key={rp.id}
                     to={`/products/${rp.id}`}
-                    className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-orange-400 transition-colors"
+                    className="p-4 rounded-2xl bg-white border border-stone-200 hover:border-blue-600 transition-colors"
                   >
-                    <span className="text-[10px] font-bold uppercase text-orange-700">{rp.relationType}</span>
+                    <span className="text-[10px] font-bold uppercase text-blue-800">{rp.relationType}</span>
                     {rp.primaryImageUrl && (
                       <img src={rp.primaryImageUrl} alt={rp.name} className="h-24 mx-auto object-contain my-2" />
                     )}
@@ -574,7 +574,7 @@ export default function ProductDetailsPage() {
             <div className="mt-14 pt-10 border-t border-stone-200">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-black">{t("productDetails.relatedTitle")}</h2>
-                <Link to="/products" className="text-xs font-bold text-orange-700 hover:underline">
+                <Link to="/products" className="text-xs font-bold text-blue-800 hover:underline">
                   {t("productDetails.browseAll")} →
                 </Link>
               </div>

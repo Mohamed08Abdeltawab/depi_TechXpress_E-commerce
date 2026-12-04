@@ -51,7 +51,7 @@ export default function WishlistPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
-          <Link to="/" className="hover:text-orange-700 transition-colors">
+          <Link to="/" className="hover:text-blue-800 transition-colors">
             {t("common.home")}
           </Link>
           <span>/</span>
@@ -129,7 +129,7 @@ export default function WishlistPage() {
             {/* Popular Gear Preview */}
             <div className="mt-16 pt-12 border-t border-stone-200 text-start">
               <h3 className="text-base font-black text-zinc-900 mb-6 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-orange-700" />
+                <Sparkles className="w-4 h-4 text-blue-800" />
                 <span>{t("wishlistPage.trendingTitle")}</span>
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -145,7 +145,7 @@ export default function WishlistPage() {
             {/* Top Summary Ticker */}
             <div className="mb-6 p-4 rounded-2xl bg-white border border-stone-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-700 border border-orange-200 flex items-center justify-center font-black text-sm">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 flex items-center justify-center font-black text-sm">
                   {wishlistProducts.length}
                 </div>
                 <div>
@@ -164,7 +164,7 @@ export default function WishlistPage() {
                   <span>{t("wishlistPage.agentWarranty")}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-orange-700" />
+                  <Truck className="w-4 h-4 text-blue-800" />
                   <span>{t("home.deliverySub")}</span>
                 </div>
               </div>
@@ -182,7 +182,7 @@ export default function WishlistPage() {
                 return (
                   <div
                     key={product.id}
-                    className="relative flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-orange-300"
+                    className="relative flex flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-xs transition-all duration-300 hover:shadow-md hover:border-blue-300"
                   >
                     {/* Top actions */}
                     <div className="flex items-center justify-between gap-2 mb-3">
@@ -212,7 +212,7 @@ export default function WishlistPage() {
                           className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
-                      <h3 className="font-bold text-zinc-900 group-hover:text-orange-700 text-sm line-clamp-2 transition-colors">
+                      <h3 className="font-bold text-zinc-900 group-hover:text-blue-800 text-sm line-clamp-2 transition-colors">
                         {product.name}
                       </h3>
                       <p className="text-xs text-zinc-500 mt-1">

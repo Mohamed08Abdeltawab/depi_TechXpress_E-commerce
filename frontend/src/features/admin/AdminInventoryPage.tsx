@@ -70,7 +70,7 @@ export default function AdminInventoryPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
-            <Warehouse className="w-6 h-6 text-orange-700" /> {t("adminInv.heading")}
+            <Warehouse className="w-6 h-6 text-blue-800" /> {t("adminInv.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminInv.subheading")}</p>
         </div>
@@ -80,7 +80,7 @@ export default function AdminInventoryPage() {
             type="button"
             onClick={() => setTab("stock")}
             className={`inline-flex items-center gap-1.5 px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${
-              tab === "stock" ? "bg-orange-700 text-white" : "bg-white border border-stone-200"
+              tab === "stock" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" /> {t("adminInv.stockLevels")}
@@ -89,7 +89,7 @@ export default function AdminInventoryPage() {
             type="button"
             onClick={() => setTab("movements")}
             className={`inline-flex items-center gap-1.5 px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${
-              tab === "movements" ? "bg-orange-700 text-white" : "bg-white border border-stone-200"
+              tab === "movements" ? "bg-blue-800 text-white" : "bg-white border border-stone-200"
             }`}
           >
             <History className="w-3.5 h-3.5" /> {t("adminInv.movementLedger")}
@@ -139,7 +139,7 @@ export default function AdminInventoryPage() {
                     </td>
                     <td className="px-4 py-3 font-bold">{item.stockQuantity}</td>
                     <td className="px-4 py-3 font-bold text-amber-600">{item.reservedQuantity ?? 0}</td>
-                    <td className="px-4 py-3 font-black text-orange-700">{item.availableQuantity ?? item.stockQuantity}</td>
+                    <td className="px-4 py-3 font-black text-blue-800">{item.availableQuantity ?? item.stockQuantity}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${item.isLowStock ? "bg-rose-50 text-rose-700" : "bg-emerald-50 text-emerald-700"}`}>
                         {item.isLowStock ? t("adminInv.lowStock") : t("adminInv.healthy")}
@@ -181,7 +181,7 @@ export default function AdminInventoryPage() {
                   <td className="px-4 py-3 font-bold">{m.productName} {m.variantName ? `(${m.variantName})` : ""}</td>
                   <td className="px-4 py-3 font-bold">{m.movementType}</td>
                   <td className={`px-4 py-3 font-bold ${m.deltaOnHand > 0 ? "text-emerald-600" : m.deltaOnHand < 0 ? "text-rose-600" : "text-zinc-400"}`}>{m.deltaOnHand > 0 ? `+${m.deltaOnHand}` : m.deltaOnHand}</td>
-                  <td className={`px-4 py-3 font-bold ${m.deltaReserved > 0 ? "text-amber-600" : m.deltaReserved < 0 ? "text-orange-700" : "text-zinc-400"}`}>{m.deltaReserved > 0 ? `+${m.deltaReserved}` : m.deltaReserved}</td>
+                  <td className={`px-4 py-3 font-bold ${m.deltaReserved > 0 ? "text-amber-600" : m.deltaReserved < 0 ? "text-blue-800" : "text-zinc-400"}`}>{m.deltaReserved > 0 ? `+${m.deltaReserved}` : m.deltaReserved}</td>
                   <td className="px-4 py-3 font-mono">{m.balanceOnHand} / {m.balanceReserved}</td>
                   <td className="px-4 py-3 text-zinc-600">{m.referenceType} {m.referenceId} {m.reason ? `• ${m.reason}` : ""}</td>
                 </tr>

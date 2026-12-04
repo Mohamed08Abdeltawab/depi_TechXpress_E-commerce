@@ -109,14 +109,14 @@ export default function OrdersPage() {
     <div className="min-h-screen bg-[#F7F6F2] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
-          <Link to="/" className="hover:text-orange-700 transition-colors">{t("common.home")}</Link>
+          <Link to="/" className="hover:text-blue-800 transition-colors">{t("common.home")}</Link>
           <span>/</span>
           <span className="text-zinc-900 font-semibold">{t("orders.breadcrumb")}</span>
         </nav>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-stone-200 mb-8">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200 text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-900 border border-blue-200 text-xs font-bold mb-2">
               <Package className="w-3.5 h-3.5" />
               <span>{t("orders.badge")}</span>
             </div>
@@ -164,7 +164,7 @@ export default function OrdersPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("orders.searchPlaceholder")}
-              className={`w-full h-9 ${isRTL ? "pr-9 pl-3" : "pl-9 pr-3"} rounded-xl border border-stone-200 bg-white text-xs font-semibold focus:outline-none focus:border-orange-600`}
+              className={`w-full h-9 ${isRTL ? "pr-9 pl-3" : "pl-9 pr-3"} rounded-xl border border-stone-200 bg-white text-xs font-semibold focus:outline-none focus:border-blue-700`}
             />
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function OrdersPage() {
               return (
                 <div
                   key={order.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs transition-all hover:border-orange-300 hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="p-5 sm:p-6 rounded-2xl bg-white border border-stone-200 shadow-xs transition-all hover:border-blue-300 hover:shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 flex-wrap">

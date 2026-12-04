@@ -126,7 +126,7 @@ export default function AdminCategoriesPage() {
             </p>
           </div>
           {isLoading && (
-            <span className="w-4 h-4 border-2 border-orange-600 border-t-transparent rounded-full animate-spin shrink-0" />
+            <span className="w-4 h-4 border-2 border-blue-700 border-t-transparent rounded-full animate-spin shrink-0" />
           )}
         </div>
 
@@ -157,7 +157,7 @@ export default function AdminCategoriesPage() {
           onClick={() => setActiveTab("categories")}
           className={`flex items-center gap-2 pb-3 px-3 text-xs font-extrabold border-b-2 transition-colors cursor-pointer ${
             activeTab === "categories"
-              ? "border-orange-600 text-orange-700"
+              ? "border-blue-700 text-blue-800"
               : "border-transparent text-zinc-500 hover:text-zinc-800"
           }`}
         >
@@ -170,7 +170,7 @@ export default function AdminCategoriesPage() {
           onClick={() => setActiveTab("brands")}
           className={`flex items-center gap-2 pb-3 px-3 text-xs font-extrabold border-b-2 transition-colors cursor-pointer ${
             activeTab === "brands"
-              ? "border-orange-600 text-orange-700"
+              ? "border-blue-700 text-blue-800"
               : "border-transparent text-zinc-500 hover:text-zinc-800"
           }`}
         >
@@ -287,7 +287,7 @@ export default function AdminCategoriesPage() {
                     }
                   }}
                   placeholder={t("adminCat.categoryNamePlaceholder")}
-                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                 />
               </div>
 
@@ -300,7 +300,7 @@ export default function AdminCategoriesPage() {
                   value={catSlug}
                   onChange={(e) => setCatSlug(e.target.value)}
                   placeholder={t("adminCat.urlSlugPlaceholder")}
-                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                 />
               </div>
 
@@ -350,7 +350,7 @@ export default function AdminCategoriesPage() {
                   value={brandName}
                   onChange={(e) => setBrandName(e.target.value)}
                   placeholder={t("adminCat.brandNamePlaceholder")}
-                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-orange-600"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-200 text-xs font-semibold focus:outline-none focus:border-blue-700"
                 />
               </div>
 

@@ -201,7 +201,7 @@ export default function CheckoutModal() {
 
             <div className="bg-teal-50/70 border-2 border-dashed border-teal-300 rounded-2xl p-4 my-4 text-teal-950">
               <span className="text-xs font-semibold text-teal-700">{t("checkoutModal.trackingCode")}</span>
-              <div className="text-2xl sm:text-3xl font-black text-orange-700 tracking-wider my-1">
+              <div className="text-2xl sm:text-3xl font-black text-blue-800 tracking-wider my-1">
                 #{completedOrder.orderRef}
               </div>
               <small className="text-[11px] text-teal-800">
@@ -264,7 +264,7 @@ export default function CheckoutModal() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 className={`w-full h-11 px-3.5 rounded-xl border text-sm outline-none transition-colors ${
-                  formErrors.name ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-orange-600"
+                  formErrors.name ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-blue-700"
                 }`}
               />
               {formErrors.name && (
@@ -281,7 +281,7 @@ export default function CheckoutModal() {
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   className={`w-full h-11 px-3.5 ${isRTL ? "pl-10" : "pr-10"} rounded-xl border text-sm outline-none transition-colors ${
-                    formErrors.phone ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-orange-600"
+                    formErrors.phone ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-blue-700"
                   }`}
                 />
                 <Phone className={`w-4 h-4 text-zinc-400 absolute ${isRTL ? "left-3.5" : "right-3.5"} top-1/2 -translate-y-1/2 pointer-events-none`} />
@@ -299,7 +299,7 @@ export default function CheckoutModal() {
                   const g = EGYPT_GOVERNORATES.find((gov) => gov.id === e.target.value);
                   if (g) setSelectedGov(g);
                 }}
-                className="w-full h-11 px-3 rounded-xl border border-stone-300 bg-white text-sm font-medium text-zinc-800 outline-none focus:border-orange-600 cursor-pointer"
+                className="w-full h-11 px-3 rounded-xl border border-stone-300 bg-white text-sm font-medium text-zinc-800 outline-none focus:border-blue-700 cursor-pointer"
               >
                 {EGYPT_GOVERNORATES.map((gov) => (
                   <option key={gov.id} value={gov.id}>
@@ -317,7 +317,7 @@ export default function CheckoutModal() {
                 value={customerAddress}
                 onChange={(e) => setCustomerAddress(e.target.value)}
                 className={`w-full h-11 px-3.5 rounded-xl border text-sm outline-none transition-colors ${
-                  formErrors.address ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-orange-600"
+                  formErrors.address ? "border-rose-500 focus:border-rose-500" : "border-stone-300 focus:border-blue-700"
                 }`}
               />
               {formErrors.address && (
@@ -330,7 +330,7 @@ export default function CheckoutModal() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <label className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
                   paymentGroup === "CashOnDelivery"
-                    ? "border-orange-600 bg-orange-50/70 text-zinc-900 ring-1 ring-orange-500"
+                    ? "border-blue-700 bg-blue-50/70 text-zinc-900 ring-1 ring-blue-700"
                     : "border-stone-200 text-zinc-600"
                 }`}>
                   <input
@@ -339,14 +339,14 @@ export default function CheckoutModal() {
                     value="CashOnDelivery"
                     checked={paymentGroup === "CashOnDelivery"}
                     onChange={() => setPaymentGroup("CashOnDelivery")}
-                    className="accent-orange-700 shrink-0"
+                    className="accent-blue-800 shrink-0"
                   />
                   <span>{t("checkoutModal.codOption")}</span>
                 </label>
 
                 <label className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
                   paymentGroup === "Digital"
-                    ? "border-orange-600 bg-orange-50/70 text-zinc-900 ring-1 ring-orange-500"
+                    ? "border-blue-700 bg-blue-50/70 text-zinc-900 ring-1 ring-blue-700"
                     : "border-stone-200 text-zinc-600"
                 }`}>
                   <input
@@ -355,14 +355,14 @@ export default function CheckoutModal() {
                     value="Digital"
                     checked={paymentGroup === "Digital"}
                     onChange={() => setPaymentGroup("Digital")}
-                    className="accent-orange-700 shrink-0"
+                    className="accent-blue-800 shrink-0"
                   />
                   <span>{t("checkoutModal.walletOrInstapayOption")}</span>
                 </label>
 
                 <label className={`flex items-center gap-2 p-3 rounded-xl border cursor-pointer text-xs font-bold transition-all ${
                   paymentGroup === "Stripe"
-                    ? "border-orange-600 bg-orange-50/70 text-zinc-900 ring-1 ring-orange-500"
+                    ? "border-blue-700 bg-blue-50/70 text-zinc-900 ring-1 ring-blue-700"
                     : "border-stone-200 text-zinc-600"
                 }`}>
                   <input
@@ -371,14 +371,14 @@ export default function CheckoutModal() {
                     value="Stripe"
                     checked={paymentGroup === "Stripe"}
                     onChange={() => setPaymentGroup("Stripe")}
-                    className="accent-orange-700 shrink-0"
+                    className="accent-blue-800 shrink-0"
                   />
                   <span>{t("checkoutModal.stripeOption")}</span>
                 </label>
               </div>
 
               {paymentGroup === "Digital" && (
-                <div className="p-3 rounded-xl bg-[#F7F6F2] border border-orange-200 space-y-2">
+                <div className="p-3 rounded-xl bg-[#F7F6F2] border border-blue-200 space-y-2">
                   <span className="text-[11px] font-bold text-zinc-500 block">
                     {t("checkoutModal.chooseSubMethod")}
                   </span>
@@ -442,7 +442,7 @@ export default function CheckoutModal() {
               </div>
               <div className="border-t border-stone-200 pt-2 flex justify-between text-sm sm:text-base font-extrabold text-zinc-900">
                 <span>{t("checkoutModal.totalToPay")}</span>
-                <span className="text-orange-700 text-base sm:text-lg tabular-nums">{cartTotal.toLocaleString()} {t("common.egp")}</span>
+                <span className="text-blue-800 text-base sm:text-lg tabular-nums">{cartTotal.toLocaleString()} {t("common.egp")}</span>
               </div>
             </div>
 

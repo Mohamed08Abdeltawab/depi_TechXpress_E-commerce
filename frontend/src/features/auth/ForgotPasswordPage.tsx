@@ -72,7 +72,7 @@ export default function ForgotPasswordPage() {
               <Cpu className="w-6 h-6" />
             </div>
             <span className="text-2xl font-black text-zinc-900" dir="ltr">
-              Tech<span className="text-orange-700">Xpress</span>
+              Tech<span className="text-blue-800">Xpress</span>
             </span>
           </Link>
           <h2 className="text-2xl font-black text-zinc-900">{t("authForgot.title")}</h2>
@@ -180,7 +180,7 @@ export default function ForgotPasswordPage() {
           )}
 
           <div className="mt-5 pt-4 border-t border-stone-100 text-center">
-            <Link to="/login" className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-orange-700">
+            <Link to="/login" className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-blue-800">
               <ArrowLeft className="w-3.5 h-3.5" /> {t("authForgot.backSignIn")}
             </Link>
           </div>

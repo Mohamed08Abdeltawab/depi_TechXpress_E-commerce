@@ -84,7 +84,7 @@ export default function AdminDashboard() {
               type="button"
               onClick={() => setRangeDays(d)}
               className={`px-3 h-8 rounded-lg cursor-pointer transition-colors ${
-                rangeDays === d ? "bg-orange-700 text-white" : "text-zinc-600 hover:text-zinc-900 hover:bg-stone-50"
+                rangeDays === d ? "bg-blue-800 text-white" : "text-zinc-600 hover:text-zinc-900 hover:bg-stone-50"
               }`}
             >
               {t("adminDash.lastDays", { days: d })}
@@ -116,8 +116,8 @@ export default function AdminDashboard() {
         <div className="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-2">
           <div className="flex justify-between items-center text-xs text-zinc-500 font-bold">
             <span>{t("adminDash.totalOrders")}</span>
-            <span className="w-8 h-8 rounded-xl bg-orange-50 border border-orange-200/70 flex items-center justify-center">
-              <ShoppingCart className="w-4 h-4 text-orange-700" />
+            <span className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/70 flex items-center justify-center">
+              <ShoppingCart className="w-4 h-4 text-blue-800" />
             </span>
           </div>
           <div className="text-2xl font-black text-zinc-900 tabular-nums">
@@ -167,10 +167,10 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <Link
             to="/admin/orders"
-            className="p-4 rounded-2xl bg-orange-50/80 border border-orange-200 hover:border-orange-400 transition-colors"
+            className="p-4 rounded-2xl bg-blue-50/80 border border-blue-200 hover:border-blue-600 transition-colors"
           >
             <span className="text-zinc-600 block font-semibold">{t("adminDash.ordersToProcess")}</span>
-            <strong className="text-lg font-black text-orange-800 tabular-nums">{pt.pendingOrdersCount}</strong>
+            <strong className="text-lg font-black text-blue-900 tabular-nums">{pt.pendingOrdersCount}</strong>
           </Link>
           <Link
             to="/admin/orders"
@@ -234,7 +234,7 @@ export default function AdminDashboard() {
                 <div key={b.productId} className="py-2.5 flex justify-between items-center">
                   <span className="font-bold text-zinc-800 truncate pr-3">{b.name}</span>
                   <div className="text-end shrink-0">
-                    <div className="font-black text-orange-700 tabular-nums">{b.revenue.toLocaleString()} EGP</div>
+                    <div className="font-black text-blue-800 tabular-nums">{b.revenue.toLocaleString()} EGP</div>
                     <div className="text-[10px] text-zinc-500">{t("adminDash.unitsSoldCount", { count: b.unitsSold })}</div>
                   </div>
                 </div>
@@ -248,7 +248,7 @@ export default function AdminDashboard() {
             <h3 className="text-sm font-black text-zinc-900 flex items-center gap-1.5">
               <AlertTriangle className="w-4 h-4 text-amber-600" /> {t("adminDash.lowStockAlerts")}
             </h3>
-            <Link to="/admin/inventory" className="text-orange-700 font-bold hover:underline">
+            <Link to="/admin/inventory" className="text-blue-800 font-bold hover:underline">
               {t("adminDash.manageInventory")}
             </Link>
           </div>

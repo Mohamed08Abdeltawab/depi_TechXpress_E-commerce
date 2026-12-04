@@ -21,13 +21,13 @@ export default function MarqueeTicker({ items }: { items?: { icon: string; text:
   const { t } = useLanguage();
 
   const defaultItems: TickerItem[] = [
-    { icon: <ShieldCheck className="w-4 h-4 text-orange-700" />, text: t("ticker.1") },
+    { icon: <ShieldCheck className="w-4 h-4 text-blue-800" />, text: t("ticker.1") },
     { icon: <Eye className="w-4 h-4 text-emerald-700" />, text: t("ticker.2") },
     { icon: <Truck className="w-4 h-4 text-teal-700" />, text: t("ticker.3") },
     { icon: <Zap className="w-4 h-4 text-amber-600" />, text: t("ticker.4") },
     { icon: <CreditCard className="w-4 h-4 text-zinc-700" />, text: t("ticker.5") },
     { icon: <RefreshCw className="w-4 h-4 text-emerald-700" />, text: t("ticker.6") },
-    { icon: <PackageCheck className="w-4 h-4 text-orange-700" />, text: t("ticker.7") },
+    { icon: <PackageCheck className="w-4 h-4 text-blue-800" />, text: t("ticker.7") },
     { icon: <MessageSquare className="w-4 h-4 text-emerald-700" />, text: t("ticker.8") },
   ];
 
@@ -59,7 +59,7 @@ export default function MarqueeTicker({ items }: { items?: { icon: string; text:
                   {item.icon}
                 </span>
                 <span>{item.text}</span>
-                <span className="text-orange-500/70 font-black ml-3 text-xs select-none">•</span>
+                <span className="text-blue-700/70 font-black ml-3 text-xs select-none">•</span>
               </span>
             ))}
           </div>
@@ -75,7 +75,7 @@ export default function MarqueeTicker({ items }: { items?: { icon: string; text:
                   {item.icon}
                 </span>
                 <span>{item.text}</span>
-                <span className="text-orange-500/70 font-black ml-3 text-xs select-none">•</span>
+                <span className="text-blue-700/70 font-black ml-3 text-xs select-none">•</span>
               </span>
             ))}
           </div>

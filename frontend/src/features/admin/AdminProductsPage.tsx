@@ -194,7 +194,7 @@ export default function AdminProductsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
-            <Package className="w-6 h-6 text-orange-700" /> {t("adminProd.heading")}
+            <Package className="w-6 h-6 text-blue-800" /> {t("adminProd.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminProd.subheading")}</p>
         </div>
@@ -363,7 +363,7 @@ export default function AdminProductsPage() {
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center">
                 <span className="font-bold">{t("adminProd.productImages")}</span>
-                <button type="button" onClick={() => setForm({ ...form, imageUrls: [...form.imageUrls, ""] })} className="text-orange-700 font-bold cursor-pointer">{t("adminProd.addImage")}</button>
+                <button type="button" onClick={() => setForm({ ...form, imageUrls: [...form.imageUrls, ""] })} className="text-blue-800 font-bold cursor-pointer">{t("adminProd.addImage")}</button>
               </div>
               {form.imageUrls.map((url, idx) => (
                 <div key={idx} className="flex gap-2">
@@ -388,7 +388,7 @@ export default function AdminProductsPage() {
             <div className="space-y-2 text-xs">
               <div className="flex justify-between items-center">
                 <span className="font-bold">{t("adminProd.technicalSpecs")}</span>
-                <button type="button" onClick={() => setForm({ ...form, specs: [...form.specs, { name: "", value: "" }] })} className="text-orange-700 font-bold cursor-pointer">{t("adminProd.addSpec")}</button>
+                <button type="button" onClick={() => setForm({ ...form, specs: [...form.specs, { name: "", value: "" }] })} className="text-blue-800 font-bold cursor-pointer">{t("adminProd.addSpec")}</button>
               </div>
               {form.specs.map((s, idx) => (
                 <div key={idx} className="flex gap-2">
@@ -414,7 +414,7 @@ export default function AdminProductsPage() {
                       ],
                     })
                   }
-                  className="text-orange-700 font-bold cursor-pointer"
+                  className="text-blue-800 font-bold cursor-pointer"
                 >
                   {t("adminProd.addVariant")}
                 </button>
@@ -431,7 +431,7 @@ export default function AdminProductsPage() {
 
             <div className="flex justify-end gap-2 pt-3 border-t border-stone-100">
               <button type="button" onClick={() => setModalOpen(false)} className="px-4 h-9 rounded-xl border border-stone-200 text-xs font-bold cursor-pointer">{t("adminProd.cancel")}</button>
-              <button type="submit" disabled={saving} className="px-5 h-9 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50">
+              <button type="submit" disabled={saving} className="px-5 h-9 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer disabled:opacity-50">
                 {saving ? t("adminProd.saving") : t("adminProd.saveProduct")}
               </button>
             </div>

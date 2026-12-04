@@ -105,7 +105,7 @@ export default function GuestOrderTrackingPage() {
 
             {order.shipments && order.shipments.length > 0 && (
               <div className="p-4 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-2 text-xs">
-                <div className="font-bold flex items-center gap-2"><Truck className="w-4 h-4 text-orange-700" /> {t("guestTrack.carrierTracking")}</div>
+                <div className="font-bold flex items-center gap-2"><Truck className="w-4 h-4 text-blue-800" /> {t("guestTrack.carrierTracking")}</div>
                 {order.shipments.map((s) => (
                   <div key={s.id} className="space-y-1">
                     <div>{s.carrier} • {t("guestTrack.tracking")} <strong className="font-mono">{s.trackingNumber}</strong> • {s.status}</div>
@@ -129,7 +129,7 @@ export default function GuestOrderTrackingPage() {
               ))}
               <div className="flex justify-between pt-2 text-sm font-black">
                 <span>{t("guestTrack.total")}</span>
-                <span className="text-orange-700">{order.totalAmount.toLocaleString()} EGP</span>
+                <span className="text-blue-800">{order.totalAmount.toLocaleString()} EGP</span>
               </div>
             </div>
 
@@ -146,7 +146,7 @@ export default function GuestOrderTrackingPage() {
         )}
 
         <div className="text-center text-xs">
-          <Link to="/products" className="text-orange-700 font-bold hover:underline">{t("guestTrack.continueShopping")}</Link>
+          <Link to="/products" className="text-blue-800 font-bold hover:underline">{t("guestTrack.continueShopping")}</Link>
         </div>
       </div>
     </div>

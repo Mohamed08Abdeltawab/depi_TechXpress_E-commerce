@@ -65,7 +65,7 @@ export default function MobileMenuDrawer() {
               <Cpu className="w-4 h-4" />
             </span>
             <span className="font-extrabold text-lg tracking-tight text-zinc-900" dir="ltr">
-              TECH<span className="text-orange-700">XPRESS</span>
+              TECH<span className="text-blue-800">XPRESS</span>
             </span>
           </Link>
 
@@ -100,7 +100,7 @@ export default function MobileMenuDrawer() {
               setIsSearchOpen(true);
             }}
           >
-            <Search className="w-4 h-4 text-orange-700 shrink-0" />
+            <Search className="w-4 h-4 text-blue-800 shrink-0" />
             <span>{t("drawer.searchPlaceholder")}</span>
           </button>
 
@@ -110,7 +110,7 @@ export default function MobileMenuDrawer() {
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-orange-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-blue-800 text-white flex items-center justify-center text-xs font-bold shrink-0">
                       {user?.fullName?.charAt(0) || "U"}
                     </div>
                     <div className="truncate">
@@ -119,13 +119,13 @@ export default function MobileMenuDrawer() {
                     </div>
                   </div>
                   {isAdmin && (
-                    <span className="px-2 py-0.5 rounded-full bg-orange-50 text-orange-800 text-[10px] font-bold border border-orange-200 shrink-0">
+                    <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-900 text-[10px] font-bold border border-blue-200 shrink-0">
                       {t("common.admin")}
                     </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2 pt-2.5 border-t border-stone-200 text-xs font-semibold flex-wrap">
-                  <Link to="/profile" onClick={closeMenu} className="text-orange-700 hover:underline">
+                  <Link to="/profile" onClick={closeMenu} className="text-blue-800 hover:underline">
                     {t("drawer.profileOrders")}
                   </Link>
                   {isAdmin && (
@@ -152,7 +152,7 @@ export default function MobileMenuDrawer() {
               <div className="flex items-center justify-between text-xs font-semibold">
                 <span className="text-zinc-500">{t("drawer.accountAccess")}</span>
                 <div className="flex items-center gap-2">
-                  <Link to="/login" onClick={closeMenu} className="text-orange-700 hover:underline font-bold">
+                  <Link to="/login" onClick={closeMenu} className="text-blue-800 hover:underline font-bold">
                     {t("common.login")}
                   </Link>
                   <span className="text-stone-300">/</span>
@@ -205,7 +205,7 @@ export default function MobileMenuDrawer() {
                         }`
                       }
                     >
-                      <Icon className="w-4 h-4 text-orange-700" />
+                      <Icon className="w-4 h-4 text-blue-800" />
                       <span>{cat.label}</span>
                     </NavLink>
                   </li>

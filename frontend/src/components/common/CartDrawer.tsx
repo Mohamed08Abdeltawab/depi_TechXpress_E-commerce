@@ -60,7 +60,7 @@ export default function CartDrawer() {
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-stone-200 bg-[#EFECE6]/90">
           <div className="flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-zinc-900">
-            <ShoppingBag className="w-5 h-5 text-orange-700" />
+            <ShoppingBag className="w-5 h-5 text-blue-800" />
             <span>{t("cartDrawer.title", { count: totalCartCount })}</span>
           </div>
           <button
@@ -74,7 +74,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Free Shipping Progress */}
-        <div className="p-3.5 bg-orange-50/80 border-b border-orange-200/70">
+        <div className="p-3.5 bg-blue-50/80 border-b border-blue-200/70">
           <div className="text-xs font-semibold text-zinc-700 mb-1.5 flex items-center justify-between">
             {isFreeShipping ? (
               <span className="text-emerald-700 font-bold flex items-center gap-1.5">
@@ -89,7 +89,7 @@ export default function CartDrawer() {
           </div>
           <div className="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
             <div
-              className="bg-gradient-to-r from-orange-600 to-amber-500 h-full rounded-full transition-all duration-300"
+              className="bg-gradient-to-r from-blue-700 to-amber-500 h-full rounded-full transition-all duration-300"
               style={{ width: `${Math.min(100, (cartSubtotal / 5000) * 100)}%` }}
             />
           </div>
@@ -99,7 +99,7 @@ export default function CartDrawer() {
         <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#F7F6F2]/50">
           {cart.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-12 px-4">
-              <div className="w-16 h-16 rounded-full bg-orange-50 text-orange-700 border border-orange-200/70 flex items-center justify-center mb-3">
+              <div className="w-16 h-16 rounded-full bg-blue-50 text-blue-800 border border-blue-200/70 flex items-center justify-center mb-3">
                 <ShoppingBag className="w-8 h-8" />
               </div>
               <h3 className="font-bold text-lg text-zinc-900 mb-1">{t("cartDrawer.emptyTitle")}</h3>
@@ -119,7 +119,7 @@ export default function CartDrawer() {
             cart.map((item) => (
               <div
                 key={`${item.productId}-${item.selectedColor || ""}`}
-                className="flex items-center gap-3 p-3 rounded-2xl border border-stone-200/90 bg-white hover:border-orange-300 transition-colors shadow-2xs"
+                className="flex items-center gap-3 p-3 rounded-2xl border border-stone-200/90 bg-white hover:border-blue-300 transition-colors shadow-2xs"
               >
                 <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#EFECE6] p-1.5 border border-stone-200/70 shrink-0 flex items-center justify-center">
                   {item.imageUrl ? (
@@ -133,7 +133,7 @@ export default function CartDrawer() {
                   <h4 className="font-bold text-xs sm:text-sm text-zinc-900 truncate mb-1" title={item.name}>
                     {item.name}
                   </h4>
-                  <div className="text-xs font-black text-orange-700 mb-2 tabular-nums">
+                  <div className="text-xs font-black text-blue-800 mb-2 tabular-nums">
                     {item.price.toLocaleString()} {t("common.egp")}
                   </div>
 
@@ -181,7 +181,7 @@ export default function CartDrawer() {
           <div className="p-4 sm:p-5 border-t border-stone-200 bg-[#EFECE6] space-y-3">
             <div className="flex items-center justify-between text-sm sm:text-base font-bold text-zinc-800">
               <span>{t("cartDrawer.subtotal")}</span>
-              <span className="font-black text-lg text-orange-700 tabular-nums">
+              <span className="font-black text-lg text-blue-800 tabular-nums">
                 {cartSubtotal.toLocaleString()} {t("common.egp")}
               </span>
             </div>

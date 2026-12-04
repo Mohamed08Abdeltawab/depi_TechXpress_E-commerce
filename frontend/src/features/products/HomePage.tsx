@@ -304,7 +304,7 @@ export default function HomePage() {
               {/* Top Card: Noise Cancelling Headphones (Peach-Blush Gradient) */}
               <Link
                 to="/products?categoryId=3"
-                className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FFF1DC] via-[#FFE6DF] to-[#FFD8DC] border border-orange-100/80 flex-1 min-h-[175px] sm:min-h-[195px] p-6 flex flex-col justify-between group hover:shadow-md transition-all"
+                className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-[#FFF1DC] via-[#FFE6DF] to-[#FFD8DC] border border-blue-100/80 flex-1 min-h-[175px] sm:min-h-[195px] p-6 flex flex-col justify-between group hover:shadow-md transition-all"
               >
                 <h2 className="relative z-10 text-base sm:text-lg font-bold text-slate-900 leading-snug max-w-[56%]">
                   {isAr

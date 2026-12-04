@@ -84,7 +84,7 @@ export default function OrderConfirmationPage() {
 
           <div className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-xl bg-white border border-stone-200 text-xs sm:text-sm">
             <span className="text-zinc-500">{t("orderConfirm.trackingNumber")}</span>
-            <span className="font-mono font-black text-orange-700 select-all">#{orderNumber}</span>
+            <span className="font-mono font-black text-blue-800 select-all">#{orderNumber}</span>
           </div>
         </div>
 
@@ -120,7 +120,7 @@ export default function OrderConfirmationPage() {
 
         <div className="p-6 rounded-3xl bg-white border border-stone-200">
           <h2 className="text-xs font-extrabold uppercase text-zinc-500 mb-4 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-orange-700" /> {t("orderConfirm.pipelineTitle")}
+            <Clock className="w-4 h-4 text-blue-800" /> {t("orderConfirm.pipelineTitle")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
             <div><strong>1. {t("orderConfirm.step1Title")}</strong><div className="text-zinc-500">{t("orderConfirm.step1Desc")}</div></div>
@@ -132,7 +132,7 @@ export default function OrderConfirmationPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-2">
-            <div className="font-bold uppercase text-zinc-500 flex items-center gap-1.5"><Truck className="w-4 h-4 text-orange-700" /> {t("orderConfirm.deliveryDetails")}</div>
+            <div className="font-bold uppercase text-zinc-500 flex items-center gap-1.5"><Truck className="w-4 h-4 text-blue-800" /> {t("orderConfirm.deliveryDetails")}</div>
             <div className="flex justify-between"><span>{t("orderConfirm.recipient")}</span><strong>{customerName}</strong></div>
             {orderData?.phone && <div className="flex justify-between"><span>{t("orderConfirm.phoneLabel")}</span><strong>{orderData.phone}</strong></div>}
             <div className="flex justify-between"><span>{t("orderConfirm.destination")}</span><strong>{governorate} {orderData?.street ? `— ${orderData.street}` : ""}</strong></div>
@@ -141,7 +141,7 @@ export default function OrderConfirmationPage() {
           <div className="p-6 rounded-3xl bg-white border border-stone-200 space-y-2">
             <div className="font-bold uppercase text-zinc-500 flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-600" /> {t("orderConfirm.paymentWarranties")}</div>
             <div className="flex justify-between"><span>{t("orderConfirm.method")}</span><strong>{paymentMethod === "CashOnDelivery" ? t("paymentMethod.CashOnDelivery") : paymentMethod === "InstaPay" ? t("paymentMethod.InstaPay") : paymentMethod === "SmartWallet" ? t("paymentMethod.SmartWallet") : paymentMethod}</strong></div>
-            <div className="flex justify-between"><span>{t("orderConfirm.total")}</span><strong className="text-orange-700 text-base">{totalAmount.toLocaleString()} EGP</strong></div>
+            <div className="flex justify-between"><span>{t("orderConfirm.total")}</span><strong className="text-blue-800 text-base">{totalAmount.toLocaleString()} EGP</strong></div>
           </div>
         </div>
 

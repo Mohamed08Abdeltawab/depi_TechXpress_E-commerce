@@ -49,7 +49,7 @@ export default function AdminReturnsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black flex items-center gap-2">
-            <RotateCcw className="w-6 h-6 text-orange-700" /> {t("adminRet.heading")}
+            <RotateCcw className="w-6 h-6 text-blue-800" /> {t("adminRet.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminRet.subheading")}</p>
         </div>
@@ -80,7 +80,7 @@ export default function AdminReturnsPage() {
             <div key={r.id} className="p-5 rounded-2xl bg-white border border-stone-200 space-y-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-mono font-black text-orange-700">{r.rmaNumber}</span>
+                  <span className="font-mono font-black text-blue-800">{r.rmaNumber}</span>
                   <span className="mx-2 text-zinc-400">•</span>
                   <span className="font-bold">{t(`rmaType.${r.type}`)}</span>
                   <span className="mx-2 text-zinc-400">•</span>
@@ -112,7 +112,7 @@ export default function AdminReturnsPage() {
                 )}
                 {r.status === "Approved" && (
                   <>
-                    <button onClick={() => advance(r, "ItemReceived", true)} className="px-3 py-1.5 rounded-lg bg-orange-700 text-white font-bold cursor-pointer">
+                    <button onClick={() => advance(r, "ItemReceived", true)} className="px-3 py-1.5 rounded-lg bg-blue-800 text-white font-bold cursor-pointer">
                       {t("adminRet.markReceivedRestock")}
                     </button>
                     <button onClick={() => advance(r, "ItemReceived", false)} className="px-3 py-1.5 rounded-lg border font-bold cursor-pointer">

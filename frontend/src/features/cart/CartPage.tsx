@@ -51,7 +51,7 @@ export default function CartPage() {
   if (cart.length === 0) {
     return (
       <div className="bg-[#F7F6F2] min-h-[70vh] flex flex-col items-center justify-center px-4 py-20 text-center">
-        <div className="w-20 h-20 rounded-full bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center mx-auto mb-4">
+        <div className="w-20 h-20 rounded-full bg-blue-50 border border-blue-200 text-blue-800 flex items-center justify-center mx-auto mb-4">
           <ShoppingBag className="w-10 h-10" />
         </div>
         <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 mb-2">{t("cartPage.emptyTitle")}</h1>
@@ -75,7 +75,7 @@ export default function CartPage() {
         {/* Page Title & Breadcrumb */}
         <div className="mb-8">
           <nav className="flex items-center gap-2 text-xs text-zinc-400 font-semibold mb-2">
-            <Link to="/" className="hover:text-orange-700">{t("common.home")}</Link>
+            <Link to="/" className="hover:text-blue-800">{t("common.home")}</Link>
             <span>/</span>
             <span className="text-zinc-800">{t("nav.shoppingCart")}</span>
           </nav>
@@ -111,7 +111,7 @@ export default function CartPage() {
           </div>
           <div className="w-full bg-stone-200 rounded-full h-2.5 overflow-hidden">
             <div
-              className="bg-gradient-to-r from-orange-600 to-amber-500 h-full rounded-full transition-all duration-300"
+              className="bg-gradient-to-r from-blue-700 to-amber-500 h-full rounded-full transition-all duration-300"
               style={{ width: `${Math.min(100, (cartSubtotal / 5000) * 100)}%` }}
             />
           </div>
@@ -137,14 +137,14 @@ export default function CartPage() {
                   <div className="min-w-0">
                     <Link
                       to={`/products/${item.productId}`}
-                      className="font-extrabold text-sm sm:text-base text-zinc-900 hover:text-orange-700 transition-colors line-clamp-1 mb-1"
+                      className="font-extrabold text-sm sm:text-base text-zinc-900 hover:text-blue-800 transition-colors line-clamp-1 mb-1"
                     >
                       {item.name}
                     </Link>
                     <div className="text-xs text-zinc-400 font-mono mb-2">
                       SKU: {item.sku || "TECH-SKU"}
                     </div>
-                    <div className="text-sm font-black text-orange-700 tabular-nums">
+                    <div className="text-sm font-black text-blue-800 tabular-nums">
                       {item.price.toLocaleString()} {t("common.egp")}
                     </div>
                   </div>
@@ -207,7 +207,7 @@ export default function CartPage() {
               {/* Governorate Selection */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-orange-700" />
+                  <Truck className="w-3.5 h-3.5 text-blue-800" />
                   <span>{t("cartPage.deliveryGov")}</span>
                 </label>
                 <select
@@ -216,7 +216,7 @@ export default function CartPage() {
                     const g = EGYPT_GOVERNORATES.find((gov) => gov.id === e.target.value);
                     if (g) setSelectedGov(g);
                   }}
-                  className="w-full h-10 px-3 rounded-xl border border-stone-300 bg-white text-xs font-medium text-zinc-800 outline-none focus:border-orange-600 cursor-pointer"
+                  className="w-full h-10 px-3 rounded-xl border border-stone-300 bg-white text-xs font-medium text-zinc-800 outline-none focus:border-blue-700 cursor-pointer"
                 >
                   {EGYPT_GOVERNORATES.map((gov) => (
                     <option key={gov.id} value={gov.id}>
@@ -234,7 +234,7 @@ export default function CartPage() {
                     placeholder={t("cartPage.couponPlaceholder")}
                     value={promoCode}
                     onChange={(e) => setPromoCode(e.target.value)}
-                    className={`w-full h-10 px-3 ${isRTL ? "pr-8" : "pl-8"} rounded-xl border border-stone-300 text-xs outline-none focus:border-orange-600 uppercase`}
+                    className={`w-full h-10 px-3 ${isRTL ? "pr-8" : "pl-8"} rounded-xl border border-stone-300 text-xs outline-none focus:border-blue-700 uppercase`}
                   />
                   <Tag className={`w-3.5 h-3.5 text-zinc-400 absolute ${isRTL ? "right-2.5" : "left-2.5"} top-1/2 -translate-y-1/2`} />
                 </div>
@@ -266,7 +266,7 @@ export default function CartPage() {
                 )}
                 <div className="border-t border-stone-200 pt-3 flex justify-between text-base font-black text-zinc-900">
                   <span>{t("cartPage.totalPayable")}</span>
-                  <span className="text-orange-700 text-xl tabular-nums">{finalPayable.toLocaleString()} {t("common.egp")}</span>
+                  <span className="text-blue-800 text-xl tabular-nums">{finalPayable.toLocaleString()} {t("common.egp")}</span>
                 </div>
               </div>
 
@@ -290,7 +290,7 @@ export default function CartPage() {
 
               <Link
                 to="/products"
-                className="block text-center text-xs font-bold text-zinc-500 hover:text-orange-700"
+                className="block text-center text-xs font-bold text-zinc-500 hover:text-blue-800"
               >
                 {isRTL ? `→ ${t("cartPage.continueShopping")}` : `← ${t("cartPage.continueShopping")}`}
               </Link>

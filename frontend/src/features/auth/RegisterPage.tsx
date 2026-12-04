@@ -94,11 +94,11 @@ export default function RegisterPage() {
         {/* Brand header */}
         <div className="text-center">
           <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
-            <div className="w-10 h-10 rounded-2xl btn-gradient-primary flex items-center justify-center text-white shadow-md shadow-orange-700/25 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-2xl btn-gradient-primary flex items-center justify-center text-white shadow-md shadow-blue-800/25 group-hover:scale-105 transition-transform">
               <Cpu className="w-6 h-6" />
             </div>
             <span className="text-2xl font-black text-zinc-900 tracking-tight" dir="ltr">
-              Tech<span className="text-orange-700">Xpress</span>
+              Tech<span className="text-blue-800">Xpress</span>
             </span>
           </Link>
 
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder={t("checkoutModal.fullNamePlaceholder")}
-                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-orange-600 text-xs sm:text-sm font-medium`}
+                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-blue-700 text-xs sm:text-sm font-medium`}
                 />
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tarek@company.com"
-                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-orange-600 text-xs sm:text-sm font-medium`}
+                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-blue-700 text-xs sm:text-sm font-medium`}
                 />
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full h-11 px-10 rounded-xl border border-stone-200 focus:outline-none focus:border-orange-600 text-xs sm:text-sm font-medium"
+                  className="w-full h-11 px-10 rounded-xl border border-stone-200 focus:outline-none focus:border-blue-700 text-xs sm:text-sm font-medium"
                 />
                 <button
                   type="button"
@@ -190,7 +190,7 @@ export default function RegisterPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-orange-600 text-xs sm:text-sm font-medium`}
+                  className={`w-full h-11 ${isRTL ? "pr-10 pl-4" : "pl-10 pr-4"} rounded-xl border border-stone-200 focus:outline-none focus:border-blue-700 text-xs sm:text-sm font-medium`}
                 />
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function RegisterPage() {
                   type="checkbox"
                   checked={agreedToTerms}
                   onChange={(e) => setAgreedToTerms(e.target.checked)}
-                  className="mt-0.5 rounded text-orange-700 focus:ring-orange-500"
+                  className="mt-0.5 rounded text-blue-800 focus:ring-blue-700"
                 />
                 <span className="text-[11px] text-zinc-600 leading-relaxed">
                   {t("auth.agreeTerms")}
@@ -212,7 +212,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 rounded-xl btn-gradient-primary font-extrabold text-xs sm:text-sm shadow-md shadow-orange-700/20 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95 disabled:bg-zinc-400 mt-2"
+              className="w-full h-11 rounded-xl btn-gradient-primary font-extrabold text-xs sm:text-sm shadow-md shadow-blue-800/20 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95 disabled:bg-zinc-400 mt-2"
             >
               {isLoading ? (
                 <span className="inline-flex items-center gap-2">
@@ -236,7 +236,7 @@ export default function RegisterPage() {
             </span>
             <span>•</span>
             <span className="flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5 text-orange-700" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-blue-800" />
               <span>{t("auth.14DayReturn")}</span>
             </span>
           </div>
@@ -247,7 +247,7 @@ export default function RegisterPage() {
           <span>{t("auth.alreadyAccount")} </span>
           <Link
             to="/login"
-            className="font-bold text-orange-700 hover:text-orange-700 underline"
+            className="font-bold text-blue-800 hover:text-blue-800 underline"
           >
             {t("common.signIn")}
           </Link>

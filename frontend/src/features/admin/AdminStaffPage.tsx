@@ -103,7 +103,7 @@ export default function AdminStaffPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
-            <ShieldCheck className="w-6 h-6 text-orange-700" /> {t("adminStaff.heading")}
+            <ShieldCheck className="w-6 h-6 text-blue-800" /> {t("adminStaff.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">
             {t("adminStaff.subheading")}
@@ -205,7 +205,7 @@ export default function AdminStaffPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {roles.map((r) => (
             <div key={r.name} className="p-3 rounded-xl bg-[#F7F6F2] border border-stone-100">
-              <div className="font-bold text-xs text-orange-700 mb-2">{r.name}</div>
+              <div className="font-bold text-xs text-blue-800 mb-2">{r.name}</div>
               <div className="flex flex-wrap gap-1">
                 {r.permissions.map((p) => (
                   <span key={p} className="text-[10px] px-1.5 py-0.5 rounded bg-white border border-stone-200 text-zinc-600 font-mono">
@@ -274,7 +274,7 @@ export default function AdminStaffPage() {
               <button type="button" onClick={() => setShowCreate(false)} className="px-4 h-9 rounded-xl border border-stone-200 text-xs font-bold cursor-pointer">
                 {t("adminStaff.cancel")}
               </button>
-              <button type="submit" className="px-4 h-9 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer">
+              <button type="submit" className="px-4 h-9 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer">
                 {t("adminStaff.createAccount")}
               </button>
             </div>
@@ -303,7 +303,7 @@ export default function AdminStaffPage() {
               <button type="button" onClick={() => setEditingStaff(null)} className="px-4 h-9 rounded-xl border border-stone-200 text-xs font-bold cursor-pointer">
                 {t("adminStaff.cancel")}
               </button>
-              <button type="button" onClick={() => handleSaveRoles(editingStaff)} className="px-4 h-9 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer">
+              <button type="button" onClick={() => handleSaveRoles(editingStaff)} className="px-4 h-9 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer">
                 {t("adminStaff.saveRoles")}
               </button>
             </div>

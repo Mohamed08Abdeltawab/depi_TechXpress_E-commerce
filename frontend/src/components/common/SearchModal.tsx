@@ -52,7 +52,7 @@ export default function SearchModal() {
       <div className="relative z-10 w-full max-w-2xl bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 text-zinc-900 shadow-2xl mt-6 sm:mt-12 animate-in slide-in-from-top-4 duration-300">
         {/* Search Input Bar */}
         <div className="flex items-center gap-3 pb-4 border-b border-stone-200">
-          <Search className="w-5 h-5 text-orange-700 shrink-0" />
+          <Search className="w-5 h-5 text-blue-800 shrink-0" />
           <input
             type="search"
             placeholder={t("searchModal.placeholder")}
@@ -87,7 +87,7 @@ export default function SearchModal() {
               key={tag}
               type="button"
               onClick={() => setQuery(tag)}
-              className="px-3 py-1 rounded-full bg-[#F7F6F2] hover:bg-orange-700 text-zinc-700 hover:text-white font-medium transition-colors border border-stone-200/80 cursor-pointer"
+              className="px-3 py-1 rounded-full bg-[#F7F6F2] hover:bg-blue-800 text-zinc-700 hover:text-white font-medium transition-colors border border-stone-200/80 cursor-pointer"
             >
               {tag}
             </button>
@@ -104,7 +104,7 @@ export default function SearchModal() {
             filtered.slice(0, 6).map((p) => (
               <div
                 key={p.id}
-                className="flex items-center gap-3 p-3 rounded-2xl bg-[#F7F6F2] hover:bg-orange-50/70 border border-stone-200/80 hover:border-orange-300 transition-all cursor-pointer group"
+                className="flex items-center gap-3 p-3 rounded-2xl bg-[#F7F6F2] hover:bg-blue-50/70 border border-stone-200/80 hover:border-blue-300 transition-all cursor-pointer group"
                 onClick={() => {
                   openQuickViewById(p.id);
                   setIsSearchOpen(false);
@@ -121,11 +121,11 @@ export default function SearchModal() {
                   />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-bold text-xs sm:text-sm text-zinc-900 truncate group-hover:text-orange-700 transition-colors">
+                  <h4 className="font-bold text-xs sm:text-sm text-zinc-900 truncate group-hover:text-blue-800 transition-colors">
                     {p.name}
                   </h4>
                   <div className="flex items-center justify-between text-xs mt-1">
-                    <span className="font-extrabold text-orange-700 tabular-nums">
+                    <span className="font-extrabold text-blue-800 tabular-nums">
                       {p.finalPrice.toLocaleString()} {t("common.egp")}
                     </span>
                     <span className="text-zinc-500 text-[11px]">{p.brandName}</span>
@@ -142,7 +142,7 @@ export default function SearchModal() {
             <button
               type="button"
               onClick={() => handleFullSearch(query)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-700 hover:text-orange-800 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-blue-900 transition-colors cursor-pointer"
             >
               <span>{t("searchModal.viewAll")}</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />

@@ -42,7 +42,7 @@ export default function AdminAuditLogsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
-            <FileSearch className="w-6 h-6 text-orange-700" /> {t("adminAudit.heading")}
+            <FileSearch className="w-6 h-6 text-blue-800" /> {t("adminAudit.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminAudit.subheading")}</p>
         </div>

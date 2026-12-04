@@ -118,7 +118,7 @@ export default function ComparePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 relative z-10">
           <div>
             <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-3" aria-label={t("compare.breadcrumbAria")}>
-              <Link to="/" className="hover:text-orange-700 transition-colors">{t("common.home")}</Link>
+              <Link to="/" className="hover:text-blue-800 transition-colors">{t("common.home")}</Link>
               <span>/</span>
               <span className="text-zinc-900 font-semibold">{t("compare.breadcrumb")}</span>
             </nav>

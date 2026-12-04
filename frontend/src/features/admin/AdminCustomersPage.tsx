@@ -67,7 +67,7 @@ export default function AdminCustomersPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-zinc-900 flex items-center gap-2">
-            <Users className="w-6 h-6 text-orange-700" /> {t("adminCust.heading")}
+            <Users className="w-6 h-6 text-blue-800" /> {t("adminCust.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminCust.subheading")}</p>
         </div>
@@ -112,7 +112,7 @@ export default function AdminCustomersPage() {
                     <div className="text-[11px] text-zinc-500">{c.email} {c.phoneNumber ? `• ${c.phoneNumber}` : ""}</div>
                   </td>
                   <td className="px-4 py-3 font-bold">{c.ordersCount}</td>
-                  <td className="px-4 py-3 font-bold text-orange-700">{c.totalSpent.toLocaleString()} EGP</td>
+                  <td className="px-4 py-3 font-bold text-blue-800">{c.totalSpent.toLocaleString()} EGP</td>
                   <td className="px-4 py-3">
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${c.isActive ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}>
                       {c.isActive ? t("adminCust.active") : t("adminCust.suspended")}
@@ -175,7 +175,7 @@ export default function AdminCustomersPage() {
               </div>
               <div className="p-3 rounded-xl bg-[#F7F6F2]">
                 <span className="text-zinc-400 block">{t("adminCust.totalSpent")}</span>
-                <strong className="text-base text-orange-700">{detail.totalSpent.toLocaleString()} EGP</strong>
+                <strong className="text-base text-blue-800">{detail.totalSpent.toLocaleString()} EGP</strong>
               </div>
               <div className="p-3 rounded-xl bg-[#F7F6F2]">
                 <span className="text-zinc-400 block">{t("adminCust.status")}</span>

@@ -110,7 +110,7 @@ export default function WishlistDrawer() {
               return (
                 <div
                   key={p.id}
-                  className="flex items-center gap-3 p-3 rounded-2xl border border-stone-200/90 bg-white hover:border-orange-300 transition-colors shadow-2xs"
+                  className="flex items-center gap-3 p-3 rounded-2xl border border-stone-200/90 bg-white hover:border-blue-300 transition-colors shadow-2xs"
                 >
                   <Link
                     to={`/products/${p.id}`}
@@ -131,13 +131,13 @@ export default function WishlistDrawer() {
                     <Link
                       to={`/products/${p.id}`}
                       onClick={() => setIsWishlistOpen(false)}
-                      className="block font-bold text-xs sm:text-sm text-zinc-900 hover:text-orange-700 truncate mb-1"
+                      className="block font-bold text-xs sm:text-sm text-zinc-900 hover:text-blue-800 truncate mb-1"
                     >
                       {p.name}
                     </Link>
 
                     <div className="flex items-baseline gap-2 mb-2">
-                      <span className="text-xs font-black text-orange-700 tabular-nums">
+                      <span className="text-xs font-black text-blue-800 tabular-nums">
                         {p.finalPrice.toLocaleString()} {t("common.egp")}
                       </span>
                       {Boolean(p.discountPrice && p.price > p.discountPrice) && (

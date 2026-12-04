@@ -13,7 +13,7 @@ export default function TechConciergeSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-zinc-950 text-white border border-zinc-800 p-6 sm:p-10 lg:p-12 shadow-[0_24px_60px_-18px_rgba(9,9,11,0.38)]">
           <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-teal-500/15 blur-3xl pointer-events-none" aria-hidden="true" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-orange-600/15 blur-3xl pointer-events-none" aria-hidden="true" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-700/15 blur-3xl pointer-events-none" aria-hidden="true" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             {/* Left Text */}
             <div className="lg:col-span-8 space-y-4">

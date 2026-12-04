@@ -41,14 +41,14 @@ export default function AdminLayout() {
           <div>
             <span className="text-lg font-black text-zinc-900 tracking-tight block">{t("admin.title")}</span>
             {user?.roles && user.roles.length > 0 && (
-              <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-orange-50 border border-orange-200/80 text-[11px] text-orange-800 font-bold">
+              <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] text-blue-900 font-bold">
                 {user.roles.join(", ")}
               </span>
             )}
           </div>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-orange-700 md:mt-3 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-blue-800 md:mt-3 transition-colors"
           >
             <Store className="h-3.5 w-3.5" /> {t("admin.backToStore")}
           </Link>
@@ -64,7 +64,7 @@ export default function AdminLayout() {
                 cn(
                   "flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
                   isActive
-                    ? "bg-gradient-to-r from-orange-50 to-amber-50/70 text-orange-800 font-semibold border border-orange-200/80 shadow-2xs"
+                    ? "bg-gradient-to-r from-blue-50 to-amber-50/70 text-blue-900 font-semibold border border-blue-200/80 shadow-2xs"
                     : "text-zinc-600 hover:bg-stone-100 hover:text-zinc-900 border border-transparent"
                 )
               }

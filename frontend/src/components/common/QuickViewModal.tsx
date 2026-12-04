@@ -113,7 +113,7 @@ export default function QuickViewModal() {
                     onClick={() => setActiveImgIndex(i)}
                     className={`relative w-14 h-14 rounded-xl border-2 p-1 bg-white shrink-0 transition-all cursor-pointer overflow-hidden ${
                       activeImgIndex === i
-                        ? "border-orange-600 ring-2 ring-orange-200 shadow-xs"
+                        ? "border-blue-700 ring-2 ring-blue-200 shadow-xs"
                         : "border-stone-200 opacity-60 hover:opacity-100"
                     }`}
                   >
@@ -150,7 +150,7 @@ export default function QuickViewModal() {
 
             {/* Price Box */}
             <div className="flex items-baseline gap-2 mb-4 p-3 bg-[#F7F6F2] rounded-xl border border-stone-200/90">
-              <span className="text-2xl font-black text-orange-700 tabular-nums">
+              <span className="text-2xl font-black text-blue-800 tabular-nums">
                 {quickProduct.finalPrice.toLocaleString()} {t("common.egp")}
               </span>
               {Boolean(quickProduct.discountPrice && quickProduct.price > quickProduct.discountPrice) && (

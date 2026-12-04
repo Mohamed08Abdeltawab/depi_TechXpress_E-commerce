@@ -294,7 +294,7 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen bg-[#F7F6F2] py-16">
         <div className="max-w-xl mx-auto px-4 text-center">
-          <div className="w-20 h-20 rounded-3xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center mx-auto mb-6">
+          <div className="w-20 h-20 rounded-3xl bg-blue-50 border border-blue-200 text-blue-800 flex items-center justify-center mx-auto mb-6">
             <ShoppingBag className="w-10 h-10" />
           </div>
           <h1 className="text-2xl font-black mb-2">{t("cartPage.emptyTitle")}</h1>
@@ -312,9 +312,9 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-[#F7F6F2] py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-6">
-          <Link to="/" className="hover:text-orange-700">{t("common.home")}</Link>
+          <Link to="/" className="hover:text-blue-800">{t("common.home")}</Link>
           <span>/</span>
-          <Link to="/cart" className="hover:text-orange-700">{t("common.cart")}</Link>
+          <Link to="/cart" className="hover:text-blue-800">{t("common.cart")}</Link>
           <span>/</span>
           <span className="text-zinc-900 font-semibold">{t("checkoutPage.secureCheckout")}</span>
         </nav>
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
         </div>
 
         {!isAuthenticated && (
-          <div className="mb-6 p-4 rounded-2xl bg-orange-50/80 border border-orange-200 flex items-center justify-between gap-4 flex-wrap">
+          <div className="mb-6 p-4 rounded-2xl bg-blue-50/80 border border-blue-200 flex items-center justify-between gap-4 flex-wrap">
             <div className="text-xs font-semibold text-zinc-900">
               {t("checkoutPage.guestBanner")}
             </div>
@@ -382,7 +382,7 @@ export default function CheckoutPage() {
                             setUseCustomAddress(false);
                           }}
                           className={`p-3.5 rounded-2xl border cursor-pointer ${
-                            isSel ? "border-orange-600 bg-orange-50/70" : "border-stone-200"
+                            isSel ? "border-blue-700 bg-blue-50/70" : "border-stone-200"
                           }`}
                         >
                           <div className="font-bold text-xs">{addr.recipientName}</div>
@@ -392,7 +392,7 @@ export default function CheckoutPage() {
                       );
                     })}
                   </div>
-                  <button type="button" onClick={() => setUseCustomAddress(!useCustomAddress)} className="text-xs font-bold text-orange-700 cursor-pointer">
+                  <button type="button" onClick={() => setUseCustomAddress(!useCustomAddress)} className="text-xs font-bold text-blue-800 cursor-pointer">
                     {useCustomAddress ? t("checkoutPage.chooseSaved") : t("checkoutPage.enterDifferent")}
                   </button>
                 </div>
@@ -434,7 +434,7 @@ export default function CheckoutPage() {
             <div className="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200 shadow-xs space-y-4">
               <h2 className="text-base sm:text-lg font-black">3. {t("checkoutModal.paymentMethod")}</h2>
               <div className="space-y-3 text-xs">
-                <label className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer ${paymentGroup === "CashOnDelivery" ? "border-orange-600 bg-orange-50/60" : "border-stone-200"}`}>
+                <label className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer ${paymentGroup === "CashOnDelivery" ? "border-blue-700 bg-blue-50/60" : "border-stone-200"}`}>
                   <input type="radio" name="paymentGroup" checked={paymentGroup === "CashOnDelivery"} onChange={() => setPaymentGroup("CashOnDelivery")} className="mt-1" />
                   <div>
                     <div className="font-bold text-sm">{t("checkoutPage.codTitle")}</div>
@@ -442,7 +442,7 @@ export default function CheckoutPage() {
                   </div>
                 </label>
 
-                <div className={`rounded-2xl border p-4 space-y-3 ${paymentGroup === "Digital" ? "border-orange-600 bg-orange-50/60" : "border-stone-200"}`}>
+                <div className={`rounded-2xl border p-4 space-y-3 ${paymentGroup === "Digital" ? "border-blue-700 bg-blue-50/60" : "border-stone-200"}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input type="radio" name="paymentGroup" checked={paymentGroup === "Digital"} onChange={() => setPaymentGroup("Digital")} className="mt-1" />
                     <div>
@@ -465,7 +465,7 @@ export default function CheckoutPage() {
                 </div>
 
                 {isAuthenticated && (
-                  <label className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer ${paymentGroup === "Stripe" ? "border-orange-600 bg-orange-50/60" : "border-stone-200"}`}>
+                  <label className={`flex items-start gap-3 p-4 rounded-2xl border cursor-pointer ${paymentGroup === "Stripe" ? "border-blue-700 bg-blue-50/60" : "border-stone-200"}`}>
                     <input type="radio" name="paymentGroup" checked={paymentGroup === "Stripe"} onChange={() => setPaymentGroup("Stripe")} className="mt-1" />
                     <div>
                       <div className="font-bold text-sm">{t("checkoutPage.stripeTitle")}</div>
@@ -479,7 +479,7 @@ export default function CheckoutPage() {
 
               <div className="pt-4 border-t border-stone-100 grid grid-cols-2 gap-4 text-xs text-zinc-600">
                 <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-600" /> {t("quickView.warranty")}</div>
-                <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-orange-700" /> {t("checkoutPage.freeReplacement")}</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-blue-800" /> {t("checkoutPage.freeReplacement")}</div>
               </div>
             </div>
           </div>
@@ -507,7 +507,7 @@ export default function CheckoutPage() {
               {/* Coupon Box */}
               <div className="pt-3 border-t border-stone-100 space-y-2">
                 <label className="text-xs font-bold flex items-center gap-1.5 text-zinc-600">
-                  <Tag className="w-3.5 h-3.5 text-orange-700" /> Promo / Coupon Code
+                  <Tag className="w-3.5 h-3.5 text-blue-800" /> Promo / Coupon Code
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -566,7 +566,7 @@ export default function CheckoutPage() {
                 )}
                 <div className="flex justify-between text-base font-black pt-3 border-t border-stone-200">
                   <span>{t("checkoutPage.grandTotal")}</span>
-                  <span className="text-orange-700">{grandTotal.toLocaleString()} EGP</span>
+                  <span className="text-blue-800">{grandTotal.toLocaleString()} EGP</span>
                 </div>
               </div>
 

@@ -72,7 +72,7 @@ export default function AdminFinancePage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black flex items-center gap-2">
-            <Wallet className="w-6 h-6 text-orange-700" /> {t("adminFin.heading")}
+            <Wallet className="w-6 h-6 text-blue-800" /> {t("adminFin.heading")}
           </h1>
           <p className="text-xs text-zinc-500 mt-1">{t("adminFin.subheading")}</p>
         </div>
@@ -81,14 +81,14 @@ export default function AdminFinancePage() {
           <button
             type="button"
             onClick={() => setTab("payments")}
-            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "payments" ? "bg-orange-700 text-white" : "bg-white border"}`}
+            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "payments" ? "bg-blue-800 text-white" : "bg-white border"}`}
           >
             {t("adminFin.paymentTransactions")}
           </button>
           <button
             type="button"
             onClick={() => setTab("refunds")}
-            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "refunds" ? "bg-orange-700 text-white" : "bg-white border"}`}
+            className={`px-4 h-9 rounded-xl text-xs font-bold cursor-pointer ${tab === "refunds" ? "bg-blue-800 text-white" : "bg-white border"}`}
           >
             {t("adminFin.refundsLedger")}
           </button>

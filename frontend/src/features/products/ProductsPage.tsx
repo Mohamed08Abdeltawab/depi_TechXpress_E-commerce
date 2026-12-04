@@ -164,12 +164,12 @@ export default function ProductsPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <nav className="flex items-center gap-2 text-xs text-zinc-500 mb-3" aria-label="Breadcrumb">
-                <Link to="/" className="hover:text-orange-700 transition-colors">{t("common.home")}</Link>
+                <Link to="/" className="hover:text-blue-800 transition-colors">{t("common.home")}</Link>
                 <span>/</span>
                 <span className="text-zinc-900 font-semibold">{t("common.catalog")}</span>
               </nav>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight flex items-center gap-3 text-zinc-900">
-                <Cpu className="w-7 h-7 sm:w-8 sm:h-8 text-orange-700 shrink-0" />
+                <Cpu className="w-7 h-7 sm:w-8 sm:h-8 text-blue-800 shrink-0" />
                 <span>{t("products.titleHighlight")}</span>
               </h1>
               <p className="text-xs sm:text-sm text-zinc-600 mt-1.5 max-w-xl leading-relaxed">
@@ -178,7 +178,7 @@ export default function ProductsPage() {
             </div>
 
             <div className="flex items-center gap-2 text-xs text-zinc-700 glass-surface px-4 py-2 rounded-full self-start font-semibold">
-              <Sparkles className="w-4 h-4 text-orange-700" />
+              <Sparkles className="w-4 h-4 text-blue-800" />
               <span>{t("products.showingCount", { shown: items.length, total: totalCount })}</span>
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function ProductsPage() {
                 setCurrentPage(1);
               }}
               placeholder={t("products.filterPlaceholder")}
-              className={`w-full h-11 ${isRTL ? "pr-11 pl-4" : "pl-11 pr-4"} rounded-2xl border border-stone-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-orange-600 shadow-xs`}
+              className={`w-full h-11 ${isRTL ? "pr-11 pl-4" : "pl-11 pr-4"} rounded-2xl border border-stone-200 bg-white text-xs sm:text-sm focus:outline-none focus:border-blue-700 shadow-xs`}
             />
           </div>
 
@@ -208,7 +208,7 @@ export default function ProductsPage() {
               onClick={() => setShowMobileFilters(!showMobileFilters)}
               className="lg:hidden h-11 px-4 rounded-2xl border border-stone-200 bg-white text-xs font-bold flex items-center gap-2 cursor-pointer"
             >
-              <Filter className="w-4 h-4 text-orange-700" />
+              <Filter className="w-4 h-4 text-blue-800" />
               <span>{t("products.filters")} {activeFilterCount > 0 ? `(${activeFilterCount})` : ""}</span>
             </button>
 
@@ -235,7 +235,7 @@ export default function ProductsPage() {
           <aside className={`lg:col-span-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto space-y-5 bg-white p-5 rounded-3xl border border-stone-200 shadow-xs ${showMobileFilters ? "block" : "hidden lg:block"}`}>
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <span className="font-black text-sm flex items-center gap-2">
-                <Filter className="w-4 h-4 text-orange-700" /> {t("products.filters")}
+                <Filter className="w-4 h-4 text-blue-800" /> {t("products.filters")}
               </span>
               {activeFilterCount > 0 && (
                 <button
@@ -286,7 +286,7 @@ export default function ProductsPage() {
                       setCurrentPage(1);
                     }}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
-                      conditionFilter === "" ? "bg-orange-700 text-white border-orange-700" : "border-stone-200"
+                      conditionFilter === "" ? "bg-blue-800 text-white border-blue-800" : "border-stone-200"
                     }`}
                   >
                     All
@@ -300,7 +300,7 @@ export default function ProductsPage() {
                         setCurrentPage(1);
                       }}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
-                        conditionFilter === c ? "bg-orange-700 text-white border-orange-700" : "border-stone-200"
+                        conditionFilter === c ? "bg-blue-800 text-white border-blue-800" : "border-stone-200"
                       }`}
                     >
                       {c}
@@ -321,7 +321,7 @@ export default function ProductsPage() {
                     setCurrentPage(1);
                   }}
                   className={`w-full text-start px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                    activeCategory === null ? "bg-orange-50 text-orange-700 font-bold" : "hover:bg-[#F7F6F2]"
+                    activeCategory === null ? "bg-blue-50 text-blue-800 font-bold" : "hover:bg-[#F7F6F2]"
                   }`}
                 >
                   {t("products.allElectronics")}
@@ -335,7 +335,7 @@ export default function ProductsPage() {
                       setCurrentPage(1);
                     }}
                     className={`w-full text-start px-2.5 py-1.5 rounded-lg text-xs font-semibold flex justify-between cursor-pointer ${
-                      activeCategory === cat.id ? "bg-orange-50 text-orange-700 font-bold" : "hover:bg-[#F7F6F2]"
+                      activeCategory === cat.id ? "bg-blue-50 text-blue-800 font-bold" : "hover:bg-[#F7F6F2]"
                     }`}
                   >
                     <span className="truncate">{cat.name}</span>
@@ -356,7 +356,7 @@ export default function ProductsPage() {
                     setCurrentPage(1);
                   }}
                   className={`w-full text-start px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                    activeBrand === null ? "bg-orange-50 text-orange-700 font-bold" : "hover:bg-[#F7F6F2]"
+                    activeBrand === null ? "bg-blue-50 text-blue-800 font-bold" : "hover:bg-[#F7F6F2]"
                   }`}
                 >
                   {t("products.allBrands")}
@@ -370,7 +370,7 @@ export default function ProductsPage() {
                       setCurrentPage(1);
                     }}
                     className={`w-full text-start px-2.5 py-1.5 rounded-lg text-xs font-semibold flex justify-between cursor-pointer ${
-                      activeBrand === b.id ? "bg-orange-50 text-orange-700 font-bold" : "hover:bg-[#F7F6F2]"
+                      activeBrand === b.id ? "bg-blue-50 text-blue-800 font-bold" : "hover:bg-[#F7F6F2]"
                     }`}
                   >
                     <span className="truncate">{b.name}</span>
@@ -425,7 +425,7 @@ export default function ProductsPage() {
                             onClick={() => toggleSpec(specName, val)}
                             className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border cursor-pointer ${
                               active
-                                ? "bg-orange-700 text-white border-orange-700"
+                                ? "bg-blue-800 text-white border-blue-800"
                                 : "border-stone-200 text-zinc-600"
                             }`}
                           >
@@ -444,7 +444,7 @@ export default function ProductsPage() {
           <div className="lg:col-span-9 space-y-6">
             {isLoading ? (
               <div className="py-24 text-center space-y-3">
-                <Cpu className="w-10 h-10 text-orange-700 animate-spin mx-auto" />
+                <Cpu className="w-10 h-10 text-blue-800 animate-spin mx-auto" />
                 <p className="text-xs font-bold text-zinc-500">{isAr ? "جاري تحميل المنتجات..." : "Loading electronics catalog..."}</p>
               </div>
             ) : isError ? (
@@ -453,7 +453,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={() => void refetch()}
-                  className="px-5 h-10 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer"
+                  className="px-5 h-10 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer"
                 >
                   Retry
                 </button>
@@ -465,7 +465,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="px-5 h-10 rounded-xl bg-orange-700 text-white text-xs font-bold cursor-pointer"
+                  className="px-5 h-10 rounded-xl bg-blue-800 text-white text-xs font-bold cursor-pointer"
                 >
                   {t("products.resetAllFilters")}
                 </button>

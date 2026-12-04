@@ -7,7 +7,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="min-h-screen bg-[#F7F6F2] flex flex-col items-center justify-center p-4 sm:p-6 text-center">
-      <div className="w-20 h-20 rounded-3xl bg-orange-50 border border-orange-200/80 text-orange-700 flex items-center justify-center mx-auto mb-6 shadow-xs">
+      <div className="w-20 h-20 rounded-3xl bg-blue-50 border border-blue-200/80 text-blue-800 flex items-center justify-center mx-auto mb-6 shadow-xs">
         <Cpu className="w-10 h-10" />
       </div>
 

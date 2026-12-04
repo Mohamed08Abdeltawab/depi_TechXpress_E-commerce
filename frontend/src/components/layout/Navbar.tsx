@@ -496,7 +496,7 @@ export default function Navbar() {
                   : "text-slate-700 hover:text-blue-600 hover:bg-slate-50"
               )}
             >
-              <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />
+              <Flame className="w-3.5 h-3.5 text-blue-700 fill-blue-700" />
               <span>{isAr ? "العروض" : "Deals"}</span>
               <BadgeCheck className="w-3.5 h-3.5 text-blue-600 fill-blue-600/15" />
             </Link>

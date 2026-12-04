@@ -367,7 +367,7 @@ export default function PaymentDetailsPanel({
     <div className="p-4 rounded-2xl bg-[#F7F6F2] border border-stone-200 space-y-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2 text-xs font-extrabold text-zinc-900">
-          <CreditCard className="w-4 h-4 text-orange-700 shrink-0" />
+          <CreditCard className="w-4 h-4 text-blue-800 shrink-0" />
           <span>{isAr ? "بيانات البطاقة البنكية" : "Card Details"}</span>
         </div>
         <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
