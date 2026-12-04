@@ -89,10 +89,13 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest req)
     {
         var devToken = await _auth.CreatePasswordResetTokenAsync(req.Email);
-        // Never leak account existence; in Development, include resetToken so local flows can be tested without SMTP
+        if (string.IsNullOrWhiteSpace(devToken))
+            return NotFound(ApiResponse.Fail("Email not found. Please check your email address."));
+
         return Ok(new
         {
-            message = "If an account exists for that email, password reset instructions have been issued.",
+            message = "Password reset token generated.",
+            resetToken = devToken,
             devResetToken = devToken
         });
     }

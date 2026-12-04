@@ -1,12 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Lock, KeyRound, ArrowLeft, CheckCircle2, AlertCircle, Cpu } from "lucide-react";
+import { Mail, Lock, KeyRound, ArrowLeft, CheckCircle2, AlertCircle, Cpu, Copy } from "lucide-react";
 import { authService } from "../../services/authService";
 import { toast } from "sonner";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function ForgotPasswordPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isAr = language === "ar";
   const [step, setStep] = useState<"request" | "reset" | "done">("request");
   const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
@@ -22,9 +23,10 @@ export default function ForgotPasswordPage() {
     setLoading(true);
     try {
       const res = await authService.forgotPassword(email.trim());
-      if (res.resetToken) {
-        setToken(res.resetToken);
-        setDevTokenHint(res.resetToken);
+      const returnedToken = res.resetToken || (res as { devResetToken?: string }).devResetToken;
+      if (returnedToken) {
+        setToken(returnedToken);
+        setDevTokenHint(returnedToken);
       }
       toast.success(res.message || t("authForgot.resetGenerated"));
       setStep("reset");
@@ -117,7 +119,23 @@ export default function ForgotPasswordPage() {
             <form onSubmit={handleReset} className="space-y-4">
               {devTokenHint && (
                 <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] break-all">
-                  <strong>{t("authForgot.devToken")}</strong> {devTokenHint}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="break-all">
+                      <strong>{t("authForgot.devToken")}</strong>{" "}
+                      <span className="font-mono select-all">{devTokenHint}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(devTokenHint);
+                        toast.success(isAr ? "تم نسخ رمز الإعادة" : "Reset token copied");
+                      }}
+                      className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-200/70 hover:bg-amber-300/80 text-amber-950 font-bold text-[10px] transition-colors cursor-pointer"
+                    >
+                      <Copy className="w-3 h-3" />
+                      <span>{isAr ? "نسخ" : "Copy"}</span>
+                    </button>
+                  </div>
                 </div>
               )}
               <div>
@@ -128,8 +146,8 @@ export default function ForgotPasswordPage() {
                     type="text"
                     required
                     value={token}
-                    onChange={(e) => setToken(e.target.value)}
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-stone-200 text-xs font-mono bg-white"
+                    disabled
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 text-xs font-mono bg-slate-100 text-slate-600 cursor-not-allowed"
                   />
                 </div>
               </div>
