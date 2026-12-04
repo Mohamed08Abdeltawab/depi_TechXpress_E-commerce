@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Package, Plus, Edit3, Archive, Search, X, Trash2 } from "lucide-react";
+import { Package, Plus, Edit3, Archive, Search, X, Trash2, ArrowLeft, ArrowRight, FolderOpen } from "lucide-react";
 import { productService, type ProductUpsertPayload, type ProductVariantPayload } from "../../services/productService";
 import type { ProductListItemDto, CategoryDto, BrandDto } from "../../types/product";
 import { useShop } from "../../context/ShopContext";
@@ -7,12 +7,14 @@ import { useLanguage } from "../../context/LanguageContext";
 import { toast } from "sonner";
 
 export default function AdminProductsPage() {
-  const { t } = useLanguage();
+  const { t, language, isRTL } = useLanguage();
+  const isAr = language === "ar";
   const { hasPermission } = useShop();
   const canManage = hasPermission("products.manage");
 
   const [products, setProducts] = useState<ProductListItemDto[]>([]);
   const [categories, setCategories] = useState<CategoryDto[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryDto | null>(null);
   const [brands, setBrands] = useState<BrandDto[]>([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -46,7 +48,13 @@ export default function AdminProductsPage() {
     setLoading(true);
     try {
       const [prodRes, cats, brs] = await Promise.all([
-        productService.getProducts({ search: search || undefined, page, pageSize: 20, includeInactive: true }),
+        productService.getProducts({
+          search: search || undefined,
+          categoryId: selectedCategory?.id,
+          page,
+          pageSize: 20,
+          includeInactive: true,
+        }),
         productService.getCategories(true),
         productService.getBrands(true),
       ]);
@@ -59,7 +67,7 @@ export default function AdminProductsPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, page, t]);
+  }, [search, page, selectedCategory?.id, t]);
 
   useEffect(() => {
     void loadData();
@@ -225,7 +233,69 @@ export default function AdminProductsPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
+      {!selectedCategory && !search.trim() ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => {
+                setSelectedCategory(cat);
+                setPage(1);
+              }}
+              className="group text-start bg-white rounded-2xl border border-slate-200 p-4 hover:border-[#172554] hover:shadow-md transition-all flex items-center gap-4 cursor-pointer"
+            >
+              <div className="w-24 h-20 rounded-xl bg-slate-100 border border-slate-200/80 overflow-hidden shrink-0 flex items-center justify-center">
+                {cat.imageUrl ? (
+                  <img
+                    src={cat.imageUrl}
+                    alt={cat.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <FolderOpen className="w-7 h-7 text-slate-400" />
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="font-black text-sm text-slate-900 group-hover:text-[#172554] truncate">
+                  {cat.name}
+                </div>
+                <div className="text-[11px] text-slate-500 mt-1">
+                  {cat.productCount} {isAr ? "منتج" : "products"}
+                </div>
+                <div className="inline-flex items-center gap-1 text-[11px] font-bold text-[#172554] mt-2">
+                  <span>{isAr ? "عرض المنتجات" : "View products"}</span>
+                  {isRTL ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
+                </div>
+              </div>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
+          {selectedCategory && (
+            <div className="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(null);
+                    setPage(1);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  {isRTL ? <ArrowRight className="w-3.5 h-3.5" /> : <ArrowLeft className="w-3.5 h-3.5" />}
+                  <span>{isAr ? "العودة للتصنيفات" : "Back to Categories"}</span>
+                </button>
+                <span className="font-black text-sm text-slate-900">{selectedCategory.name}</span>
+              </div>
+              <span className="text-xs font-bold text-slate-500">
+                {totalCount} {isAr ? "منتج" : "products"}
+              </span>
+            </div>
+          )}
+
+          <div className="bg-white rounded-2xl border border-stone-200 overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead className="bg-[#F7F6F2] border-b border-stone-200 text-zinc-500 uppercase">
             <tr>
@@ -277,6 +347,8 @@ export default function AdminProductsPage() {
           </tbody>
         </table>
       </div>
+        </>
+      )}
 
       {totalCount > 20 && (
         <div className="flex justify-between items-center text-xs text-zinc-500">
