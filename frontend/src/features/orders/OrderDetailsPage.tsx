@@ -402,7 +402,7 @@ export default function OrderDetailsPage() {
               <div className="flex justify-between"><span>{t("orderDetails.subtotal")}</span><strong>{order.subtotal.toLocaleString()} EGP</strong></div>
               <div className="flex justify-between"><span>{t("orderDetails.shipping")}</span><strong>{order.shippingCost === 0 ? t("common.free") : `${order.shippingCost.toLocaleString()} EGP`}</strong></div>
               {(order.taxAmount ?? 0) > 0 && <div className="flex justify-between"><span>{t("orderDetails.vat")}</span><strong>{order.taxAmount?.toLocaleString()} EGP</strong></div>}
-              {order.discountAmount > 0 && <div className="flex justify-between text-emerald-600 font-bold"><span>{t("orderDetails.discountWithCode", { code: order.couponCode ?? "" })}</span><span>-{order.discountAmount.toLocaleString()} EGP</span></div>}
+              {order.discountAmount > 0 && <div className="flex justify-between text-emerald-600 font-bold"><span>{t("orderDetails.discountWithCode", { code: "" })}</span><span>-{order.discountAmount.toLocaleString()} EGP</span></div>}
               <div className="flex justify-between text-base font-black pt-3 border-t border-stone-200">
                 <span>{t("orderDetails.total")}</span>
                 <span className="text-blue-800">{order.totalAmount.toLocaleString()} EGP</span>

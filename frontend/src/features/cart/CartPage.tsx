@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ShoppingBag,
@@ -8,12 +7,10 @@ import {
   Truck,
   RotateCcw,
   CheckCircle2,
-  Tag
 } from "lucide-react";
 import { useShop } from "../../context/ShopContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { EGYPT_GOVERNORATES } from "../../types/cart";
-import { toast } from "sonner";
 
 export default function CartPage() {
   const {
@@ -31,22 +28,9 @@ export default function CartPage() {
   } = useShop();
 
   const { t, language, isRTL } = useLanguage();
-  const [promoCode, setPromoCode] = useState("");
-  const [promoApplied, setPromoApplied] = useState(false);
   const navigate = useNavigate();
 
-  const handleApplyPromo = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (promoCode.trim().toUpperCase() === "TECH2026" || promoCode.trim().toUpperCase() === "SAVE500") {
-      setPromoApplied(true);
-      toast.success(t("cartPage.promoSuccess"));
-    } else {
-      toast.error(t("cartPage.promoError"));
-    }
-  };
-
-  const discountAmount = promoApplied ? 500 : 0;
-  const finalPayable = Math.max(0, cartTotal - discountAmount);
+  const finalPayable = cartTotal;
 
   if (cart.length === 0) {
     return (
@@ -226,26 +210,6 @@ export default function CartPage() {
                 </select>
               </div>
 
-              {/* Promo Code Form */}
-              <form onSubmit={handleApplyPromo} className="flex gap-2">
-                <div className="relative flex-1">
-                  <input
-                    type="text"
-                    placeholder={t("cartPage.couponPlaceholder")}
-                    value={promoCode}
-                    onChange={(e) => setPromoCode(e.target.value)}
-                    className={`w-full h-10 px-3 ${isRTL ? "pr-8" : "pl-8"} rounded-xl border border-stone-300 text-xs outline-none focus:border-blue-700 uppercase`}
-                  />
-                  <Tag className={`w-3.5 h-3.5 text-zinc-400 absolute ${isRTL ? "right-2.5" : "left-2.5"} top-1/2 -translate-y-1/2`} />
-                </div>
-                <button
-                  type="submit"
-                  className="px-4 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer"
-                >
-                  {t("cartPage.apply")}
-                </button>
-              </form>
-
               {/* Calculations */}
               <div className="space-y-2 pt-2 border-t border-stone-100 text-xs text-zinc-600 font-semibold">
                 <div className="flex justify-between">
@@ -258,12 +222,6 @@ export default function CartPage() {
                     {isFreeShipping ? t("cartPage.freeOver5k") : `${shippingFee.toLocaleString()} ${t("common.egp")}`}
                   </span>
                 </div>
-                {promoApplied && (
-                  <div className="flex justify-between text-emerald-700 font-bold">
-                    <span>{t("cartPage.discountCode")}</span>
-                    <span>-500 {t("common.egp")}</span>
-                  </div>
-                )}
                 <div className="border-t border-stone-200 pt-3 flex justify-between text-base font-black text-zinc-900">
                   <span>{t("cartPage.totalPayable")}</span>
                   <span className="text-blue-800 text-xl tabular-nums">{finalPayable.toLocaleString()} {t("common.egp")}</span>

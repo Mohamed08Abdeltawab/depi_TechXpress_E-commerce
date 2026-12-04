@@ -116,23 +116,6 @@ export interface FinanceRefundDto {
   completedAt?: string | null;
 }
 
-export interface CouponDto {
-  id: number;
-  code: string;
-  description?: string | null;
-  discountType: string;
-  value: number;
-  minOrderAmount?: number | null;
-  maxDiscountAmount?: number | null;
-  usageLimit?: number | null;
-  perUserLimit?: number | null;
-  usedCount: number;
-  startsAt?: string | null;
-  expiresAt?: string | null;
-  isActive: boolean;
-  createdAt: string;
-}
-
 export interface BannerDto {
   id: number;
   titleEn: string;
@@ -281,21 +264,6 @@ export const adminService = {
   },
 
   // Marketing & Content & Settings
-  async getCoupons(): Promise<CouponDto[]> {
-    const res = await api.get<CouponDto[]>("/coupons");
-    return res.data;
-  },
-  async createCoupon(payload: Partial<CouponDto>): Promise<CouponDto> {
-    const res = await api.post<CouponDto>("/coupons", payload);
-    return res.data;
-  },
-  async updateCoupon(id: number, payload: Partial<CouponDto>): Promise<CouponDto> {
-    const res = await api.put<CouponDto>(`/coupons/${id}`, payload);
-    return res.data;
-  },
-  async deleteCoupon(id: number): Promise<void> {
-    await api.delete(`/coupons/${id}`);
-  },
   async getShippingZones(includeInactive = true): Promise<ShippingZoneDto[]> {
     const res = await api.get<ShippingZoneDto[]>("/shipping-zones", { params: { includeInactive } });
     return res.data;

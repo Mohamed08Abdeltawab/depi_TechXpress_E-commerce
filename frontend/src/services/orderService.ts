@@ -34,7 +34,6 @@ export interface VerifyStripeSessionResponse {
 export interface CreateOrderPayload {
   addressId: number;
   paymentMethod: string;
-  couponCode?: string;
   shippingZoneId?: number;
   note?: string;
 }
@@ -49,33 +48,14 @@ export interface CreateGuestOrderPayload {
   buildingNumber?: string;
   additionalDetails?: string;
   paymentMethod: string;
-  couponCode?: string;
   shippingZoneId?: number;
   items: { productId: number; productVariantId?: number | null; quantity: number }[];
 }
 
-export interface CouponValidationResponse {
-  valid: boolean;
-  code: string;
-  discountType: string;
-  discountAmount: number;
-  freeShipping: boolean;
-  message?: string | null;
-}
-
 export const orderService = {
-  // Shipping Zones & Coupons
+  // Shipping Zones
   async getShippingZones(): Promise<ShippingZoneDto[]> {
     const res = await api.get<ShippingZoneDto[]>("/shipping-zones");
-    return res.data;
-  },
-
-  async validateCoupon(code: string, subtotal: number, shippingCost: number): Promise<CouponValidationResponse> {
-    const res = await api.post<CouponValidationResponse>("/coupons/validate", {
-      code,
-      subtotal,
-      shippingCost,
-    });
     return res.data;
   },
 

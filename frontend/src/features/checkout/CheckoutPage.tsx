@@ -9,15 +9,13 @@ import {
   ShoppingBag,
   AlertCircle,
   LogIn,
-  Tag,
 } from "lucide-react";
 import { useShop } from "../../context/ShopContext";
 import { useLanguage } from "../../context/LanguageContext";
-import { orderService, type CouponValidationResponse } from "../../services/orderService";
+import { orderService } from "../../services/orderService";
 import { productService } from "../../services/productService";
 import PaymentDetailsPanel, { type StripePaymentHandle } from "../../components/common/PaymentDetailsPanel";
 import type { AddressDto } from "../../types/order";
-import { toast } from "sonner";
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
@@ -52,10 +50,6 @@ export default function CheckoutPage() {
   const [savedAddresses, setSavedAddresses] = useState<AddressDto[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
   const [useCustomAddress, setUseCustomAddress] = useState(false);
-
-  const [couponInput, setCouponInput] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState<CouponValidationResponse | null>(null);
-  const [validatingCoupon, setValidatingCoupon] = useState(false);
   const [taxRatePercent, setTaxRatePercent] = useState(0);
 
   const [paymentGroup, setPaymentGroup] = useState<"CashOnDelivery" | "Digital" | "Stripe">("CashOnDelivery");
@@ -103,9 +97,8 @@ export default function CheckoutPage() {
     }
   }, [isAuthenticated]);
 
-  const effectiveShipping = appliedCoupon?.valid && appliedCoupon.freeShipping ? 0 : shippingFee;
-  const discountAmount = appliedCoupon?.valid && !appliedCoupon.freeShipping ? appliedCoupon.discountAmount : 0;
-  const taxableBase = Math.max(0, cartSubtotal - discountAmount);
+  const effectiveShipping = shippingFee;
+  const taxableBase = cartSubtotal;
   const estimatedTax = Math.round(taxableBase * (taxRatePercent / 100) * 100) / 100;
   const grandTotal = taxableBase + effectiveShipping + estimatedTax;
 
@@ -113,25 +106,6 @@ export default function CheckoutPage() {
     setGovernorate(govName);
     const found = shippingZones.find((g) => g.name === govName);
     if (found) setSelectedGov(found);
-  };
-
-  const handleApplyCoupon = async () => {
-    if (!couponInput.trim()) return;
-    setValidatingCoupon(true);
-    try {
-      const res = await orderService.validateCoupon(couponInput.trim(), cartSubtotal, shippingFee);
-      if (res.valid) {
-        setAppliedCoupon(res);
-        toast.success(res.message || t("checkoutPage.couponAppliedToast"));
-      } else {
-        setAppliedCoupon(null);
-        toast.error(res.message || t("checkoutPage.couponInvalid"));
-      }
-    } catch {
-      toast.error(t("checkoutPage.couponFailed"));
-    } finally {
-      setValidatingCoupon(false);
-    }
   };
 
   const handleSubmitOrder = async (e: FormEvent) => {
@@ -201,7 +175,6 @@ export default function CheckoutPage() {
           {
             addressId: resolvedAddressId,
             paymentMethod,
-            couponCode: appliedCoupon?.valid ? appliedCoupon.code : undefined,
             shippingZoneId: selectedGov.zoneId,
             note: notes.trim() || undefined,
           },
@@ -219,7 +192,6 @@ export default function CheckoutPage() {
             buildingNumber: building.trim() || undefined,
             additionalDetails: notes.trim() || undefined,
             paymentMethod,
-            couponCode: appliedCoupon?.valid ? appliedCoupon.code : undefined,
             shippingZoneId: selectedGov.zoneId,
             items: cart.map((i) => ({
               productId: i.productId,
@@ -503,55 +475,11 @@ export default function CheckoutPage() {
                   </div>
                 ))}
               </div>
-
-              {/* Coupon Box */}
-              <div className="pt-3 border-t border-stone-100 space-y-2">
-                <label className="text-xs font-bold flex items-center gap-1.5 text-zinc-600">
-                  <Tag className="w-3.5 h-3.5 text-blue-800" /> Promo / Coupon Code
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={couponInput}
-                    onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                    placeholder={t("checkoutPage.couponExample")}
-                    className="flex-1 h-9 px-3 rounded-xl border border-stone-200 text-xs font-mono uppercase bg-white"
-                  />
-                  {appliedCoupon?.valid ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAppliedCoupon(null);
-                        setCouponInput("");
-                      }}
-                      className="px-3 h-9 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold cursor-pointer"
-                    >
-                      Remove
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={validatingCoupon || !couponInput.trim()}
-                      onClick={handleApplyCoupon}
-                      className="px-4 h-9 rounded-xl bg-zinc-900 text-white text-xs font-bold cursor-pointer disabled:opacity-40"
-                    >
-                      {validatingCoupon ? "..." : t("checkoutPage.apply")}
-                    </button>
-                  )}
-                </div>
-              </div>
-
               <div className="space-y-2 text-xs pt-3 border-t border-stone-100">
                 <div className="flex justify-between">
                   <span>{t("checkoutPage.subtotal")}</span>
                   <span className="font-bold">{cartSubtotal.toLocaleString()} EGP</span>
                 </div>
-                {discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-600 font-bold">
-                    <span>Discount ({appliedCoupon?.code})</span>
-                    <span>- {discountAmount.toLocaleString()} EGP</span>
-                  </div>
-                )}
                 <div className="flex justify-between">
                   <span>Shipping ({governorate})</span>
                   <span className="font-bold">

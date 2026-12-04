@@ -624,39 +624,8 @@ public class OrderService
                 : zone.Cost;
         }
 
-        // Coupon validation & atomic consumption
         decimal discount = 0m;
         string? appliedCouponCode = null;
-        if (!string.IsNullOrWhiteSpace(couponCode))
-        {
-            var cleanCode = couponCode.Trim().ToUpperInvariant();
-            var coupon = await _db.Coupons.FirstOrDefaultAsync(c => c.Code == cleanCode && c.IsActive);
-            if (coupon is null)
-                return (OrderResult.Fail(StatusCodes.Status400BadRequest, "Coupon code not found or inactive."), null);
-            if (coupon.StartsAt.HasValue && coupon.StartsAt.Value > now)
-                return (OrderResult.Fail(StatusCodes.Status400BadRequest, "Coupon is not active yet."), null);
-            if (coupon.ExpiresAt.HasValue && coupon.ExpiresAt.Value < now)
-                return (OrderResult.Fail(StatusCodes.Status400BadRequest, "Coupon has expired."), null);
-            if (coupon.MinOrderAmount.HasValue && subtotal < coupon.MinOrderAmount.Value)
-                return (OrderResult.Fail(StatusCodes.Status400BadRequest, $"Coupon requires a minimum subtotal of {coupon.MinOrderAmount.Value:F2} EGP."), null);
-            if (coupon.PerUserLimit.HasValue && userId is not null)
-            {
-                var usedByUser = await _db.CouponUsages.CountAsync(u => u.CouponId == coupon.Id && u.UserId == userId);
-                if (usedByUser >= coupon.PerUserLimit.Value)
-                    return (OrderResult.Fail(StatusCodes.Status400BadRequest, "You have already reached the usage limit for this coupon."), null);
-            }
-
-            var claimed = await _db.Coupons
-                .Where(c => c.Id == coupon.Id && (c.UsageLimit == null || c.UsedCount < c.UsageLimit))
-                .ExecuteUpdateAsync(s => s.SetProperty(c => c.UsedCount, c => c.UsedCount + 1));
-            if (claimed == 0)
-                return (OrderResult.Fail(StatusCodes.Status409Conflict, "Coupon usage limit has been reached."), null);
-
-            var (calcDiscount, freeShip) = CouponsController.CalculateDiscount(coupon, subtotal, shipping);
-            if (freeShip) shipping = 0m;
-            else discount = calcDiscount;
-            appliedCouponCode = coupon.Code;
-        }
 
         // Tax calculation from SystemSettings
         decimal taxRate = 0m;
