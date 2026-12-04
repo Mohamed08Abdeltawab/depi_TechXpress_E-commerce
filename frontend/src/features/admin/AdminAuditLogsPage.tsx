@@ -5,8 +5,79 @@ import type { AuditLogDto } from "../../types/auth";
 import { useLanguage } from "../../context/LanguageContext";
 import { toast } from "sonner";
 
+const FIELD_LABELS: Record<string, { ar: string; en: string }> = {
+  status: { ar: "الحالة", en: "Status" },
+  ordernumber: { ar: "رقم الطلب", en: "Order Number" },
+  paymentstatus: { ar: "حالة الدفع", en: "Payment Status" },
+  paymentmethod: { ar: "طريقة الدفع", en: "Payment Method" },
+  amount: { ar: "المبلغ", en: "Amount" },
+  totalamount: { ar: "المبلغ الإجمالي", en: "Total Amount" },
+  price: { ar: "السعر", en: "Price" },
+  discountprice: { ar: "سعر الخصم", en: "Discount Price" },
+  stockquantity: { ar: "الكمية بالمخزون", en: "Stock Quantity" },
+  quantity: { ar: "الكمية", en: "Quantity" },
+  isactive: { ar: "الحالة (نشط)", en: "Active" },
+  name: { ar: "الاسم", en: "Name" },
+  email: { ar: "البريد الإلكتروني", en: "Email" },
+  role: { ar: "الدور", en: "Role" },
+  roles: { ar: "الأدوار", en: "Roles" },
+  reason: { ar: "السبب", en: "Reason" },
+  note: { ar: "ملاحظة", en: "Note" },
+  trackingnumber: { ar: "رقم التتبع", en: "Tracking Number" },
+};
+
+function formatFieldLabel(key: string, isAr: boolean): string {
+  const mapped = FIELD_LABELS[key.toLowerCase()];
+  if (mapped) return isAr ? mapped.ar : mapped.en;
+  return key.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+}
+
+function formatFieldValue(val: unknown, isAr: boolean): string {
+  if (val === null || val === undefined || val === "") return "—";
+  if (typeof val === "boolean") return val ? (isAr ? "نعم" : "Yes") : isAr ? "لا" : "No";
+  if (Array.isArray(val)) return val.map((item) => formatFieldValue(item, isAr)).join(", ");
+  if (typeof val === "object") {
+    return Object.entries(val as Record<string, unknown>)
+      .map(([k, v]) => `${formatFieldLabel(k, isAr)}: ${formatFieldValue(v, isAr)}`)
+      .join(" · ");
+  }
+  return String(val);
+}
+
+function HumanReadableJson({ raw, isAr }: { raw: string; isAr: boolean }) {
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const entries = Object.entries(parsed as Record<string, unknown>);
+      if (entries.length > 0) {
+        return (
+          <div className="mt-1.5 rounded-xl bg-slate-50 border border-slate-200 divide-y divide-slate-200/70 overflow-hidden">
+            {entries.map(([key, val]) => (
+              <div key={key} className="flex items-center justify-between gap-4 px-3.5 py-2 text-xs">
+                <span className="font-bold text-slate-600 shrink-0">{formatFieldLabel(key, isAr)}</span>
+                <span className="font-semibold text-slate-900 text-end break-all">
+                  {formatFieldValue(val, isAr)}
+                </span>
+              </div>
+            ))}
+          </div>
+        );
+      }
+    }
+  } catch {
+    // Not valid JSON -> render plain text cleanly
+  }
+
+  return (
+    <div className="mt-1.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 text-xs leading-relaxed">
+      {raw}
+    </div>
+  );
+}
+
 export default function AdminAuditLogsPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isAr = language === "ar";
   const [logs, setLogs] = useState<AuditLogDto[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [page, setPage] = useState(1);
@@ -144,13 +215,13 @@ export default function AdminAuditLogsPage() {
             {selected.beforeJson && (
               <div>
                 <span className="text-[11px] font-bold uppercase text-rose-500">{t("adminAudit.before")}</span>
-                <pre className="mt-1 p-3 rounded-xl bg-[#F7F6F2] border border-stone-200 text-zinc-800 text-[11px] overflow-x-auto">{selected.beforeJson}</pre>
+                <HumanReadableJson raw={selected.beforeJson} isAr={isAr} />
               </div>
             )}
             {selected.afterJson && (
               <div>
                 <span className="text-[11px] font-bold uppercase text-emerald-500">{t("adminAudit.after")}</span>
-                <pre className="mt-1 p-3 rounded-xl bg-[#F7F6F2] border border-stone-200 text-zinc-800 text-[11px] overflow-x-auto">{selected.afterJson}</pre>
+                <HumanReadableJson raw={selected.afterJson} isAr={isAr} />
               </div>
             )}
             <div className="text-xs text-zinc-500">{t("adminAudit.reasonLabel")} {selected.reason || t("adminAudit.na")}</div>
