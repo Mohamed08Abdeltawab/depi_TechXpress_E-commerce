@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { ClipboardList, Search, Eye, Truck, Printer, X } from "lucide-react";
+import { ClipboardList, Search, Eye, Truck, X } from "lucide-react";
 import { adminService } from "../../services/adminService";
 import type { OrderSummaryDto, OrderDetailDto } from "../../types/order";
 import type { StaffMemberDto } from "../../types/auth";
@@ -237,9 +237,6 @@ export default function AdminOrdersPage() {
                 <p className="text-zinc-500">{detail.customerName || t("adminOrders.guest")} • {detail.customerEmail || detail.guestEmail}</p>
               </div>
               <div className="flex gap-2">
-                <button type="button" onClick={() => window.print()} className="px-3 h-8 rounded-lg border font-bold inline-flex items-center gap-1 cursor-pointer">
-                  <Printer className="w-3.5 h-3.5" /> {t("adminOrders.packingSlip")}
-                </button>
                 <button type="button" onClick={() => setDetail(null)} className="p-1.5 cursor-pointer"><X className="w-4 h-4" /></button>
               </div>
             </div>
