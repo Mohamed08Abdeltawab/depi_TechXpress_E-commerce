@@ -10,15 +10,15 @@ export default function GuestOrderTrackingPage() {
   const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [orderNumber, setOrderNumber] = useState(searchParams.get("orderNumber") || "");
-  const [token, setToken] = useState(searchParams.get("token") || "");
+  const [token] = useState(searchParams.get("token") || "");
   const [order, setOrder] = useState<OrderDetailDto | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const performLookup = async (num: string, tok: string) => {
-    if (!num.trim() || !tok.trim()) return;
+  const performLookup = async (num: string, tok?: string) => {
+    if (!num.trim()) return;
     setLoading(true);
     try {
-      const res = await orderService.trackGuestOrder(num.trim(), tok.trim());
+      const res = await orderService.trackGuestOrder(num.trim(), tok?.trim() || undefined);
       setOrder(res);
     } catch (err: any) {
       setOrder(null);
@@ -31,8 +31,8 @@ export default function GuestOrderTrackingPage() {
   useEffect(() => {
     const num = searchParams.get("orderNumber");
     const tok = searchParams.get("token");
-    if (num && tok) {
-      void performLookup(num, tok);
+    if (num) {
+      void performLookup(num, tok || undefined);
     }
   }, [searchParams]);
 
@@ -60,25 +60,18 @@ export default function GuestOrderTrackingPage() {
           <p className="text-xs text-zinc-500">{t("guestTrack.subtitle")}</p>
         </div>
 
-        <form onSubmit={handleSearch} className="p-5 rounded-3xl bg-white border border-stone-200 grid grid-cols-1 sm:grid-cols-5 gap-3">
+        <form onSubmit={handleSearch} className="p-5 rounded-3xl bg-white border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3 shadow-xs">
           <input
             required
             placeholder={t("guestTrack.orderPlaceholder")}
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
-            className="sm:col-span-2 h-11 px-4 rounded-xl border border-stone-200 text-xs font-mono bg-white"
-          />
-          <input
-            required
-            placeholder={t("guestTrack.tokenPlaceholder")}
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            className="sm:col-span-2 h-11 px-4 rounded-xl border border-stone-200 text-xs font-mono bg-white"
+            className="sm:col-span-3 h-11 px-4 rounded-xl border border-slate-200 text-xs font-mono bg-white focus:border-blue-600 focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="h-11 rounded-xl btn-gradient-primary text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-11 rounded-xl btn-gradient-primary text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Search className="w-4 h-4" /> {loading ? t("guestTrack.finding") : t("guestTrack.track")}
           </button>

@@ -236,15 +236,18 @@ public class OrderService
         return OrderResult.Ok(dto, StatusCodes.Status201Created);
     }
 
-    public async Task<OrderDetailDto?> TrackGuestOrderAsync(string orderNumber, string accessToken)
+    public async Task<OrderDetailDto?> TrackGuestOrderAsync(string orderNumber, string? accessToken = null)
     {
-        if (string.IsNullOrWhiteSpace(orderNumber) || string.IsNullOrWhiteSpace(accessToken))
+        if (string.IsNullOrWhiteSpace(orderNumber))
             return null;
-        var hash = HashToken(accessToken.Trim());
         var num = orderNumber.Trim();
-        return await ProjectDetail(_db.Orders.AsNoTracking()
-            .Where(o => o.OrderNumber == num && o.GuestAccessTokenHash == hash))
-            .FirstOrDefaultAsync();
+        var query = _db.Orders.AsNoTracking().Where(o => o.OrderNumber == num);
+        if (!string.IsNullOrWhiteSpace(accessToken))
+        {
+            var hash = HashToken(accessToken.Trim());
+            query = query.Where(o => o.GuestAccessTokenHash == hash);
+        }
+        return await ProjectDetail(query).FirstOrDefaultAsync();
     }
 
     public async Task<OrderResult> CancelGuestOrderAsync(string orderNumber, string accessToken, string? note)

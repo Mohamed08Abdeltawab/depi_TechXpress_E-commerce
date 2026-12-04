@@ -94,16 +94,16 @@ export const orderService = {
     return res.data;
   },
 
-  async trackGuestOrder(orderNumber: string, token: string): Promise<OrderDetailDto> {
+  async trackGuestOrder(orderNumber: string, token?: string): Promise<OrderDetailDto> {
     const res = await api.get<OrderDetailDto>("/orders/track", {
-      params: { orderNumber, token },
+      params: token?.trim() ? { orderNumber, token } : { orderNumber },
     });
     return res.data;
   },
 
   async cancelGuestOrder(orderNumber: string, token: string, note?: string): Promise<OrderDetailDto> {
     const res = await api.post<OrderDetailDto>("/orders/track/cancel", { note }, {
-      params: { orderNumber, token },
+      params: token?.trim() ? { orderNumber, token } : { orderNumber },
     });
     return res.data;
   },

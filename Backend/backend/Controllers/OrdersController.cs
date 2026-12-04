@@ -46,10 +46,10 @@ public class OrdersController : ControllerBase
 
     [AllowAnonymous]
     [HttpGet("track")]
-    public async Task<IActionResult> TrackGuest([FromQuery] string orderNumber, [FromQuery] string token)
+    public async Task<IActionResult> TrackGuest([FromQuery] string orderNumber, [FromQuery] string? token = null)
     {
         var dto = await _orders.TrackGuestOrderAsync(orderNumber, token);
-        return dto is null ? NotFound(ApiResponse.Fail("Order not found or invalid tracking token.")) : Ok(dto);
+        return dto is null ? NotFound(ApiResponse.Fail("Order not found.")) : Ok(dto);
     }
 
     [AllowAnonymous]
