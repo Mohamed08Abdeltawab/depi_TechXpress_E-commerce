@@ -276,7 +276,7 @@ export default function HomePage() {
                 <div className="pt-2">
                   <Link
                     to="/products?categoryId=2"
-                    className="inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold h-10 px-5 rounded-md text-xs sm:text-sm shadow-sm shadow-blue-600/25 transition-all active:scale-[0.985]"
+                    className="inline-flex items-center justify-center bg-gradient-to-r from-[#172554] to-[#475569] hover:brightness-110 text-white font-semibold h-10 px-5 rounded-md text-xs sm:text-sm shadow-sm shadow-[#172554]/25 transition-all active:scale-[0.985]"
                   >
                     {isAr ? "تسوق الهواتف الذكية" : "Shop Smartphone"}
                   </Link>

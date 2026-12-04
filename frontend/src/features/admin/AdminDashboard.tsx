@@ -208,15 +208,15 @@ export default function AdminDashboard() {
             <AreaChart data={sales}>
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#c2410c" stopOpacity={0.28} />
-                  <stop offset="95%" stopColor="#c2410c" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#172554" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#172554" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
               <XAxis dataKey="period" tick={{ fontSize: 10, fill: "#71717a" }} tickFormatter={(v) => String(v).slice(5)} />
               <YAxis tick={{ fontSize: 10, fill: "#71717a" }} />
               <Tooltip />
-              <Area type="monotone" dataKey="revenue" stroke="#c2410c" fillOpacity={1} fill="url(#revGrad)" strokeWidth={2} />
+              <Area type="monotone" dataKey="revenue" stroke="#172554" fillOpacity={1} fill="url(#revGrad)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

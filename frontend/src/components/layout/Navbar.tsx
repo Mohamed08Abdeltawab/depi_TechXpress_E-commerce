@@ -122,7 +122,7 @@ export default function Navbar() {
               </button>
 
               <Link to="/" className="flex items-center gap-2.5 group shrink-0">
-                <span className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-sm shadow-blue-600/25 group-hover:scale-105 transition-transform">
+                <span className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#172554] to-[#475569] text-white shadow-sm shadow-[#172554]/25 group-hover:scale-105 transition-transform">
                   <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
                 <span className="flex flex-col">
@@ -353,8 +353,8 @@ export default function Navbar() {
                 cn(
                   navLinkBase,
                   isActive
-                    ? "bg-blue-600 text-white shadow-sm shadow-blue-600/25"
-                    : "text-slate-700 hover:text-blue-600 hover:bg-blue-50/70"
+                    ? "bg-gradient-to-r from-[#172554] to-[#475569] text-white shadow-sm shadow-[#172554]/25"
+                    : "text-slate-700 hover:text-[#172554] hover:bg-slate-100"
                 )
               }
             >

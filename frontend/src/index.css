@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -6,17 +6,17 @@
   --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-tech-primary: #c2410c;
-  --color-tech-primary-hover: #9a3412;
-  --color-tech-glow: rgba(194, 65, 12, 0.22);
+  --color-tech-primary: #172554;
+  --color-tech-primary-hover: #475569;
+  --color-tech-glow: rgba(23, 37, 84, 0.24);
   --color-tech-teal: #0f766e;
-  --color-tech-amber: #d97706;
+  --color-tech-amber: #f59e0b;
 
-  --color-tech-ink: #18181b;
-  --color-tech-ink-muted: #52525b;
-  --color-tech-surface: #f7f6f2;
-  --color-tech-surface-alt: #efece6;
-  --color-tech-border: #e5e2dc;
+  --color-tech-ink: #0f172a;
+  --color-tech-ink-muted: #64748b;
+  --color-tech-surface: #f8fafc;
+  --color-tech-surface-alt: #eff6ff;
+  --color-tech-border: #e2e8f0;
 }
 
 :root {
@@ -39,8 +39,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-sans);
-  background-color: #f7f6f2;
-  color: #18181b;
+  background-color: #f8fafc;
+  color: #0f172a;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -61,7 +61,7 @@ h1, h2, h3, h4, .font-heading {
 }
 
 :focus-visible {
-  outline: 2px solid #c2410c;
+  outline: 2px solid #172554;
   outline-offset: 2px;
 }
 
@@ -77,47 +77,46 @@ h1, h2, h3, h4, .font-heading {
 }
 
 /* ==========================================================================
-   Warm Architectural Textures & Studio Glass (60-30-10)
+   Clean Cool Tech Surfaces & Palette Utilities
    ========================================================================== */
 .bg-tech-dots {
-  background-image: radial-gradient(rgba(24, 24, 27, 0.085) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 118, 110, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 118, 110, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Glassmorphism & Elevated Surfaces */
 .glass-surface {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 14px 38px -12px rgba(24, 24, 27, 0.09), 0 1px 3px rgba(24, 24, 27, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 38px -12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .glass-panel-light {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(229, 226, 220, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.9);
 }
 
-/* Signal Copper-Orange Brand Gradient Actions & Typography */
+/* Navy -> Slate Brand Actions & Highlights */
 .btn-gradient-primary {
-  background: linear-gradient(135deg, #b9380b 0%, #c2410c 48%, #ea580c 100%);
-  box-shadow: 0 10px 24px -8px rgba(194, 65, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, #172554 0%, #475569 100%);
+  box-shadow: 0 8px 20px -6px rgba(23, 37, 84, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 150ms ease;
 }
 
 .btn-gradient-primary:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px -8px rgba(194, 65, 12, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 12px 24px -6px rgba(23, 37, 84, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .btn-gradient-primary:active {
@@ -125,10 +124,18 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .text-gradient-brand {
-  background: linear-gradient(135deg, #b45309 0%, #c2410c 50%, #ea580c 100%);
+  background: linear-gradient(135deg, #172554 0%, #475569 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.bg-hero-lavender {
+  background: linear-gradient(125deg, #f1f5ff 0%, #dce8ff 48%, #c9dbff 100%);
+}
+
+.bg-promo-purple {
+  background: linear-gradient(115deg, #160e38 0%, #3b1378 48%, #6d28d9 100%);
 }
 
 /* ==========================================================================

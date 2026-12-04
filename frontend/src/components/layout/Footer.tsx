@@ -35,7 +35,7 @@ export default function Footer() {
           {/* Column 1: Brand & Socials */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-sm shadow-blue-600/30">
+              <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-[#172554] to-[#475569] text-white shadow-sm shadow-[#172554]/30">
                 <ShoppingBag className="w-4 h-4" />
               </span>
               <span className="flex flex-col">
@@ -192,7 +192,7 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="h-10 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shrink-0 cursor-pointer"
+                className="h-10 px-4 rounded-lg bg-gradient-to-r from-[#172554] to-[#475569] hover:brightness-110 text-white font-bold text-xs transition-all shrink-0 cursor-pointer"
               >
                 {isAr ? "اشتراك" : "Subscribe"}
               </button>
@@ -230,7 +230,7 @@ export default function Footer() {
         title={isAr ? "العودة للأعلى" : "Back to top"}
         className={`fixed bottom-20 md:bottom-6 ${
           isRTL ? "left-4 sm:left-6" : "right-4 sm:right-6"
-        } z-30 w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/30 flex items-center justify-center transition-all hover:scale-105 cursor-pointer`}
+        } z-30 w-10 h-10 rounded-full bg-gradient-to-br from-[#172554] to-[#475569] hover:brightness-110 text-white shadow-lg shadow-[#172554]/30 flex items-center justify-center transition-all hover:scale-105 cursor-pointer`}
       >
         <ArrowUp className="w-4 h-4" />
       </button>
