@@ -1,121 +1,189 @@
-import { Star } from "lucide-react";
+import { useState } from "react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function ReviewsSection() {
-  const { t, language } = useLanguage();
+  const { language, isRTL } = useLanguage();
+  const isAr = language === "ar";
+  const [page, setPage] = useState(0);
 
-  const reviews =
-    language === "ar"
-      ? [
+  const reviewPages = isAr
+    ? [
+        [
           {
             stars: 5,
-            quote:
-              "استلمت لابتوب Dell XPS 15 في أقل من 30 ساعة في القاهرة الجديدة. المندوب انتظر بصبر حتى فتحت العلبة المختومة واختبرت شاشة OLED وفحصت المواصفات قبل الدفع. جودة ممتازة وضمان أصلي.",
-            avatar: "AE",
-            name: "م. أحمد السيد",
-            role: "مهندس معماري برمجيات",
-            location: "القاهرة الجديدة، مصر",
-            product: "Dell XPS 15 9530 OLED",
+            quote: '"خدمة ممتازة ومنتجات مذهلة! أنصح بالتعامل معهم بشدة."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+            initials: "AM",
+            name: "أحمد محمد",
           },
           {
             stars: 5,
-            quote:
-              "طلب MacBook Pro M3 أونلاين كان يبدو مخاطرة حتى وجدت TechXpress بسياسة المعاينة عند الاستلام. الجهاز كان مختوماً من المصنع 100% وتم التحقق من السيريال على موقع Apple فوراً.",
-            avatar: "MK",
-            name: "مريم خليل",
-            role: "مديرة إبداعية ومصممة 3D",
-            location: "المعادي، القاهرة",
-            product: 'Apple MacBook Pro 16" M3 Max',
+            quote: '"توصيل سريع وجودة رائعة. بالتأكيد سأتسوق من هنا مجدداً."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
+            initials: "SA",
+            name: "سارة علي",
           },
           {
             stars: 5,
-            quote:
-              "شاشة Odyssey OLED G9 خرافية! التوصيل للإسكندرية كان سلساً وبعناية فائقة. خدمة العملاء على واتساب أجابوا على كل أسئلتي حول الترددات والكابلات خلال دقيقتين.",
-            avatar: "TA",
-            name: "طارق عبد الرحمن",
-            role: "لاعب محترف وصانع محتوى",
-            location: "سموحة، الإسكندرية",
-            product: 'Samsung Odyssey OLED G9 49"',
+            quote: '"أفضل متجر إلكترونيات. الأسعار تنافسية والضمان أصلي!"',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+            initials: "OH",
+            name: "عمر حسن",
           },
-        ]
-      : [
+        ],
+        [
           {
             stars: 5,
-            quote:
-              "Received my Dell XPS 15 in under 30 hours in New Cairo. The courier patiently waited while I unboxed the sealed package, tested the OLED screen and ran the diagnostics before paying. Pristine quality and genuine warranty card inside.",
-            avatar: "AE",
-            name: "Eng. Ahmed El-Sayed",
-            role: "Lead Software Architect",
-            location: "New Cairo, Egypt",
-            product: "Dell XPS 15 9530 OLED",
+            quote: '"استلمت اللابتوب مختوماً من المصنع ومعاينة كاملة قبل الدفع."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&auto=format&fit=crop&q=80",
+            initials: "KA",
+            name: "كريم أشرف",
           },
           {
             stars: 5,
-            quote:
-              "Ordering a MacBook Pro M3 online seemed risky until I found TechXpress with their inspection-on-delivery policy. The machine was 100% factory sealed, verified on Apple's coverage site immediately, and serial matched the invoice.",
-            avatar: "MK",
-            name: "Mariam Khalil",
-            role: "Creative Director & 3D Artist",
-            location: "Maadi, Cairo",
-            product: 'Apple MacBook Pro 16" M3 Max',
+            quote: '"الدعم الفني ساعدني أختار أنسب جهاز لميزانيتي في دقائق."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80",
+            initials: "NM",
+            name: "نور محمود",
           },
           {
             stars: 5,
-            quote:
-              "The Odyssey OLED G9 monitor is monumental! Delivery to Alexandria was seamless and handled with extreme care. Customer support on WhatsApp answered all my questions regarding refresh rates and cables within 2 minutes.",
-            avatar: "TA",
-            name: "Tarek Abdel-Rahman",
-            role: "Competitive Gamer & Streamer",
-            location: "Smouha, Alexandria",
-            product: 'Samsung Odyssey OLED G9 49"',
+            quote: '"شحن سريع جداً للإسكندرية وتغليف ممتاز يحمي الجهاز."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80",
+            initials: "YT",
+            name: "يوسف طارق",
           },
-        ];
+        ],
+      ]
+    : [
+        [
+          {
+            stars: 5,
+            quote: '"Excellent service and amazing products! Highly recommended."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+            initials: "AM",
+            name: "Ahmed Mohamed",
+          },
+          {
+            stars: 5,
+            quote: '"Fast delivery and great quality. I will definitely shop again."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
+            initials: "SA",
+            name: "Sara Ali",
+          },
+          {
+            stars: 5,
+            quote: '"The best tech store. Prices are great!"',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+            initials: "OH",
+            name: "Omar Hassan",
+          },
+        ],
+        [
+          {
+            stars: 5,
+            quote: '"Factory sealed Dell XPS with inspection before paying. Unmatched trust!"',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&auto=format&fit=crop&q=80",
+            initials: "KA",
+            name: "Karim Ashraf",
+          },
+          {
+            stars: 5,
+            quote: '"Customer support helped me compare specs and pick the ideal setup."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&auto=format&fit=crop&q=80",
+            initials: "NM",
+            name: "Nour Mahmoud",
+          },
+          {
+            stars: 5,
+            quote: '"Super fast delivery to Alexandria and careful packaging."',
+            avatarUrl:
+              "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80",
+            initials: "YT",
+            name: "Youssef Tarek",
+          },
+        ],
+      ];
+
+  const currentReviews = reviewPages[page % reviewPages.length];
+
+  const handlePrev = () => setPage((p) => (p - 1 + reviewPages.length) % reviewPages.length);
+  const handleNext = () => setPage((p) => (p + 1) % reviewPages.length);
 
   return (
-    <section className="py-14 sm:py-20 bg-white" id="reviews" aria-label={t("reviews.badge")}>
+    <section
+      className="py-10 sm:py-14 bg-[#F8FAFC]"
+      id="reviews"
+      aria-label={isAr ? "آراء عملائنا" : "What Our Customers Say"}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200/80 mb-2.5">
-              {t("reviews.badge")}
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-zinc-900 tracking-tight">
-              {t("reviews.titlePrefix")} <span className="text-gradient-brand">{t("reviews.titleHighlight")}</span>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              {isAr ? "ماذا يقول عملاؤنا" : "What Our Customers Say"}
             </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              {isAr
+                ? "تقييمات حقيقية من عملائنا الكرام"
+                : "Real feedback from our valued customers"}
+            </p>
           </div>
-          <p className="text-sm text-zinc-600 max-w-md leading-relaxed">{t("reviews.subtitle")}</p>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label={isAr ? "السابق" : "Previous reviews"}
+              className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-600 hover:text-blue-600 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {isRTL ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={isAr ? "التالي" : "Next reviews"}
+              className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 text-slate-600 hover:text-blue-600 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {isRTL ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {reviews.map((rev, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          {currentReviews.map((rev, idx) => (
             <div
-              key={idx}
-              className="flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-[#F7F6F2] border border-stone-200/90 hover:border-orange-300 hover:bg-white hover:shadow-[0_16px_36px_-14px_rgba(194,65,12,0.14)] hover:-translate-y-1 transition-all duration-300"
+              key={`${page}-${idx}`}
+              className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.03)] hover:border-blue-300 hover:shadow-md transition-all duration-300 flex items-center gap-4"
             >
-              <div>
-                <div className="flex items-center gap-1 mb-4">
+              <img
+                src={rev.avatarUrl}
+                alt={rev.name}
+                loading="lazy"
+                className="w-14 h-14 rounded-full object-cover border-2 border-slate-100 shrink-0 bg-slate-100"
+              />
+
+              <div className="min-w-0">
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-2">
+                  {rev.quote}
+                </p>
+                <div className="flex items-center gap-0.5 mb-1">
                   {[...Array(rev.stars)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-sm text-zinc-700 leading-relaxed mb-6">"{rev.quote}"</p>
-              </div>
-
-              <div className="pt-4 border-t border-stone-200/80">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-700 to-amber-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
-                    {rev.avatar}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-extrabold text-sm text-zinc-900 truncate">{rev.name}</div>
-                    <div className="text-xs text-zinc-500 truncate">
-                      {rev.role} · {rev.location}
-                    </div>
-                    <div className="text-[11px] font-semibold text-teal-800 truncate mt-0.5">
-                      {t("reviews.purchased")} {rev.product}
-                    </div>
-                  </div>
-                </div>
+                <div className="font-extrabold text-xs text-slate-900 truncate">{rev.name}</div>
               </div>
             </div>
           ))}

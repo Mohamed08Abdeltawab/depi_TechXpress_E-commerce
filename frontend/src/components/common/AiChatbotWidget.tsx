@@ -100,7 +100,7 @@ export default function AiChatbotWidget() {
   );
 
   return (
-    <div className={`fixed bottom-20 md:bottom-6 z-40 ${isRTL ? "left-4 sm:left-6" : "right-4 sm:right-6"}`}>
+    <div className={`fixed bottom-32 md:bottom-20 z-40 ${isRTL ? "left-4 sm:left-6" : "right-4 sm:right-6"}`}>
       {isOpen ? (
         <div className="w-[calc(100vw-2rem)] sm:w-96 h-[520px] max-h-[80vh] bg-white rounded-3xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden">
           {/* Header */}

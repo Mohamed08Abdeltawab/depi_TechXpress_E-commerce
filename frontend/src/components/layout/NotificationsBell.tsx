@@ -57,11 +57,11 @@ export default function NotificationsBell() {
           setOpen(true);
           void load();
         }}
-        className="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#EFECE6] hover:bg-stone-200/80 border border-stone-200 text-zinc-700 transition-colors cursor-pointer"
+        className="relative flex items-center justify-center w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 transition-colors cursor-pointer"
         aria-label={t("notifications.label")}
         title={t("notifications.label")}
       >
-        <Bell className="w-4 h-4 text-orange-700" />
+        <Bell className="w-4 h-4 text-blue-600" />
         {unreadCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center tabular-nums">
             {unreadCount > 9 ? "9+" : unreadCount}

@@ -24,7 +24,7 @@ export default function MobileBottomNav() {
         end
         className={({ isActive }) =>
           `min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1 p-1 text-[10px] font-bold transition-colors ${
-            isActive ? "text-orange-700" : "hover:text-zinc-900"
+            isActive ? "text-blue-600" : "hover:text-slate-900"
           }`
         }
       >
@@ -36,7 +36,7 @@ export default function MobileBottomNav() {
         to="/products"
         className={({ isActive }) =>
           `min-h-[44px] min-w-[44px] flex flex-col items-center justify-center gap-1 p-1 text-[10px] font-bold transition-colors ${
-            isActive ? "text-orange-700" : "hover:text-zinc-900"
+            isActive ? "text-blue-600" : "hover:text-slate-900"
           }`
         }
       >
@@ -85,9 +85,9 @@ export default function MobileBottomNav() {
         onClick={() => setIsCartOpen(true)}
       >
         <div className="relative">
-          <ShoppingBag className="w-5 h-5 text-orange-700" />
+          <ShoppingBag className="w-5 h-5 text-blue-600" />
           {totalCartCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-orange-700 text-white font-black text-[9px] flex items-center justify-center tabular-nums">
+            <span className="absolute -top-1.5 -right-2 min-w-4 h-4 px-1 rounded-full bg-blue-600 text-white font-black text-[9px] flex items-center justify-center tabular-nums">
               {totalCartCount}
             </span>
           )}
