@@ -232,7 +232,7 @@ export default function ProductsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Sidebar Filters */}
-          <aside className={`lg:col-span-3 space-y-5 bg-white p-5 rounded-3xl border border-stone-200 shadow-xs ${showMobileFilters ? "block" : "hidden lg:block"}`}>
+          <aside className={`lg:col-span-3 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto space-y-5 bg-white p-5 rounded-3xl border border-stone-200 shadow-xs ${showMobileFilters ? "block" : "hidden lg:block"}`}>
             <div className="flex items-center justify-between pb-3 border-b border-stone-100">
               <span className="font-black text-sm flex items-center gap-2">
                 <Filter className="w-4 h-4 text-orange-700" /> {t("products.filters")}
