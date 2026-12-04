@@ -1,13 +1,17 @@
 import { useState, useEffect, type FormEvent } from "react";
-import { useSearchParams, Link } from "react-router-dom";
-import { Search, Package, Truck, Printer, Ban, Clock } from "lucide-react";
+import { useSearchParams, Link, useNavigate } from "react-router-dom";
+import { Search, Package, Truck, Printer, Ban, Clock, ExternalLink } from "lucide-react";
 import { orderService } from "../../services/orderService";
 import type { OrderDetailDto } from "../../types/order";
 import { toast } from "sonner";
 import { useLanguage } from "../../context/LanguageContext";
+import { useShop } from "../../context/ShopContext";
 
 export default function GuestOrderTrackingPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isAr = language === "ar";
+  const { isAuthenticated } = useShop();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [orderNumber, setOrderNumber] = useState(searchParams.get("orderNumber") || "");
   const [token] = useState(searchParams.get("token") || "");
@@ -84,7 +88,26 @@ export default function GuestOrderTrackingPage() {
                 <h2 className="text-xl font-black">{t("guestTrack.orderTitle", { number: order.orderNumber })}</h2>
                 <p className="text-xs text-zinc-500">{t("guestTrack.status")} <strong>{t(`status.${order.status}`)}</strong> • {t("guestTrack.payment")} <strong>{t(`paymentStatus.${order.paymentStatus}`)}</strong></p>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isAuthenticated) {
+                      toast.info(
+                        isAr
+                          ? "يرجى تسجيل الدخول أولاً لعرض تفاصيل الطلب الكاملة."
+                          : "Please sign in first to view full order details."
+                      );
+                      navigate("/login");
+                      return;
+                    }
+                    navigate(`/orders/${order.id}`);
+                  }}
+                  className="px-3.5 h-9 rounded-xl btn-gradient-primary text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>{isAr ? "عرض تفاصيل الطلب" : "View Order Details"}</span>
+                </button>
                 <button type="button" onClick={() => window.print()} className="px-3 h-9 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
                   <Printer className="w-3.5 h-3.5" /> Print Invoice
                 </button>
