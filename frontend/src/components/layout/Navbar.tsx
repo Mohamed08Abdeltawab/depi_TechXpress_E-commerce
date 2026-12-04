@@ -305,6 +305,7 @@ export default function Navbar() {
                           onClick={() => {
                             setAccountMenuOpen(false);
                             logout();
+                            navigate("/");
                           }}
                           className="w-full flex items-center gap-2.5 px-4 py-2 text-rose-600 hover:bg-rose-50 font-semibold cursor-pointer"
                         >
