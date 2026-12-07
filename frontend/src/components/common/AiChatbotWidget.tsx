@@ -47,6 +47,11 @@ export default function AiChatbotWidget() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesContainerRef = useRef<HTMLDivElement | null>(null);
+  const widgetPosition = isOpen
+    ? `inset-x-2 top-[calc(env(safe-area-inset-top)+0.5rem)] bottom-[calc(env(safe-area-inset-bottom)+5rem)] md:inset-x-auto md:top-auto md:bottom-20 ${
+        isRTL ? "md:left-6 md:right-auto" : "md:right-6 md:left-auto"
+      }`
+    : `bottom-32 md:bottom-20 ${isRTL ? "left-4 sm:left-6" : "right-4 sm:right-6"}`;
 
   useEffect(() => {
     const el = messagesContainerRef.current;
@@ -100,11 +105,11 @@ export default function AiChatbotWidget() {
   );
 
   return (
-    <div className={`fixed bottom-32 md:bottom-20 z-40 ${isRTL ? "left-4 sm:left-6" : "right-4 sm:right-6"}`}>
+    <div className={`fixed z-50 ${widgetPosition}`}>
       {isOpen ? (
-        <div className="w-[calc(100vw-2rem)] sm:w-96 h-[520px] max-h-[80vh] bg-white rounded-3xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden">
+        <div className="w-full h-full md:w-96 md:h-[520px] md:max-h-[80vh] bg-white rounded-2xl md:rounded-3xl border border-stone-200 shadow-2xl flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="px-4 py-3 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between">
+          <div className="shrink-0 px-4 py-3 bg-gradient-to-r from-teal-700 to-emerald-700 text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
                 <Bot className="w-4 h-4" />
@@ -145,7 +150,7 @@ export default function AiChatbotWidget() {
           </div>
 
           {/* Messages */}
-          <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-3.5 space-y-3">
+          <div ref={messagesContainerRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 space-y-3">
             {messages.map((m, idx) => (
               <div key={idx} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
@@ -225,13 +230,13 @@ export default function AiChatbotWidget() {
 
           {/* Quick Replies */}
           {quickReplies.length > 0 && !isLoading && (
-            <div className="px-3 py-1.5 flex flex-wrap gap-1 border-t border-stone-100 bg-[#F7F6F2]">
+            <div className="shrink-0 max-h-20 overflow-y-auto px-3 py-1.5 flex flex-nowrap md:flex-wrap gap-1 overflow-x-auto border-t border-stone-100 bg-[#F7F6F2]">
               {quickReplies.map((qr) => (
                 <button
                   key={qr}
                   type="button"
                   onClick={() => handleSend(qr)}
-                  className="px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-teal-200 text-teal-800 hover:bg-teal-50 cursor-pointer"
+                  className="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-teal-200 text-teal-800 hover:bg-teal-50 cursor-pointer"
                 >
                   {qr}
                 </button>
@@ -245,7 +250,7 @@ export default function AiChatbotWidget() {
               e.preventDefault();
               handleSend();
             }}
-            className="p-2.5 border-t border-stone-200 flex items-center gap-2 bg-white"
+            className="shrink-0 p-2.5 border-t border-stone-200 flex items-center gap-2 bg-white"
           >
             <input
               type="text"
