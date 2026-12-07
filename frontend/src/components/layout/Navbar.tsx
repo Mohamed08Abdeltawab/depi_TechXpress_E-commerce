@@ -165,7 +165,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={toggleLanguage}
-                className="inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer"
+                className="hidden md:inline-flex items-center justify-center gap-1 h-8 px-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 text-slate-700 text-[11px] font-bold transition-colors cursor-pointer"
                 title={language === "en" ? "التبديل إلى العربية" : "Switch to English"}
                 aria-label={t("common.language")}
               >
@@ -173,7 +173,9 @@ export default function Navbar() {
                 <span>{language === "en" ? "العربية" : "EN"}</span>
               </button>
 
-              <NotificationsBell />
+              <div className="hidden md:block">
+                <NotificationsBell />
+              </div>
 
               {/* My Account Dropdown */}
               <div className="relative" ref={accountRef}>
@@ -197,6 +199,9 @@ export default function Navbar() {
 
                 {accountMenuOpen && (
                   <div className="absolute end-0 mt-2 w-56 rounded-2xl bg-white border border-slate-200 shadow-xl py-2 z-50 text-xs">
+                    <div className="md:hidden px-4 py-2 border-b border-slate-100">
+                      <NotificationsBell />
+                    </div>
                     {isAuthenticated ? (
                       <>
                         <div className="px-4 py-2 border-b border-slate-100">
@@ -322,7 +327,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className="relative inline-flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-full hover:bg-slate-100 text-slate-800 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer"
+                className="relative hidden md:inline-flex items-center gap-2 h-9 px-2.5 sm:px-3 rounded-full hover:bg-slate-100 text-slate-800 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer"
                 title={t("nav.shoppingCart")}
                 aria-label={`${t("nav.shoppingCart")} (${totalCartCount})`}
               >
