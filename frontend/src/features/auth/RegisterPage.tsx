@@ -45,8 +45,12 @@ export default function RegisterPage() {
       return;
     }
 
-    if (password.length < 8) {
-      setErrorMsg(t("auth.errPassLen"));
+    if (password.length < 8 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password)) {
+      setErrorMsg(
+        isRTL
+          ? "كلمة المرور يجب أن تكون 8 أحرف على الأقل وتحتوي على حرف كبير (A-Z) وحرف صغير (a-z) ورقم (0-9)."
+          : "Password must be at least 8 characters and include an uppercase letter (A-Z), a lowercase letter (a-z), and a digit (0-9)."
+      );
       return;
     }
 
@@ -72,13 +76,21 @@ export default function RegisterPage() {
       refreshUser();
       navigate("/profile");
     } catch (err: any) {
-      if (err?.response?.data?.message) {
-        setErrorMsg(err.response.data.message);
-      } else if (err?.response?.data?.errors) {
-        const errorValues = Object.values(err.response.data.errors).flat();
+      const apiErrors = err?.response?.data?.errors;
+      const errorValues = apiErrors
+        ? Object.values(apiErrors).flat().filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+        : [];
+
+      if (errorValues.length > 0) {
         setErrorMsg(errorValues.join(" "));
+      } else if (err?.response?.data?.message) {
+        setErrorMsg(err.response.data.message);
       } else if (err?.code === "ERR_NETWORK") {
-        setErrorMsg("Unable to connect to TechXpress backend server. Please verify backend is running on http://localhost:5132.");
+        setErrorMsg(
+          isRTL
+            ? "تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى لاحقاً."
+            : "Unable to connect to TechXpress server. Please try again later."
+        );
       } else {
         setErrorMsg(err?.message || "Registration failed. Please check your data.");
       }
